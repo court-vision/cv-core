@@ -20,6 +20,7 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
 | `cv_core.resilience` | `@with_retry`, circuit breakers, `ResilientHTTPClient` |
 | `cv_core.scoring_vocab` | Canonical stat vocabulary, provider stat-id maps, `DEFAULT_POINT_WEIGHTS`, standard 9-cat |
 | `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name`, `minutes_to_int` |
+| `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), scoring types, and the JSON walkers |
 | `cv_core.yahoo_helpers` | Yahoo team-key parsing and the team-abbreviation map (canonical `PHI`/`PHX`) |
 
 ## What's deliberately NOT here
@@ -44,7 +45,7 @@ no git binary needed in Docker builds; `railway up` tarballs a single-repo
 checkout, so path dependencies are impossible):
 
 ```
-cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.2.0.tar.gz
+cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.3.0.tar.gz
 ```
 
 ## Releasing

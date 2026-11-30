@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cv-core"
-version = "0.2.0"
-description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, fantasy-points formula"
+version = "0.3.0"
+description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, ESPN vocabulary, fantasy-points formula"
 requires-python = ">=3.12"
 dependencies = [
     # Floors, not pins: the consumers' requirements.txt pin exact versions.
