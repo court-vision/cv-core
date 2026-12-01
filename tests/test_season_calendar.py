@@ -5,7 +5,8 @@ Before v0.4 each service shipped its own copy of the generated files and its
 own `schedule_service.py` over them, and the two modules had drifted (the
 backend's had gained the streaming week and a cached date parser). These tests
 check the packaged files' shape for every season, and pin the 2026-27 facts the
-services depend on.
+services depend on. Both seasons are built by backend's build_season_calendar.py
+(2025-26 was regenerated from its raw feed in v0.4.0).
 """
 
 from datetime import date, timedelta
@@ -47,15 +48,44 @@ def test_every_game_is_two_nba_teams_inside_its_week(season):
         assert set(w["games"]) <= NBA_TRICODES, w["matchup_number"]
         for days in w["games"].values():
             assert all(0 <= int(d) < w["game_span"] for d in days)
-    # The per-day file holds only NBA teams once the build script made it: the
-    # hand-built 2025-26 file (no .meta.json) lists international preseason
-    # opponents and All-Star weekend teams (MEL, AUS).
-    generated = (sc.CALENDAR_DIR / sc.calendar_path("schedule", season).name.replace(".json", ".meta.json")).exists()
     for day, games in sc.games_by_date(season).items():
         sc.parse_date(day)
         for g in games:
-            if generated:
-                assert {g["homeTeam"], g["awayTeam"]} <= NBA_TRICODES, day
+            assert {g["homeTeam"], g["awayTeam"]} <= NBA_TRICODES, day
+
+
+@pytest.mark.parametrize("season", SEASONS)
+def test_both_files_come_from_the_build_script(season):
+    assert (sc.CALENDAR_DIR / f"schedule{season[2:4]}-{season[5:7]}.meta.json").exists()
+
+
+# Games per team in the weekly file. A season is built before the NBA posts the
+# two Cup-window games each team plays (Dec 4-11 in 2026-27), so it reads 80
+# until it is regenerated after they are posted (then raise it to 82 here).
+TEAM_GAMES = {"2025-26": 82, "2026-27": 80}
+
+
+@pytest.mark.parametrize("season", SEASONS)
+def test_every_team_plays_the_same_games_and_each_is_in_the_per_day_file(season):
+    """
+    The weekly file must agree with the per-day file. The hand-built 2025-26
+    weekly file didn't (teams at 81 to 83 games, rescheduled December and
+    January games on their old dates) until it was regenerated in v0.4.0.
+    The per-day file may also list the Cup final, which no fantasy week counts.
+    """
+    playing = {}
+    for day, games in sc.games_by_date(season).items():
+        for g in games:
+            for team in (g["homeTeam"], g["awayTeam"]):
+                playing.setdefault(team, set()).add(sc.parse_date(day))
+    weekly = {}
+    for w in sc.iter_weeks(season):
+        for team, days in w["games"].items():
+            weekly.setdefault(team, set()).update(w["start_date"] + timedelta(days=int(d)) for d in days)
+    assert {len(days) for days in weekly.values()} == {TEAM_GAMES[season]}
+    assert len(weekly) == 30
+    for team, days in weekly.items():
+        assert days <= playing[team], (team, sorted(days - playing[team]))
 
 
 def test_2026_27_bounds():

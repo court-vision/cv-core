@@ -5,29 +5,29 @@
             "endDate": "10/26/2025",
             "gameSpan": 6,
             "games": {
-                "OKC": {
-                    "0": true,
-                    "2": true,
+                "ATL": {
+                    "1": true,
+                    "3": true,
                     "4": true
                 },
-                "HOU": {
-                    "0": true,
-                    "3": true
-                },
-                "LAL": {
-                    "0": true,
-                    "3": true,
-                    "5": true
-                },
-                "GSW": {
-                    "0": true,
-                    "2": true,
-                    "3": true
-                },
-                "NYK": {
+                "BKN": {
                     "1": true,
                     "3": true,
                     "5": true
+                },
+                "BOS": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "CHA": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "CHI": {
+                    "1": true,
+                    "4": true
                 },
                 "CLE": {
                     "1": true,
@@ -39,22 +39,40 @@
                     "3": true,
                     "5": true
                 },
-                "SAS": {
+                "DEN": {
+                    "2": true,
+                    "4": true
+                },
+                "DET": {
                     "1": true,
                     "3": true,
                     "5": true
                 },
-                "CHA": {
-                    "1": true,
+                "GSW": {
+                    "0": true,
+                    "2": true,
+                    "3": true
+                },
+                "HOU": {
+                    "0": true,
+                    "3": true
+                },
+                "IND": {
+                    "2": true,
                     "4": true,
                     "5": true
                 },
-                "BKN": {
+                "LAC": {
                     "1": true,
                     "3": true,
                     "5": true
                 },
-                "ORL": {
+                "LAL": {
+                    "0": true,
+                    "3": true,
+                    "5": true
+                },
+                "MEM": {
                     "1": true,
                     "3": true,
                     "4": true
@@ -64,73 +82,7 @@
                     "3": true,
                     "5": true
                 },
-                "ATL": {
-                    "1": true,
-                    "3": true,
-                    "4": true
-                },
-                "TOR": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "BOS": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "PHI": {
-                    "1": true,
-                    "4": true
-                },
-                "CHI": {
-                    "1": true,
-                    "4": true
-                },
-                "DET": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "MEM": {
-                    "1": true,
-                    "3": true,
-                    "4": true
-                },
-                "NOP": {
-                    "1": true,
-                    "3": true
-                },
                 "MIL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "WAS": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "UTA": {
-                    "1": true,
-                    "3": true
-                },
-                "LAC": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "PHX": {
-                    "1": true,
-                    "3": true,
-                    "4": true
-                },
-                "SAC": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "POR": {
                     "1": true,
                     "3": true,
                     "5": true
@@ -140,14 +92,62 @@
                     "3": true,
                     "5": true
                 },
-                "IND": {
-                    "2": true,
-                    "4": true,
+                "NOP": {
+                    "1": true,
+                    "3": true
+                },
+                "NYK": {
+                    "1": true,
+                    "3": true,
                     "5": true
                 },
-                "DEN": {
+                "OKC": {
+                    "0": true,
                     "2": true,
                     "4": true
+                },
+                "ORL": {
+                    "1": true,
+                    "3": true,
+                    "4": true
+                },
+                "PHI": {
+                    "1": true,
+                    "4": true
+                },
+                "PHX": {
+                    "1": true,
+                    "3": true,
+                    "4": true
+                },
+                "POR": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "SAC": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "SAS": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "TOR": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "UTA": {
+                    "1": true,
+                    "3": true
+                },
+                "WAS": {
+                    "1": true,
+                    "3": true,
+                    "5": true
                 }
             }
         },
@@ -156,10 +156,34 @@
             "endDate": "11/02/2025",
             "gameSpan": 7,
             "games": {
-                "DET": {
+                "ATL": {
                     "0": true,
                     "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "BKN": {
+                    "0": true,
+                    "2": true,
+                    "6": true
+                },
+                "BOS": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
                     "5": true
+                },
+                "CHA": {
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "CHI": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
                 },
                 "CLE": {
                     "0": true,
@@ -167,7 +191,7 @@
                     "4": true,
                     "6": true
                 },
-                "MIN": {
+                "DAL": {
                     "0": true,
                     "2": true,
                     "5": true
@@ -177,10 +201,73 @@
                     "2": true,
                     "4": true
                 },
-                "PHI": {
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "GSW": {
                     "0": true,
                     "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "HOU": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "IND": {
+                    "2": true,
                     "4": true,
+                    "5": true
+                },
+                "LAC": {
+                    "1": true,
+                    "4": true
+                },
+                "LAL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "MIL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "MIN": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "NOP": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "NYK": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "OKC": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
                     "6": true
                 },
                 "ORL": {
@@ -189,38 +276,26 @@
                     "3": true,
                     "5": true
                 },
-                "CHI": {
+                "PHI": {
+                    "0": true,
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHX": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "ATL": {
+                "POR": {
                     "0": true,
                     "2": true,
-                    "4": true,
-                    "6": true
+                    "4": true
                 },
-                "HOU": {
-                    "0": true,
+                "SAC": {
+                    "1": true,
                     "2": true,
-                    "5": true
-                },
-                "BKN": {
-                    "0": true,
-                    "2": true,
-                    "6": true
-                },
-                "NOP": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "BOS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
                     "5": true
                 },
                 "SAS": {
@@ -234,90 +309,15 @@
                     "4": true,
                     "6": true
                 },
-                "DAL": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "OKC": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
                 "UTA": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "PHX": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "GSW": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "POR": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
                 "WAS": {
                     "1": true,
                     "3": true,
-                    "5": true
-                },
-                "MIA": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "CHA": {
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "MIL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "NYK": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
-                    "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "LAC": {
-                    "1": true,
-                    "4": true
-                },
-                "IND": {
-                    "2": true,
-                    "4": true,
                     "5": true
                 }
             }
@@ -327,13 +327,62 @@
             "endDate": "11/09/2025",
             "gameSpan": 7,
             "games": {
+                "ATL": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
                 "BKN": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "MIN": {
+                "BOS": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "CHA": {
+                    "1": true,
+                    "4": true
+                },
+                "CHI": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "CLE": {
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "DAL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "DEN": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "GSW": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "HOU": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -345,44 +394,15 @@
                     "5": true,
                     "6": true
                 },
-                "MIL": {
+                "LAC": {
                     "0": true,
                     "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "BOS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "UTA": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "NYK": {
-                    "0": true,
-                    "2": true,
-                    "6": true
-                },
-                "WAS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
+                    "3": true,
                     "5": true
                 },
-                "HOU": {
+                "LAL": {
                     "0": true,
                     "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DAL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
                     "5": true
                 },
                 "MEM": {
@@ -391,16 +411,59 @@
                     "4": true,
                     "6": true
                 },
-                "DET": {
+                "MIA": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "MIL": {
+                    "0": true,
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIN": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "DEN": {
+                "NOP": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "NYK": {
                     "0": true,
                     "2": true,
+                    "6": true
+                },
+                "OKC": {
+                    "1": true,
+                    "2": true,
                     "4": true,
+                    "6": true
+                },
+                "ORL": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "1": true,
+                    "2": true,
+                    "5": true,
+                    "6": true
+                },
+                "PHX": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "POR": {
+                    "0": true,
+                    "2": true,
                     "5": true
                 },
                 "SAC": {
@@ -409,24 +472,7 @@
                     "4": true,
                     "6": true
                 },
-                "POR": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "LAL": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "LAC": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "MIA": {
-                    "0": true,
+                "SAS": {
                     "2": true,
                     "4": true,
                     "5": true
@@ -436,59 +482,13 @@
                     "4": true,
                     "5": true
                 },
-                "ATL": {
-                    "1": true,
-                    "4": true,
-                    "5": true
-                },
-                "ORL": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHI": {
-                    "1": true,
-                    "4": true,
-                    "5": true
-                },
-                "PHI": {
-                    "1": true,
+                "UTA": {
+                    "0": true,
                     "2": true,
-                    "5": true,
-                    "6": true
-                },
-                "NOP": {
-                    "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "CHA": {
-                    "1": true,
                     "4": true
                 },
-                "GSW": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "PHX": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "OKC": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "CLE": {
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "SAS": {
+                "WAS": {
+                    "0": true,
                     "2": true,
                     "4": true,
                     "5": true
@@ -500,103 +500,6 @@
             "endDate": "11/16/2025",
             "gameSpan": 7,
             "games": {
-                "CHA": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "LAL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "DET": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "WAS": {
-                    "0": true,
-                    "2": true,
-                    "6": true
-                },
-                "ORL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "POR": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIA": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "CHI": {
-                    "0": true,
-                    "2": true,
-                    "6": true
-                },
-                "SAS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DAL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "PHX": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "6": true
-                },
-                "NOP": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "UTA": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "MIN": {
-                    "0": true,
-                    "4": true,
-                    "5": true
-                },
-                "LAC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
                 "ATL": {
                     "0": true,
                     "2": true,
@@ -608,48 +511,30 @@
                     "4": true,
                     "6": true
                 },
-                "TOR": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "NYK": {
-                    "1": true,
-                    "2": true,
-                    "4": true
-                },
-                "MEM": {
-                    "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "PHI": {
-                    "1": true,
-                    "4": true
-                },
                 "BOS": {
                     "1": true,
                     "2": true,
                     "6": true
                 },
-                "OKC": {
-                    "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "GSW": {
-                    "1": true,
+                "CHA": {
+                    "0": true,
                     "2": true,
                     "4": true,
+                    "5": true
+                },
+                "CHI": {
+                    "0": true,
+                    "2": true,
                     "6": true
                 },
-                "IND": {
-                    "1": true,
+                "CLE": {
+                    "0": true,
+                    "2": true,
                     "3": true,
                     "5": true
                 },
-                "SAC": {
-                    "1": true,
+                "DAL": {
+                    "0": true,
                     "2": true,
                     "4": true,
                     "6": true
@@ -659,9 +544,124 @@
                     "2": true,
                     "5": true
                 },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "GSW": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "HOU": {
                     "2": true,
                     "4": true,
+                    "6": true
+                },
+                "IND": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "LAC": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "LAL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "MEM": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "MIA": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "MIL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "MIN": {
+                    "0": true,
+                    "4": true,
+                    "5": true
+                },
+                "NOP": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "NYK": {
+                    "1": true,
+                    "2": true,
+                    "4": true
+                },
+                "OKC": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "ORL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "1": true,
+                    "4": true
+                },
+                "PHX": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "6": true
+                },
+                "POR": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAC": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAS": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "TOR": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "UTA": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "WAS": {
+                    "0": true,
+                    "2": true,
                     "6": true
                 }
             }
@@ -671,107 +671,11 @@
             "endDate": "11/23/2025",
             "gameSpan": 7,
             "games": {
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIL": {
-                    "0": true,
-                    "3": true,
-                    "5": true
-                },
-                "DET": {
-                    "0": true,
-                    "1": true,
-                    "5": true
-                },
-                "IND": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "PHI": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "6": true
-                },
-                "LAC": {
-                    "0": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "MIA": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "NYK": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "TOR": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHA": {
-                    "0": true,
-                    "2": true,
-                    "5": true,
-                    "6": true
-                },
-                "MIN": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "DAL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "NOP": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "OKC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DEN": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "CHI": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "ORL": {
+                "ATL": {
                     "1": true,
                     "3": true,
                     "5": true,
                     "6": true
-                },
-                "GSW": {
-                    "1": true,
-                    "2": true,
-                    "4": true
                 },
                 "BKN": {
                     "1": true,
@@ -783,15 +687,63 @@
                     "4": true,
                     "6": true
                 },
-                "ATL": {
+                "CHA": {
+                    "0": true,
+                    "2": true,
+                    "5": true,
+                    "6": true
+                },
+                "CHI": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "CLE": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DAL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "DEN": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "DET": {
+                    "0": true,
                     "1": true,
+                    "5": true
+                },
+                "GSW": {
+                    "1": true,
+                    "2": true,
+                    "4": true
+                },
+                "HOU": {
+                    "2": true,
+                    "4": true
+                },
+                "IND": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "LAC": {
+                    "0": true,
                     "3": true,
                     "5": true,
                     "6": true
                 },
-                "SAS": {
+                "LAL": {
                     "1": true,
-                    "3": true,
                     "6": true
                 },
                 "MEM": {
@@ -799,11 +751,52 @@
                     "3": true,
                     "5": true
                 },
-                "LAL": {
-                    "1": true,
+                "MIA": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
                     "6": true
                 },
-                "UTA": {
+                "MIL": {
+                    "0": true,
+                    "3": true,
+                    "5": true
+                },
+                "MIN": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "NOP": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "NYK": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "OKC": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "ORL": {
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "PHI": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "6": true
+                },
+                "PHX": {
                     "1": true,
                     "4": true,
                     "6": true
@@ -814,23 +807,30 @@
                     "4": true,
                     "6": true
                 },
-                "PHX": {
+                "SAC": {
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "SAS": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "TOR": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "UTA": {
                     "1": true,
                     "4": true,
                     "6": true
                 },
-                "HOU": {
-                    "2": true,
-                    "4": true
-                },
                 "WAS": {
                     "2": true,
                     "4": true,
-                    "5": true
-                },
-                "SAC": {
-                    "2": true,
-                    "3": true,
                     "5": true
                 }
             }
@@ -840,141 +840,13 @@
             "endDate": "11/30/2025",
             "gameSpan": 7,
             "games": {
-                "IND": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "DET": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "TOR": {
-                    "0": true,
-                    "2": true,
-                    "5": true,
-                    "6": true
-                },
-                "CLE": {
-                    "0": true,
-                    "4": true,
-                    "6": true
-                },
-                "BKN": {
-                    "0": true,
-                    "4": true,
-                    "5": true
-                },
-                "NYK": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIA": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "DAL": {
-                    "0": true,
-                    "4": true,
-                    "5": true
-                },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DEN": {
-                    "0": true,
-                    "4": true,
-                    "5": true
-                },
-                "MIL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "POR": {
-                    "0": true,
-                    "2": true,
-                    "6": true
-                },
-                "NOP": {
-                    "0": true,
-                    "2": true,
-                    "5": true,
-                    "6": true
-                },
-                "CHI": {
-                    "0": true,
-                    "4": true,
-                    "5": true
-                },
-                "PHX": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "HOU": {
-                    "0": true,
-                    "2": true,
-                    "6": true
-                },
-                "GSW": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "UTA": {
-                    "0": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIN": {
-                    "0": true,
-                    "2": true,
-                    "5": true,
-                    "6": true
-                },
-                "WAS": {
-                    "1": true,
-                    "4": true
-                },
                 "ATL": {
                     "1": true,
                     "4": true,
                     "6": true
                 },
-                "PHI": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "ORL": {
-                    "1": true,
-                    "4": true
-                },
-                "LAL": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAC": {
-                    "1": true,
+                "BKN": {
+                    "0": true,
                     "4": true,
                     "5": true
                 },
@@ -988,7 +860,120 @@
                     "4": true,
                     "5": true
                 },
+                "CHI": {
+                    "0": true,
+                    "4": true,
+                    "5": true
+                },
+                "CLE": {
+                    "0": true,
+                    "4": true,
+                    "6": true
+                },
+                "DAL": {
+                    "0": true,
+                    "4": true,
+                    "5": true
+                },
+                "DEN": {
+                    "0": true,
+                    "4": true,
+                    "5": true
+                },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "GSW": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "HOU": {
+                    "0": true,
+                    "2": true,
+                    "6": true
+                },
+                "IND": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "LAC": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "LAL": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "MIL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "MIN": {
+                    "0": true,
+                    "2": true,
+                    "5": true,
+                    "6": true
+                },
+                "NOP": {
+                    "0": true,
+                    "2": true,
+                    "5": true,
+                    "6": true
+                },
+                "NYK": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "OKC": {
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "ORL": {
+                    "1": true,
+                    "4": true
+                },
+                "PHI": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHX": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "POR": {
+                    "0": true,
+                    "2": true,
+                    "6": true
+                },
+                "SAC": {
+                    "0": true,
                     "2": true,
                     "4": true,
                     "6": true
@@ -997,6 +982,21 @@
                     "2": true,
                     "4": true,
                     "6": true
+                },
+                "TOR": {
+                    "0": true,
+                    "2": true,
+                    "5": true,
+                    "6": true
+                },
+                "UTA": {
+                    "0": true,
+                    "4": true,
+                    "6": true
+                },
+                "WAS": {
+                    "1": true,
+                    "4": true
                 }
             }
         },
@@ -1005,36 +1005,7 @@
             "endDate": "12/07/2025",
             "gameSpan": 7,
             "games": {
-                "DET": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
                 "ATL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "IND": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "WAS": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "MIL": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -1046,25 +1017,13 @@
                     "3": true,
                     "5": true
                 },
-                "CHA": {
-                    "0": true,
-                    "2": true,
+                "BOS": {
+                    "1": true,
+                    "3": true,
                     "4": true,
                     "6": true
                 },
-                "MIA": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "LAC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "ORL": {
+                "CHA": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -1076,11 +1035,11 @@
                     "4": true,
                     "6": true
                 },
-                "DEN": {
+                "CLE": {
                     "0": true,
                     "2": true,
                     "4": true,
-                    "6": true
+                    "5": true
                 },
                 "DAL": {
                     "0": true,
@@ -1088,13 +1047,36 @@
                     "4": true,
                     "5": true
                 },
-                "UTA": {
+                "DEN": {
                     "0": true,
-                    "3": true,
+                    "2": true,
                     "4": true,
                     "6": true
                 },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "GSW": {
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
                 "HOU": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "IND": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "LAC": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -1106,43 +1088,21 @@
                     "4": true,
                     "6": true
                 },
-                "PHX": {
+                "MEM": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
                     "0": true,
-                    "4": true
-                },
-                "PHI": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "TOR": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "POR": {
-                    "1": true,
                     "2": true,
                     "4": true,
-                    "6": true
+                    "5": true
                 },
-                "BOS": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "NYK": {
-                    "1": true,
+                "MIL": {
+                    "0": true,
                     "2": true,
                     "4": true,
-                    "6": true
-                },
-                "NOP": {
-                    "1": true,
-                    "3": true,
                     "5": true
                 },
                 "MIN": {
@@ -1150,20 +1110,15 @@
                     "3": true,
                     "5": true
                 },
-                "SAS": {
-                    "1": true,
-                    "2": true,
-                    "4": true
-                },
-                "MEM": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "GSW": {
+                "NOP": {
                     "1": true,
                     "3": true,
-                    "5": true,
+                    "5": true
+                },
+                "NYK": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
                     "6": true
                 },
                 "OKC": {
@@ -1171,8 +1126,53 @@
                     "4": true,
                     "6": true
                 },
+                "ORL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHX": {
+                    "0": true,
+                    "4": true
+                },
+                "POR": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "SAC": {
                     "2": true,
+                    "5": true
+                },
+                "SAS": {
+                    "1": true,
+                    "2": true,
+                    "4": true
+                },
+                "TOR": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "UTA": {
+                    "0": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "WAS": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
                     "5": true
                 }
             }
@@ -1182,78 +1182,6 @@
             "endDate": "12/14/2025",
             "gameSpan": 7,
             "games": {
-                "IND": {
-                    "0": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIN": {
-                    "0": true,
-                    "4": true,
-                    "6": true
-                },
-                "NOP": {
-                    "0": true,
-                    "3": true,
-                    "6": true
-                },
-                "PHX": {
-                    "0": true,
-                    "2": true,
-                    "6": true
-                },
-                "SAC": {
-                    "0": true,
-                    "3": true,
-                    "6": true
-                },
-                "SAS": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "MIA": {
-                    "1": true
-                },
-                "NYK": {
-                    "1": true,
-                    "5": true
-                },
-                "ORL": {
-                    "1": true,
-                    "5": true
-                },
-                "TOR": {
-                    "1": true
-                },
-                "LAL": {
-                    "2": true,
-                    "6": true
-                },
-                "OKC": {
-                    "2": true,
-                    "5": true
-                },
-                "BOS": {
-                    "3": true
-                },
-                "DEN": {
-                    "3": true
-                },
-                "HOU": {
-                    "3": true
-                },
-                "LAC": {
-                    "3": true
-                },
-                "MIL": {
-                    "3": true,
-                    "6": true
-                },
-                "POR": {
-                    "3": true,
-                    "6": true
-                },
                 "ATL": {
                     "4": true,
                     "6": true
@@ -1261,6 +1189,9 @@
                 "BKN": {
                     "4": true,
                     "6": true
+                },
+                "BOS": {
+                    "3": true
                 },
                 "CHA": {
                     "4": true,
@@ -1277,6 +1208,9 @@
                 "DAL": {
                     "4": true
                 },
+                "DEN": {
+                    "3": true
+                },
                 "DET": {
                     "4": true
                 },
@@ -1284,12 +1218,78 @@
                     "4": true,
                     "6": true
                 },
+                "HOU": {
+                    "3": true
+                },
+                "IND": {
+                    "0": true,
+                    "4": true,
+                    "6": true
+                },
+                "LAC": {
+                    "3": true
+                },
+                "LAL": {
+                    "2": true,
+                    "6": true
+                },
                 "MEM": {
                     "4": true
+                },
+                "MIA": {
+                    "1": true
+                },
+                "MIL": {
+                    "3": true,
+                    "6": true
+                },
+                "MIN": {
+                    "0": true,
+                    "4": true,
+                    "6": true
+                },
+                "NOP": {
+                    "0": true,
+                    "3": true,
+                    "6": true
+                },
+                "NYK": {
+                    "1": true,
+                    "5": true
+                },
+                "OKC": {
+                    "2": true,
+                    "5": true
+                },
+                "ORL": {
+                    "1": true,
+                    "5": true
                 },
                 "PHI": {
                     "4": true,
                     "6": true
+                },
+                "PHX": {
+                    "0": true,
+                    "2": true,
+                    "6": true
+                },
+                "POR": {
+                    "3": true,
+                    "6": true
+                },
+                "SAC": {
+                    "0": true,
+                    "3": true,
+                    "6": true
+                },
+                "SAS": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "TOR": {
+                    "1": true
                 },
                 "UTA": {
                     "4": true
@@ -1305,6 +1305,24 @@
             "endDate": "12/21/2025",
             "gameSpan": 7,
             "games": {
+                "ATL": {
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "BKN": {
+                    "3": true,
+                    "6": true
+                },
+                "BOS": {
+                    "0": true,
+                    "4": true,
+                    "5": true
+                },
+                "CHA": {
+                    "3": true,
+                    "5": true
+                },
                 "CHI": {
                     "2": true,
                     "4": true,
@@ -1314,56 +1332,51 @@
                     "2": true,
                     "4": true
                 },
-                "MIN": {
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MEM": {
-                    "2": true,
+                "DAL": {
+                    "0": true,
+                    "3": true,
                     "5": true
                 },
-                "OKC": {
-                    "2": true,
-                    "4": true
-                },
-                "LAC": {
-                    "2": true,
+                "DEN": {
+                    "0": true,
+                    "3": true,
                     "5": true
                 },
-                "SAS": {
-                    "2": true,
-                    "4": true,
-                    "6": true
+                "DET": {
+                    "0": true,
+                    "3": true,
+                    "5": true
                 },
-                "WAS": {
-                    "2": true,
+                "GSW": {
+                    "3": true,
+                    "5": true
+                },
+                "HOU": {
+                    "0": true,
+                    "3": true,
                     "5": true,
-                    "6": true
-                },
-                "CHA": {
-                    "3": true,
-                    "5": true
-                },
-                "ATL": {
-                    "3": true,
-                    "4": true,
                     "6": true
                 },
                 "IND": {
                     "3": true,
                     "5": true
                 },
-                "NYK": {
+                "LAC": {
+                    "0": true,
                     "3": true,
-                    "4": true,
-                    "6": true
+                    "5": true
                 },
-                "BKN": {
+                "LAL": {
                     "3": true,
-                    "6": true
+                    "5": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "5": true
                 },
                 "MIA": {
+                    "0": true,
                     "3": true,
                     "4": true,
                     "6": true
@@ -1372,49 +1385,33 @@
                     "3": true,
                     "6": true
                 },
-                "TOR": {
-                    "3": true,
-                    "5": true,
+                "MIN": {
+                    "2": true,
+                    "4": true,
                     "6": true
                 },
                 "NOP": {
                     "3": true,
                     "5": true
                 },
-                "HOU": {
+                "NYK": {
                     "3": true,
-                    "5": true,
+                    "4": true,
                     "6": true
                 },
-                "DAL": {
+                "OKC": {
                     "3": true,
-                    "5": true
-                },
-                "DET": {
-                    "3": true,
-                    "5": true
-                },
-                "DEN": {
-                    "3": true,
-                    "5": true
+                    "4": true
                 },
                 "ORL": {
                     "3": true,
                     "5": true
                 },
+                "PHI": {
+                    "4": true,
+                    "5": true
+                },
                 "PHX": {
-                    "3": true,
-                    "5": true
-                },
-                "GSW": {
-                    "3": true,
-                    "5": true
-                },
-                "UTA": {
-                    "3": true,
-                    "5": true
-                },
-                "LAL": {
                     "3": true,
                     "5": true
                 },
@@ -1427,13 +1424,26 @@
                     "5": true,
                     "6": true
                 },
-                "BOS": {
+                "SAS": {
+                    "3": true,
                     "4": true,
+                    "6": true
+                },
+                "TOR": {
+                    "0": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "UTA": {
+                    "0": true,
+                    "3": true,
                     "5": true
                 },
-                "PHI": {
-                    "4": true,
-                    "5": true
+                "WAS": {
+                    "3": true,
+                    "5": true,
+                    "6": true
                 }
             }
         },
@@ -1442,32 +1452,34 @@
             "endDate": "12/28/2025",
             "gameSpan": 7,
             "games": {
-                "CLE": {
-                    "0": true,
+                "ATL": {
                     "1": true,
-                    "3": true,
+                    "4": true,
                     "5": true
                 },
-                "CHA": {
-                    "0": true,
+                "BKN": {
                     "1": true,
-                    "4": true
+                    "5": true
                 },
                 "BOS": {
                     "0": true,
                     "4": true,
                     "6": true
                 },
-                "IND": {
+                "CHA": {
                     "0": true,
+                    "1": true,
+                    "4": true
+                },
+                "CHI": {
                     "1": true,
                     "4": true,
                     "5": true
                 },
-                "NOP": {
+                "CLE": {
                     "0": true,
                     "1": true,
-                    "4": true,
+                    "3": true,
                     "5": true
                 },
                 "DAL": {
@@ -1482,19 +1494,7 @@
                     "3": true,
                     "5": true
                 },
-                "UTA": {
-                    "0": true,
-                    "1": true,
-                    "4": true,
-                    "5": true
-                },
-                "OKC": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "MEM": {
+                "DET": {
                     "0": true,
                     "1": true,
                     "4": true,
@@ -1505,8 +1505,77 @@
                     "3": true,
                     "6": true
                 },
+                "HOU": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "IND": {
+                    "0": true,
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "LAC": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "LAL": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "MEM": {
+                    "0": true,
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "MIL": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "MIN": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "NOP": {
+                    "0": true,
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "NYK": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "OKC": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
                 "ORL": {
                     "0": true,
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "PHI": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHX": {
                     "1": true,
                     "4": true,
                     "5": true
@@ -1517,44 +1586,14 @@
                     "4": true,
                     "6": true
                 },
-                "DET": {
-                    "0": true,
+                "SAC": {
                     "1": true,
-                    "4": true,
+                    "5": true,
                     "6": true
                 },
-                "WAS": {
+                "SAS": {
                     "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "PHI": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "BKN": {
-                    "1": true,
-                    "5": true
-                },
-                "ATL": {
-                    "1": true,
-                    "4": true,
-                    "5": true
-                },
-                "CHI": {
-                    "1": true,
-                    "4": true,
-                    "5": true
-                },
-                "MIL": {
-                    "1": true,
-                    "4": true,
-                    "5": true
-                },
-                "MIA": {
-                    "1": true,
-                    "4": true,
+                    "3": true,
                     "5": true
                 },
                 "TOR": {
@@ -1562,45 +1601,16 @@
                     "4": true,
                     "6": true
                 },
-                "MIN": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "NYK": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "SAS": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "PHX": {
+                "UTA": {
+                    "0": true,
                     "1": true,
                     "4": true,
                     "5": true
                 },
-                "LAL": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "SAC": {
-                    "1": true,
-                    "5": true,
-                    "6": true
-                },
-                "LAC": {
+                "WAS": {
                     "1": true,
                     "4": true,
                     "6": true
-                },
-                "HOU": {
-                    "1": true,
-                    "3": true,
-                    "5": true
                 }
             }
         },
@@ -1609,29 +1619,11 @@
             "endDate": "01/04/2026",
             "gameSpan": 7,
             "games": {
-                "CHA": {
+                "ATL": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "5": true
-                },
-                "MIL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "WAS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "PHX": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
                 },
                 "BKN": {
                     "0": true,
@@ -1639,34 +1631,16 @@
                     "4": true,
                     "6": true
                 },
-                "GSW": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "MIA": {
-                    "0": true,
+                "BOS": {
+                    "1": true,
                     "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "DEN": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "TOR": {
-                    "0": true,
-                    "2": true,
                     "5": true
                 },
-                "ORL": {
+                "CHA": {
                     "0": true,
                     "2": true,
                     "4": true,
-                    "6": true
+                    "5": true
                 },
                 "CHI": {
                     "0": true,
@@ -1674,11 +1648,33 @@
                     "4": true,
                     "5": true
                 },
-                "MIN": {
+                "CLE": {
                     "0": true,
                     "2": true,
-                    "5": true,
+                    "4": true,
                     "6": true
+                },
+                "DAL": {
+                    "0": true,
+                    "3": true,
+                    "5": true
+                },
+                "DEN": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DET": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "GSW": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
                 },
                 "HOU": {
                     "0": true,
@@ -1689,6 +1685,39 @@
                     "0": true,
                     "2": true,
                     "4": true,
+                    "6": true
+                },
+                "LAC": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "LAL": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "MEM": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
+                    "0": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "MIL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIN": {
+                    "0": true,
+                    "2": true,
+                    "5": true,
                     "6": true
                 },
                 "NOP": {
@@ -1709,19 +1738,18 @@
                     "4": true,
                     "6": true
                 },
-                "ATL": {
+                "ORL": {
                     "0": true,
                     "2": true,
                     "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "1": true,
+                    "3": true,
                     "5": true
                 },
-                "SAS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "CLE": {
+                "PHX": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -1733,19 +1761,21 @@
                     "4": true,
                     "5": true
                 },
-                "DAL": {
-                    "0": true,
-                    "3": true,
-                    "5": true
-                },
-                "MEM": {
+                "SAC": {
                     "1": true,
+                    "3": true,
                     "4": true,
                     "6": true
                 },
-                "PHI": {
-                    "1": true,
-                    "3": true,
+                "SAS": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "TOR": {
+                    "0": true,
+                    "2": true,
                     "5": true
                 },
                 "UTA": {
@@ -1753,29 +1783,9 @@
                     "3": true,
                     "5": true
                 },
-                "BOS": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "LAL": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "DET": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "LAC": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "SAC": {
-                    "1": true,
-                    "3": true,
+                "WAS": {
+                    "0": true,
+                    "2": true,
                     "4": true,
                     "6": true
                 }
@@ -1786,13 +1796,13 @@
             "endDate": "01/11/2026",
             "gameSpan": 7,
             "games": {
-                "DET": {
+                "ATL": {
                     "0": true,
                     "2": true,
-                    "5": true
+                    "4": true,
+                    "6": true
                 },
-                "NYK": {
-                    "0": true,
+                "BKN": {
                     "2": true,
                     "4": true,
                     "6": true
@@ -1803,19 +1813,39 @@
                     "4": true,
                     "5": true
                 },
-                "CHI": {
+                "CHA": {
                     "0": true,
                     "2": true,
                     "3": true,
                     "5": true
                 },
-                "TOR": {
+                "CHI": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "CLE": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "DAL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "DEN": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "ATL": {
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "GSW": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -1827,35 +1857,10 @@
                     "4": true,
                     "6": true
                 },
-                "PHX": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "OKC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHA": {
-                    "0": true,
-                    "2": true,
+                "IND": {
+                    "1": true,
                     "3": true,
                     "5": true
-                },
-                "PHI": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DEN": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
                 },
                 "LAC": {
                     "0": true,
@@ -1863,45 +1868,10 @@
                     "4": true,
                     "5": true
                 },
-                "GSW": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "POR": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "UTA": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "IND": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "CLE": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "WAS": {
+                "LAL": {
                     "1": true,
                     "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "ORL": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
+                    "4": true
                 },
                 "MEM": {
                     "1": true,
@@ -1909,19 +1879,17 @@
                     "4": true,
                     "6": true
                 },
-                "SAS": {
+                "MIA": {
                     "1": true,
-                    "2": true,
                     "5": true,
+                    "6": true
+                },
+                "MIL": {
+                    "2": true,
+                    "4": true,
                     "6": true
                 },
                 "MIN": {
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "MIA": {
                     "1": true,
                     "3": true,
                     "5": true,
@@ -1933,27 +1901,67 @@
                     "4": true,
                     "6": true
                 },
-                "LAL": {
+                "NYK": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "OKC": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "ORL": {
                     "1": true,
                     "2": true,
-                    "4": true
+                    "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHX": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "POR": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
                 },
                 "SAC": {
                     "1": true,
                     "4": true,
                     "6": true
                 },
-                "DAL": {
+                "SAS": {
                     "1": true,
-                    "3": true,
-                    "5": true
+                    "2": true,
+                    "5": true,
+                    "6": true
                 },
-                "BKN": {
+                "TOR": {
+                    "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "MIL": {
+                "UTA": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "WAS": {
+                    "1": true,
                     "2": true,
                     "4": true,
                     "6": true
@@ -1965,35 +1973,35 @@
             "endDate": "01/18/2026",
             "gameSpan": 7,
             "games": {
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "UTA": {
-                    "0": true,
-                    "2": true,
+                "ATL": {
+                    "1": true,
                     "3": true,
                     "5": true
                 },
-                "IND": {
+                "BKN": {
                     "0": true,
                     "2": true,
                     "4": true,
-                    "5": true
+                    "6": true
                 },
                 "BOS": {
                     "0": true,
                     "3": true,
                     "5": true
                 },
-                "TOR": {
+                "CHA": {
                     "0": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "CHI": {
+                    "1": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "PHI": {
+                "CLE": {
                     "0": true,
                     "2": true,
                     "4": true
@@ -2004,42 +2012,17 @@
                     "3": true,
                     "5": true
                 },
-                "BKN": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAL": {
-                    "0": true,
+                "DEN": {
                     "1": true,
-                    "3": true,
+                    "2": true,
                     "5": true,
                     "6": true
                 },
-                "LAC": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "CHA": {
-                    "0": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "MIA": {
-                    "1": true,
+                "DET": {
                     "3": true,
                     "5": true
                 },
-                "PHX": {
+                "GSW": {
                     "1": true,
                     "3": true,
                     "5": true
@@ -2050,11 +2033,32 @@
                     "4": true,
                     "6": true
                 },
-                "CHI": {
-                    "1": true,
+                "IND": {
+                    "0": true,
                     "2": true,
                     "4": true,
+                    "5": true
+                },
+                "LAC": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "LAL": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "5": true,
                     "6": true
+                },
+                "MEM": {
+                    "3": true,
+                    "6": true
+                },
+                "MIA": {
+                    "1": true,
+                    "3": true,
+                    "5": true
                 },
                 "MIL": {
                     "1": true,
@@ -2071,28 +2075,26 @@
                     "4": true,
                     "6": true
                 },
-                "DEN": {
-                    "1": true,
+                "NYK": {
                     "2": true,
-                    "5": true,
-                    "6": true
+                    "3": true,
+                    "5": true
                 },
                 "OKC": {
                     "1": true,
                     "3": true,
                     "5": true
                 },
-                "SAS": {
-                    "1": true,
+                "ORL": {
                     "3": true,
-                    "5": true
+                    "6": true
                 },
-                "ATL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
+                "PHI": {
+                    "0": true,
+                    "2": true,
+                    "4": true
                 },
-                "GSW": {
+                "PHX": {
                     "1": true,
                     "3": true,
                     "5": true
@@ -2103,7 +2105,25 @@
                     "5": true,
                     "6": true
                 },
-                "NYK": {
+                "SAC": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAS": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "TOR": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "UTA": {
+                    "0": true,
                     "2": true,
                     "3": true,
                     "5": true
@@ -2111,18 +2131,6 @@
                 "WAS": {
                     "2": true,
                     "4": true,
-                    "5": true
-                },
-                "ORL": {
-                    "3": true,
-                    "6": true
-                },
-                "MEM": {
-                    "3": true,
-                    "6": true
-                },
-                "DET": {
-                    "3": true,
                     "5": true
                 }
             }
@@ -2137,36 +2145,7 @@
                     "2": true,
                     "4": true
                 },
-                "MIL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "OKC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "NYK": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "DAL": {
-                    "0": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "DET": {
+                "BKN": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -2178,10 +2157,53 @@
                     "4": true,
                     "5": true
                 },
-                "WAS": {
+                "CHA": {
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "CHI": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "CLE": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "DAL": {
                     "0": true,
                     "3": true,
                     "5": true
+                },
+                "DEN": {
+                    "1": true,
+                    "3": true,
+                    "4": true
+                },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "GSW": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "HOU": {
+                    "1": true,
+                    "3": true,
+                    "4": true
+                },
+                "IND": {
+                    "0": true,
+                    "2": true,
+                    "4": true
                 },
                 "LAC": {
                     "0": true,
@@ -2189,26 +2211,71 @@
                     "3": true,
                     "6": true
                 },
+                "LAL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "MEM": {
+                    "2": true,
+                    "4": true
+                },
+                "MIA": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "MIL": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "MIN": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "NOP": {
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "NYK": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "OKC": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "ORL": {
+                    "3": true,
+                    "5": true
+                },
                 "PHI": {
                     "0": true,
                     "1": true,
                     "3": true,
                     "5": true
                 },
-                "IND": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "BKN": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
                 "PHX": {
                     "0": true,
                     "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "POR": {
+                    "3": true,
+                    "4": true
+                },
+                "SAC": {
+                    "1": true,
+                    "2": true,
                     "4": true,
                     "6": true
                 },
@@ -2218,85 +2285,22 @@
                     "3": true,
                     "6": true
                 },
-                "UTA": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "GSW": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "MIA": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "CHI": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "HOU": {
-                    "1": true,
-                    "3": true,
-                    "4": true
-                },
-                "MIN": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "DEN": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
                 "TOR": {
                     "1": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "SAC": {
+                "UTA": {
+                    "0": true,
                     "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHA": {
-                    "2": true,
                     "3": true,
                     "5": true
                 },
-                "MEM": {
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "NOP": {
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "ORL": {
+                "WAS": {
+                    "0": true,
                     "3": true,
                     "5": true
-                },
-                "POR": {
-                    "3": true,
-                    "4": true
                 }
             }
         },
@@ -2305,40 +2309,17 @@
             "endDate": "02/01/2026",
             "gameSpan": 7,
             "games": {
-                "CHA": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "PHI": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "ORL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
                 "ATL": {
                     "0": true,
                     "2": true,
                     "3": true,
                     "5": true
                 },
-                "IND": {
-                    "0": true,
-                    "2": true,
-                    "5": true
+                "BKN": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
                 },
                 "BOS": {
                     "0": true,
@@ -2346,78 +2327,28 @@
                     "4": true,
                     "6": true
                 },
-                "POR": {
+                "CHA": {
                     "0": true,
-                    "1": true,
-                    "4": true,
-                    "6": true
+                    "2": true,
+                    "3": true,
+                    "5": true
                 },
                 "CHI": {
                     "0": true,
                     "2": true,
-                    "4": true,
+                    "3": true,
+                    "5": true,
                     "6": true
                 },
-                "LAL": {
+                "CLE": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "HOU": {
-                    "0": true,
+                "DAL": {
                     "2": true,
                     "3": true,
-                    "5": true
-                },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "MIN": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "GSW": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "WAS": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "NYK": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIL": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "OKC": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "NOP": {
-                    "1": true,
-                    "4": true,
                     "5": true
                 },
                 "DEN": {
@@ -2432,15 +2363,109 @@
                     "4": true,
                     "6": true
                 },
+                "GSW": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "HOU": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "IND": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "LAC": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "LAL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "MIA": {
+                    "2": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "MIL": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "MIN": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "NOP": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "NYK": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "OKC": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "ORL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
                 "PHX": {
                     "1": true,
                     "3": true,
                     "4": true,
                     "6": true
                 },
-                "BKN": {
+                "POR": {
+                    "0": true,
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAC": {
                     "1": true,
                     "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAS": {
+                    "2": true,
+                    "5": true,
+                    "6": true
+                },
+                "TOR": {
+                    "2": true,
                     "4": true,
                     "6": true
                 },
@@ -2450,29 +2475,10 @@
                     "4": true,
                     "6": true
                 },
-                "LAC": {
+                "WAS": {
                     "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIA": {
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "TOR": {
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DAL": {
-                    "2": true,
                     "3": true,
-                    "5": true
-                },
-                "SAS": {
-                    "2": true,
-                    "5": true,
+                    "4": true,
                     "6": true
                 }
             }
@@ -2482,21 +2488,55 @@
             "endDate": "02/08/2026",
             "gameSpan": 7,
             "games": {
+                "ATL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "BKN": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "BOS": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "CHA": {
                     "0": true,
                     "3": true,
                     "5": true
                 },
-                "NOP": {
-                    "0": true,
+                "CHI": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "CLE": {
                     "2": true,
+                    "5": true
+                },
+                "DAL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "DEN": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "DET": {
+                    "1": true,
+                    "3": true,
                     "4": true
                 },
-                "IND": {
-                    "0": true,
+                "GSW": {
                     "1": true,
-                    "4": true,
-                    "6": true
+                    "3": true,
+                    "5": true
                 },
                 "HOU": {
                     "0": true,
@@ -2504,15 +2544,9 @@
                     "3": true,
                     "5": true
                 },
-                "MEM": {
+                "IND": {
                     "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "MIN": {
-                    "0": true,
-                    "2": true,
+                    "1": true,
                     "4": true,
                     "6": true
                 },
@@ -2522,21 +2556,84 @@
                     "4": true,
                     "6": true
                 },
+                "LAL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "MIA": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIL": {
+                    "1": true,
+                    "2": true,
+                    "4": true
+                },
+                "MIN": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "NOP": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "NYK": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "OKC": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "ORL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
                 "PHI": {
                     "0": true,
                     "1": true,
                     "3": true,
                     "5": true
                 },
-                "DET": {
+                "PHX": {
                     "1": true,
                     "3": true,
-                    "4": true
-                },
-                "DEN": {
-                    "1": true,
-                    "2": true,
                     "5": true
+                },
+                "POR": {
+                    "1": true,
+                    "4": true,
+                    "5": true
+                },
+                "SAC": {
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "SAS": {
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "TOR": {
+                    "2": true,
+                    "3": true,
+                    "6": true
                 },
                 "UTA": {
                     "1": true,
@@ -2548,97 +2645,6 @@
                     "3": true,
                     "5": true,
                     "6": true
-                },
-                "NYK": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "BKN": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "LAL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "MIA": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "ATL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "DAL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "BOS": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIL": {
-                    "1": true,
-                    "2": true,
-                    "4": true
-                },
-                "CHI": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "OKC": {
-                    "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "ORL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "GSW": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "POR": {
-                    "1": true,
-                    "4": true,
-                    "5": true
-                },
-                "PHX": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "TOR": {
-                    "2": true,
-                    "3": true,
-                    "6": true
-                },
-                "SAS": {
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "SAC": {
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "CLE": {
-                    "2": true,
-                    "5": true
                 }
             }
         },
@@ -2647,7 +2653,53 @@
             "endDate": "02/22/2026",
             "gameSpan": 14,
             "games": {
+                "ATL": {
+                    "0": true,
+                    "2": true,
+                    "10": true,
+                    "11": true,
+                    "13": true
+                },
+                "BKN": {
+                    "0": true,
+                    "2": true,
+                    "10": true,
+                    "11": true,
+                    "13": true
+                },
+                "BOS": {
+                    "2": true,
+                    "10": true,
+                    "13": true
+                },
                 "CHA": {
+                    "0": true,
+                    "2": true,
+                    "10": true,
+                    "11": true,
+                    "13": true
+                },
+                "CHI": {
+                    "0": true,
+                    "2": true,
+                    "10": true,
+                    "12": true,
+                    "13": true
+                },
+                "CLE": {
+                    "0": true,
+                    "2": true,
+                    "10": true,
+                    "11": true,
+                    "13": true
+                },
+                "DAL": {
+                    "1": true,
+                    "3": true,
+                    "11": true,
+                    "13": true
+                },
+                "DEN": {
                     "0": true,
                     "2": true,
                     "10": true,
@@ -2660,38 +2712,50 @@
                     "10": true,
                     "12": true
                 },
-                "BKN": {
+                "GSW": {
                     "0": true,
+                    "2": true,
+                    "10": true,
+                    "13": true
+                },
+                "HOU": {
+                    "1": true,
+                    "2": true,
+                    "10": true,
+                    "12": true
+                },
+                "IND": {
+                    "1": true,
                     "2": true,
                     "10": true,
                     "11": true,
                     "13": true
                 },
-                "CHI": {
-                    "0": true,
+                "LAC": {
+                    "1": true,
                     "2": true,
                     "10": true,
-                    "12": true,
+                    "11": true,
                     "13": true
+                },
+                "LAL": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "11": true,
+                    "13": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "11": true,
+                    "12": true
                 },
                 "MIA": {
                     "0": true,
                     "2": true,
                     "11": true,
                     "12": true
-                },
-                "UTA": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "11": true
-                },
-                "ORL": {
-                    "0": true,
-                    "2": true,
-                    "10": true,
-                    "12": true,
-                    "13": true
                 },
                 "MIL": {
                     "0": true,
@@ -2706,56 +2770,17 @@
                     "11": true,
                     "13": true
                 },
-                "ATL": {
-                    "0": true,
-                    "2": true,
-                    "10": true,
-                    "11": true,
-                    "13": true
-                },
                 "NOP": {
                     "0": true,
                     "2": true,
                     "11": true,
                     "12": true
                 },
-                "SAC": {
-                    "0": true,
-                    "2": true,
-                    "10": true,
-                    "12": true
-                },
-                "DEN": {
-                    "0": true,
-                    "2": true,
-                    "10": true,
-                    "11": true,
-                    "13": true
-                },
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "10": true,
-                    "11": true,
-                    "13": true
-                },
-                "GSW": {
-                    "0": true,
-                    "2": true,
-                    "10": true,
-                    "13": true
-                },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "11": true,
-                    "12": true
-                },
-                "LAL": {
-                    "0": true,
+                "NYK": {
                     "1": true,
-                    "3": true,
-                    "11": true,
+                    "2": true,
+                    "10": true,
+                    "12": true,
                     "13": true
                 },
                 "OKC": {
@@ -2765,11 +2790,11 @@
                     "11": true,
                     "13": true
                 },
-                "POR": {
+                "ORL": {
                     "0": true,
                     "2": true,
-                    "3": true,
-                    "11": true,
+                    "10": true,
+                    "12": true,
                     "13": true
                 },
                 "PHI": {
@@ -2779,33 +2804,6 @@
                     "12": true,
                     "13": true
                 },
-                "NYK": {
-                    "1": true,
-                    "2": true,
-                    "10": true,
-                    "12": true,
-                    "13": true
-                },
-                "IND": {
-                    "1": true,
-                    "2": true,
-                    "10": true,
-                    "11": true,
-                    "13": true
-                },
-                "HOU": {
-                    "1": true,
-                    "2": true,
-                    "10": true,
-                    "12": true
-                },
-                "LAC": {
-                    "1": true,
-                    "2": true,
-                    "10": true,
-                    "11": true,
-                    "13": true
-                },
                 "PHX": {
                     "1": true,
                     "2": true,
@@ -2813,11 +2811,18 @@
                     "12": true,
                     "13": true
                 },
-                "DAL": {
-                    "1": true,
+                "POR": {
+                    "0": true,
+                    "2": true,
                     "3": true,
                     "11": true,
                     "13": true
+                },
+                "SAC": {
+                    "0": true,
+                    "2": true,
+                    "10": true,
+                    "12": true
                 },
                 "SAS": {
                     "1": true,
@@ -2825,20 +2830,21 @@
                     "10": true,
                     "12": true
                 },
+                "TOR": {
+                    "2": true,
+                    "10": true,
+                    "13": true
+                },
+                "UTA": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "11": true
+                },
                 "WAS": {
                     "2": true,
                     "10": true,
                     "11": true,
-                    "13": true
-                },
-                "BOS": {
-                    "2": true,
-                    "10": true,
-                    "13": true
-                },
-                "TOR": {
-                    "2": true,
-                    "10": true,
                     "13": true
                 }
             }
@@ -2848,64 +2854,36 @@
             "endDate": "03/01/2026",
             "gameSpan": 7,
             "games": {
-                "DET": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAS": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "6": true
-                },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "6": true
-                },
-                "HOU": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "UTA": {
-                    "0": true,
-                    "3": true,
-                    "5": true
-                },
-                "IND": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "PHI": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
                 "ATL": {
                     "1": true,
                     "3": true,
                     "6": true
                 },
-                "WAS": {
+                "BKN": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "BOS": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "CHA": {
                     "1": true,
                     "3": true,
                     "5": true
                 },
-                "BKN": {
+                "CHI": {
                     "1": true,
                     "3": true,
+                    "6": true
+                },
+                "CLE": {
+                    "1": true,
+                    "2": true,
                     "4": true,
                     "6": true
                 },
@@ -2915,34 +2893,50 @@
                     "4": true,
                     "6": true
                 },
-                "TOR": {
+                "DEN": {
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "GSW": {
                     "1": true,
                     "2": true,
                     "5": true
                 },
-                "OKC": {
-                    "1": true,
+                "HOU": {
+                    "0": true,
                     "2": true,
-                    "4": true,
-                    "6": true
+                    "3": true,
+                    "5": true
                 },
-                "CLE": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "NYK": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHI": {
+                "IND": {
                     "1": true,
                     "3": true,
                     "6": true
                 },
-                "CHA": {
+                "LAC": {
+                    "3": true,
+                    "6": true
+                },
+                "LAL": {
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
                     "1": true,
                     "3": true,
                     "5": true
@@ -2953,10 +2947,10 @@
                     "4": true,
                     "6": true
                 },
-                "MIA": {
+                "MIN": {
                     "1": true,
                     "3": true,
-                    "5": true
+                    "6": true
                 },
                 "NOP": {
                     "1": true,
@@ -2964,25 +2958,15 @@
                     "5": true,
                     "6": true
                 },
-                "GSW": {
+                "NYK": {
                     "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "PHX": {
-                    "1": true,
-                    "3": true
-                },
-                "BOS": {
-                    "1": true,
-                    "2": true,
                     "4": true,
                     "6": true
                 },
-                "LAL": {
+                "OKC": {
                     "1": true,
-                    "3": true,
-                    "5": true,
+                    "2": true,
+                    "4": true,
                     "6": true
                 },
                 "ORL": {
@@ -2990,25 +2974,47 @@
                     "3": true,
                     "6": true
                 },
+                "PHI": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "PHX": {
+                    "1": true,
+                    "3": true
+                },
                 "POR": {
                     "1": true,
                     "3": true,
                     "5": true,
                     "6": true
                 },
-                "MIN": {
+                "SAC": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "6": true
+                },
+                "SAS": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "6": true
+                },
+                "TOR": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "UTA": {
+                    "0": true,
+                    "3": true,
+                    "5": true
+                },
+                "WAS": {
                     "1": true,
                     "3": true,
-                    "6": true
-                },
-                "DEN": {
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAC": {
-                    "3": true,
-                    "6": true
+                    "5": true
                 }
             }
         },
@@ -3017,14 +3023,88 @@
             "endDate": "03/08/2026",
             "gameSpan": 7,
             "games": {
-                "WAS": {
+                "ATL": {
+                    "2": true,
+                    "5": true
+                },
+                "BKN": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
+                "BOS": {
                     "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "CHA": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "CHI": {
                     "1": true,
                     "3": true,
                     "6": true
                 },
+                "CLE": {
+                    "1": true,
+                    "6": true
+                },
+                "DAL": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "DEN": {
+                    "0": true,
+                    "3": true,
+                    "4": true
+                },
+                "DET": {
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "GSW": {
+                    "0": true,
+                    "3": true,
+                    "5": true
+                },
                 "HOU": {
                     "0": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "IND": {
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "LAC": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "LAL": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "MEM": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "MIA": {
+                    "1": true,
                     "3": true,
                     "4": true,
                     "6": true
@@ -3035,76 +3115,15 @@
                     "5": true,
                     "6": true
                 },
-                "BOS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "UTA": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "DEN": {
-                    "0": true,
-                    "3": true,
-                    "4": true
-                },
-                "GSW": {
-                    "0": true,
-                    "3": true,
-                    "5": true
-                },
-                "LAC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "CHA": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DAL": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "CLE": {
-                    "1": true,
-                    "6": true
-                },
-                "DET": {
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "ORL": {
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "MIA": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "BKN": {
+                "MIN": {
                     "1": true,
                     "3": true,
                     "5": true
                 },
-                "TOR": {
+                "NOP": {
                     "1": true,
                     "3": true,
+                    "4": true,
                     "6": true
                 },
                 "NYK": {
@@ -3113,53 +3132,21 @@
                     "4": true,
                     "6": true
                 },
-                "PHI": {
-                    "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "SAS": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHI": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
                 "OKC": {
                     "1": true,
                     "2": true,
                     "5": true
                 },
-                "MIN": {
+                "ORL": {
                     "1": true,
                     "3": true,
-                    "5": true
+                    "5": true,
+                    "6": true
                 },
-                "MEM": {
+                "PHI": {
                     "1": true,
                     "2": true,
                     "5": true
-                },
-                "LAL": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "NOP": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
-                    "1": true,
-                    "3": true,
-                    "6": true
                 },
                 "PHX": {
                     "1": true,
@@ -3172,13 +3159,32 @@
                     "4": true,
                     "6": true
                 },
-                "ATL": {
+                "SAC": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "SAS": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "TOR": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "UTA": {
+                    "0": true,
                     "2": true,
+                    "3": true,
                     "5": true
                 },
-                "IND": {
-                    "2": true,
-                    "4": true,
+                "WAS": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
                     "6": true
                 }
             }
@@ -3188,67 +3194,13 @@
             "endDate": "03/15/2026",
             "gameSpan": 7,
             "games": {
+                "ATL": {
+                    "1": true,
+                    "3": true,
+                    "5": true
+                },
                 "BKN": {
                     "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DEN": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "GSW": {
-                    "0": true,
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAC": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "MEM": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "4": true
-                },
-                "NYK": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "OKC": {
-                    "0": true,
-                    "3": true,
-                    "6": true
-                },
-                "PHI": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "UTA": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "ATL": {
                     "1": true,
                     "3": true,
                     "5": true
@@ -3268,15 +3220,33 @@
                     "3": true,
                     "4": true
                 },
+                "CLE": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "DAL": {
                     "1": true,
                     "3": true,
                     "4": true,
                     "6": true
                 },
+                "DEN": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
                 "DET": {
                     "1": true,
                     "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "GSW": {
+                    "0": true,
+                    "1": true,
                     "4": true,
                     "6": true
                 },
@@ -3291,10 +3261,22 @@
                     "4": true,
                     "6": true
                 },
+                "LAC": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
                 "LAL": {
                     "1": true,
                     "3": true,
                     "5": true
+                },
+                "MEM": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "4": true
                 },
                 "MIA": {
                     "1": true,
@@ -3311,6 +3293,33 @@
                     "1": true,
                     "2": true,
                     "4": true,
+                    "6": true
+                },
+                "NOP": {
+                    "2": true,
+                    "4": true
+                },
+                "NYK": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "OKC": {
+                    "0": true,
+                    "3": true,
+                    "6": true
+                },
+                "ORL": {
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "PHI": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "5": true,
                     "6": true
                 },
                 "PHX": {
@@ -3340,17 +3349,14 @@
                     "4": true,
                     "6": true
                 },
+                "UTA": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "WAS": {
                     "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "NOP": {
-                    "2": true,
-                    "4": true
-                },
-                "ORL": {
-                    "2": true,
                     "3": true,
                     "5": true
                 }
@@ -3361,13 +3367,13 @@
             "endDate": "03/22/2026",
             "gameSpan": 7,
             "games": {
-                "BKN": {
+                "ATL": {
                     "0": true,
                     "2": true,
                     "4": true,
-                    "6": true
+                    "5": true
                 },
-                "POR": {
+                "BKN": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -3379,21 +3385,7 @@
                     "4": true,
                     "6": true
                 },
-                "PHX": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "ATL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "ORL": {
-                    "0": true,
+                "CHA": {
                     "1": true,
                     "3": true,
                     "5": true
@@ -3403,15 +3395,8 @@
                     "2": true,
                     "3": true
                 },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "NOP": {
-                    "0": true,
-                    "2": true,
+                "CLE": {
+                    "1": true,
                     "3": true,
                     "5": true
                 },
@@ -3420,16 +3405,32 @@
                     "2": true,
                     "5": true
                 },
+                "DEN": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DET": {
+                    "1": true,
+                    "3": true,
+                    "4": true
+                },
+                "GSW": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
                 "HOU": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "5": true
                 },
-                "LAL": {
-                    "0": true,
+                "IND": {
+                    "1": true,
                     "2": true,
-                    "3": true,
                     "5": true
                 },
                 "LAC": {
@@ -3438,51 +3439,24 @@
                     "3": true,
                     "5": true
                 },
-                "SAS": {
+                "LAL": {
                     "0": true,
-                    "1": true,
+                    "2": true,
                     "3": true,
                     "5": true
                 },
-                "WAS": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
-                    "5": true,
-                    "6": true
-                },
-                "GSW": {
+                "MEM": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "5": true
                 },
-                "OKC": {
-                    "1": true,
-                    "2": true,
-                    "5": true
-                },
-                "DET": {
+                "MIA": {
                     "1": true,
                     "3": true,
-                    "4": true
-                },
-                "NYK": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "IND": {
-                    "1": true,
-                    "2": true,
                     "5": true
                 },
                 "MIL": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "CLE": {
                     "1": true,
                     "3": true,
                     "5": true
@@ -3493,28 +3467,53 @@
                     "4": true,
                     "6": true
                 },
-                "DEN": {
-                    "1": true,
+                "NOP": {
+                    "0": true,
                     "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "NYK": {
+                    "1": true,
                     "4": true,
                     "6": true
+                },
+                "OKC": {
+                    "1": true,
+                    "2": true,
+                    "5": true
+                },
+                "ORL": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "5": true
                 },
                 "PHI": {
                     "1": true,
                     "3": true,
                     "5": true
                 },
+                "PHX": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
+                },
+                "POR": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "SAC": {
                     "1": true,
                     "3": true,
                     "6": true
                 },
-                "CHA": {
-                    "1": true,
-                    "3": true,
-                    "5": true
-                },
-                "MIA": {
+                "SAS": {
+                    "0": true,
                     "1": true,
                     "3": true,
                     "5": true
@@ -3528,6 +3527,13 @@
                     "2": true,
                     "3": true,
                     "5": true
+                },
+                "WAS": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "5": true,
+                    "6": true
                 }
             }
         },
@@ -3536,15 +3542,27 @@
             "endDate": "03/29/2026",
             "gameSpan": 7,
             "games": {
-                "PHI": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "OKC": {
+                "ATL": {
                     "0": true,
                     "2": true,
                     "4": true,
+                    "5": true
+                },
+                "BKN": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "BOS": {
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "CHA": {
+                    "1": true,
+                    "3": true,
+                    "5": true,
                     "6": true
                 },
                 "CHI": {
@@ -3553,28 +3571,27 @@
                     "4": true,
                     "5": true
                 },
-                "HOU": {
-                    "0": true,
+                "CLE": {
+                    "1": true,
                     "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "UTA": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "TOR": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
+                    "4": true
                 },
                 "DAL": {
                     "0": true,
                     "2": true,
                     "4": true
+                },
+                "DEN": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "5": true
                 },
                 "GSW": {
                     "0": true,
@@ -3582,25 +3599,13 @@
                     "4": true,
                     "6": true
                 },
-                "ATL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "POR": {
+                "HOU": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "BKN": {
+                "IND": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -3612,11 +3617,16 @@
                     "4": true,
                     "6": true
                 },
-                "MIL": {
+                "LAL": {
                     "0": true,
                     "2": true,
-                    "5": true,
-                    "6": true
+                    "4": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
                 },
                 "MIA": {
                     "0": true,
@@ -3624,31 +3634,19 @@
                     "4": true,
                     "6": true
                 },
-                "SAS": {
+                "MIL": {
                     "0": true,
                     "2": true,
-                    "5": true
-                },
-                "DET": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
-                },
-                "LAL": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "ORL": {
-                    "0": true,
-                    "1": true,
-                    "3": true,
+                    "5": true,
                     "6": true
                 },
-                "IND": {
-                    "0": true,
+                "MIN": {
                     "2": true,
+                    "5": true
+                },
+                "NOP": {
+                    "1": true,
+                    "3": true,
                     "4": true,
                     "6": true
                 },
@@ -3657,31 +3655,31 @@
                     "3": true,
                     "6": true
                 },
-                "NOP": {
-                    "1": true,
-                    "3": true,
+                "OKC": {
+                    "0": true,
+                    "2": true,
                     "4": true,
                     "6": true
                 },
-                "CLE": {
+                "ORL": {
+                    "0": true,
                     "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "PHI": {
+                    "0": true,
                     "2": true,
-                    "4": true
+                    "5": true
                 },
                 "PHX": {
                     "1": true,
                     "5": true
                 },
-                "DEN": {
-                    "1": true,
+                "POR": {
+                    "0": true,
                     "2": true,
                     "4": true,
-                    "6": true
-                },
-                "CHA": {
-                    "1": true,
-                    "3": true,
-                    "5": true,
                     "6": true
                 },
                 "SAC": {
@@ -3690,16 +3688,24 @@
                     "5": true,
                     "6": true
                 },
-                "WAS": {
+                "SAS": {
+                    "0": true,
+                    "2": true,
+                    "5": true
+                },
+                "TOR": {
+                    "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "MIN": {
+                "UTA": {
+                    "0": true,
                     "2": true,
+                    "4": true,
                     "5": true
                 },
-                "BOS": {
+                "WAS": {
                     "2": true,
                     "4": true,
                     "6": true
@@ -3711,54 +3717,29 @@
             "endDate": "04/05/2026",
             "gameSpan": 7,
             "games": {
-                "MEM": {
+                "ATL": {
+                    "0": true,
+                    "2": true,
+                    "4": true
+                },
+                "BKN": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "BOS": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "PHX": {
-                    "0": true,
+                "CHA": {
                     "1": true,
                     "3": true,
+                    "4": true,
                     "6": true
-                },
-                "SAS": {
-                    "0": true,
-                    "2": true,
-                    "3": true,
-                    "5": true
                 },
                 "CHI": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIA": {
-                    "0": true,
-                    "2": true,
-                    "5": true
-                },
-                "PHI": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "5": true
-                },
-                "DAL": {
-                    "0": true,
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIN": {
-                    "0": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "UTA": {
                     "0": true,
                     "2": true,
                     "4": true,
@@ -3770,10 +3751,15 @@
                     "3": true,
                     "6": true
                 },
-                "OKC": {
+                "DAL": {
                     "0": true,
-                    "3": true,
+                    "1": true,
+                    "4": true,
                     "6": true
+                },
+                "DEN": {
+                    "2": true,
+                    "5": true
                 },
                 "DET": {
                     "0": true,
@@ -3781,79 +3767,13 @@
                     "3": true,
                     "5": true
                 },
-                "LAL": {
-                    "0": true,
-                    "1": true,
+                "GSW": {
+                    "2": true,
                     "3": true,
-                    "6": true
-                },
-                "WAS": {
-                    "0": true,
-                    "2": true,
-                    "5": true,
-                    "6": true
-                },
-                "ATL": {
-                    "0": true,
-                    "2": true,
-                    "4": true
-                },
-                "BOS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "ORL": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "BKN": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHA": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "TOR": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
                     "6": true
                 },
                 "HOU": {
                     "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "NYK": {
-                    "1": true,
-                    "2": true,
-                    "4": true
-                },
-                "LAC": {
-                    "1": true,
-                    "3": true,
-                    "6": true
-                },
-                "POR": {
-                    "1": true,
-                    "3": true
-                },
-                "MIL": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
                     "2": true,
                     "4": true,
                     "6": true
@@ -3863,18 +3783,104 @@
                     "4": true,
                     "6": true
                 },
-                "DEN": {
+                "LAC": {
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "LAL": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
+                    "0": true,
                     "2": true,
                     "5": true
                 },
-                "GSW": {
+                "MIL": {
+                    "1": true,
                     "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIN": {
+                    "0": true,
                     "3": true,
+                    "4": true,
                     "6": true
                 },
                 "NOP": {
                     "3": true,
                     "4": true,
+                    "6": true
+                },
+                "NYK": {
+                    "1": true,
+                    "2": true,
+                    "4": true
+                },
+                "OKC": {
+                    "0": true,
+                    "3": true,
+                    "6": true
+                },
+                "ORL": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "5": true
+                },
+                "PHX": {
+                    "0": true,
+                    "1": true,
+                    "3": true,
+                    "6": true
+                },
+                "POR": {
+                    "1": true,
+                    "3": true
+                },
+                "SAC": {
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAS": {
+                    "0": true,
+                    "2": true,
+                    "3": true,
+                    "5": true
+                },
+                "TOR": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "UTA": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "WAS": {
+                    "0": true,
+                    "2": true,
+                    "5": true,
                     "6": true
                 }
             }
@@ -3884,142 +3890,13 @@
             "endDate": "04/12/2026",
             "gameSpan": 7,
             "games": {
-                "SAS": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "PHI": {
-                    "0": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
                 "ATL": {
                     "0": true,
                     "2": true,
                     "4": true,
                     "6": true
                 },
-                "NYK": {
-                    "0": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "MEM": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "CLE": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "ORL": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DET": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DEN": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "POR": {
-                    "0": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "IND": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "MIN": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "NOP": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "UTA": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "GSW": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "SAC": {
-                    "1": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAL": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "OKC": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "LAC": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "DAL": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "PHX": {
-                    "1": true,
-                    "2": true,
-                    "4": true,
-                    "6": true
-                },
-                "HOU": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "WAS": {
-                    "1": true,
-                    "3": true,
-                    "4": true,
-                    "6": true
-                },
-                "CHI": {
+                "BKN": {
                     "1": true,
                     "3": true,
                     "4": true,
@@ -4036,7 +3913,73 @@
                     "4": true,
                     "6": true
                 },
-                "BKN": {
+                "CHI": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "CLE": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DAL": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DEN": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "DET": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "GSW": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "HOU": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "IND": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "LAC": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "LAL": {
+                    "1": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "MEM": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "MIA": {
                     "1": true,
                     "3": true,
                     "4": true,
@@ -4048,13 +3991,76 @@
                     "4": true,
                     "6": true
                 },
+                "MIN": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "NOP": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "NYK": {
+                    "0": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "OKC": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "ORL": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHI": {
+                    "0": true,
+                    "3": true,
+                    "4": true,
+                    "6": true
+                },
+                "PHX": {
+                    "1": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "POR": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAC": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "SAS": {
+                    "0": true,
+                    "2": true,
+                    "4": true,
+                    "6": true
+                },
                 "TOR": {
                     "1": true,
                     "3": true,
                     "4": true,
                     "6": true
                 },
-                "MIA": {
+                "UTA": {
+                    "1": true,
+                    "4": true,
+                    "6": true
+                },
+                "WAS": {
                     "1": true,
                     "3": true,
                     "4": true,

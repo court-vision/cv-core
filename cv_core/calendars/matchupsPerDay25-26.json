@@ -9,24 +9,12 @@
         {
             "homeTeam": "LAL",
             "awayTeam": "PHX"
-        },
-        {
-            "homeTeam": "NOP",
-            "awayTeam": "MEL"
         }
     ],
     "10/04/2025": [
         {
             "homeTeam": "PHI",
             "awayTeam": "NYK"
-        },
-        {
-            "homeTeam": "NOP",
-            "awayTeam": "SEM"
-        },
-        {
-            "homeTeam": "BKN",
-            "awayTeam": "HAP"
         },
         {
             "homeTeam": "MIA",
@@ -59,10 +47,6 @@
         {
             "homeTeam": "MEM",
             "awayTeam": "DET"
-        },
-        {
-            "homeTeam": "SAS",
-            "awayTeam": "GUA"
         },
         {
             "homeTeam": "DAL",
@@ -121,10 +105,6 @@
         {
             "homeTeam": "OKC",
             "awayTeam": "CHA"
-        },
-        {
-            "homeTeam": "LAC",
-            "awayTeam": "GUA"
         }
     ],
     "10/10/2025": [
@@ -205,10 +185,6 @@
         {
             "homeTeam": "NYK",
             "awayTeam": "WAS"
-        },
-        {
-            "homeTeam": "MIN",
-            "awayTeam": "GUA"
         },
         {
             "homeTeam": "UTA",
@@ -3821,38 +3797,6 @@
             "awayTeam": "DAL"
         }
     ],
-    "02/13/2026": [
-        {
-            "homeTeam": "AUS",
-            "awayTeam": "MEL"
-        },
-        {
-            "homeTeam": "TMC",
-            "awayTeam": "VIN"
-        },
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "02/15/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        },
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        },
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        },
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
     "02/19/2026": [
         {
             "homeTeam": "CHA",
@@ -5599,78 +5543,6 @@
         {
             "homeTeam": "POR",
             "awayTeam": "SAC"
-        }
-    ],
-    "04/14/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        },
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "04/15/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        },
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "04/17/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        },
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "06/03/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "06/05/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "06/08/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "06/10/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "06/13/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "06/16/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
-        }
-    ],
-    "06/19/2026": [
-        {
-            "homeTeam": null,
-            "awayTeam": null
         }
     ]
 }
