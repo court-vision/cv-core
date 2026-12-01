@@ -1,0 +1,24 @@
+{
+    "season": "2025-26",
+    "opening_night": "2025-10-21",
+    "regular_season_end": "2026-04-12",
+    "preseason_start": "2025-10-02",
+    "week_count": 24,
+    "all_star_break": {
+        "start": "2026-02-13",
+        "end": "2026-02-18",
+        "source": "given (--all-star-break)"
+    },
+    "merged_week": {
+        "number": 17,
+        "startDate": "02/09/2026",
+        "endDate": "02/22/2026",
+        "gameSpan": 14,
+        "source_weeks": [
+            17,
+            18
+        ]
+    },
+    "generated_from": "backend/static/schedule_raw2025-2026.json",
+    "generated_at": "2026-12-01T09:01:17+00:00"
+}
