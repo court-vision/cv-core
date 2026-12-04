@@ -61,8 +61,15 @@ def test_both_files_come_from_the_build_script(season):
 
 # Games per team in the weekly file. A season is built before the NBA posts the
 # two Cup-window games each team plays (Dec 4-11 in 2026-27), so it reads 80
-# until it is regenerated after they are posted (then raise it to 82 here).
-TEAM_GAMES = {"2025-26": 82, "2026-27": 80}
+# until it is regenerated after they are posted. 2026-27 was regenerated in
+# v0.4.1 (Dec 4), after the quarterfinals were named but before the semifinal
+# pairings and the quarterfinal losers' extra games: those eight teams read 81
+# until the next regeneration (then empty CUP_KNOCKOUT_PENDING here).
+TEAM_GAMES = {"2025-26": 82, "2026-27": 82}
+CUP_KNOCKOUT_PENDING = {
+    "2025-26": set(),
+    "2026-27": {"ATL", "PHI", "DAL", "SAS", "DET", "BOS", "POR", "MEM"},
+}
 
 
 @pytest.mark.parametrize("season", SEASONS)
@@ -82,7 +89,10 @@ def test_every_team_plays_the_same_games_and_each_is_in_the_per_day_file(season)
     for w in sc.iter_weeks(season):
         for team, days in w["games"].items():
             weekly.setdefault(team, set()).update(w["start_date"] + timedelta(days=int(d)) for d in days)
-    assert {len(days) for days in weekly.values()} == {TEAM_GAMES[season]}
+    pending = CUP_KNOCKOUT_PENDING[season]
+    assert {t: len(days) for t, days in weekly.items()} == {
+        t: TEAM_GAMES[season] - (t in pending) for t in weekly
+    }
     assert len(weekly) == 30
     for team, days in weekly.items():
         assert days <= playing[team], (team, sorted(days - playing[team]))
@@ -169,3 +179,19 @@ def test_missing_season_names_the_file():
 
 def test_parse_date_hands_out_one_object():
     assert sc.parse_date("11/30/2026") is sc.parse_date("11/30/2026") == date(2026, 11, 30)
+
+
+def test_2026_27_cup_window_days():
+    """
+    The NBA moved IND@ATL and TOR@SAS from Dec 3 to Dec 2 after the August feed,
+    and posted the Cup-window games (Dec 4-10) in late November. v0.4.1 carries
+    both; nba.games is the truth these are checked against.
+    """
+    def pairs(day):
+        return {(g["awayTeam"], g["homeTeam"]) for g in sc.games_by_date(S).get(day, [])}
+
+    assert {("IND", "ATL"), ("TOR", "SAS")} <= pairs("12/02/2026")
+    assert pairs("12/03/2026") == {("WAS", "MIA"), ("CLE", "CHI"), ("UTA", "POR")}
+    assert pairs("12/04/2026") == {("PHI", "ATL"), ("SAS", "DAL")}
+    assert pairs("12/05/2026") == {("BOS", "DET"), ("MEM", "POR")}
+    assert len(pairs("12/06/2026")) == 7 and len(pairs("12/10/2026")) == 11

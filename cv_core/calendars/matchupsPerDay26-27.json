@@ -5,6 +5,16 @@
             "awayTeam": "MIA"
         }
     ],
+    "10/04/2026": [
+        {
+            "homeTeam": "LAC",
+            "awayTeam": "GSW"
+        },
+        {
+            "homeTeam": "DEN",
+            "awayTeam": "UTA"
+        }
+    ],
     "10/05/2026": [
         {
             "homeTeam": "ATL",
@@ -215,6 +225,10 @@
         {
             "homeTeam": "SAS",
             "awayTeam": "PHX"
+        },
+        {
+            "homeTeam": "LAC",
+            "awayTeam": "DEN"
         }
     ],
     "10/15/2026": [
@@ -1639,13 +1653,17 @@
         {
             "homeTeam": "LAC",
             "awayTeam": "MIN"
-        }
-    ],
-    "12/03/2026": [
+        },
         {
             "homeTeam": "ATL",
             "awayTeam": "IND"
         },
+        {
+            "homeTeam": "SAS",
+            "awayTeam": "TOR"
+        }
+    ],
+    "12/03/2026": [
         {
             "homeTeam": "MIA",
             "awayTeam": "WAS"
@@ -1655,12 +1673,122 @@
             "awayTeam": "CLE"
         },
         {
-            "homeTeam": "SAS",
-            "awayTeam": "TOR"
+            "homeTeam": "POR",
+            "awayTeam": "UTA"
+        }
+    ],
+    "12/04/2026": [
+        {
+            "homeTeam": "ATL",
+            "awayTeam": "PHI"
+        },
+        {
+            "homeTeam": "DAL",
+            "awayTeam": "SAS"
+        }
+    ],
+    "12/05/2026": [
+        {
+            "homeTeam": "DET",
+            "awayTeam": "BOS"
         },
         {
             "homeTeam": "POR",
+            "awayTeam": "MEM"
+        }
+    ],
+    "12/06/2026": [
+        {
+            "homeTeam": "HOU",
+            "awayTeam": "PHX"
+        },
+        {
+            "homeTeam": "UTA",
+            "awayTeam": "MIL"
+        },
+        {
+            "homeTeam": "CLE",
+            "awayTeam": "ORL"
+        },
+        {
+            "homeTeam": "NYK",
+            "awayTeam": "WAS"
+        },
+        {
+            "homeTeam": "MIN",
+            "awayTeam": "LAC"
+        },
+        {
+            "homeTeam": "OKC",
+            "awayTeam": "LAL"
+        },
+        {
+            "homeTeam": "DEN",
+            "awayTeam": "SAC"
+        }
+    ],
+    "12/07/2026": [
+        {
+            "homeTeam": "IND",
+            "awayTeam": "MIA"
+        },
+        {
+            "homeTeam": "TOR",
+            "awayTeam": "CHA"
+        },
+        {
+            "homeTeam": "CHI",
+            "awayTeam": "BKN"
+        },
+        {
+            "homeTeam": "NOP",
+            "awayTeam": "GSW"
+        }
+    ],
+    "12/10/2026": [
+        {
+            "homeTeam": "CHA",
+            "awayTeam": "NYK"
+        },
+        {
+            "homeTeam": "ORL",
+            "awayTeam": "CHI"
+        },
+        {
+            "homeTeam": "WAS",
+            "awayTeam": "IND"
+        },
+        {
+            "homeTeam": "BKN",
+            "awayTeam": "NOP"
+        },
+        {
+            "homeTeam": "MIA",
+            "awayTeam": "CLE"
+        },
+        {
+            "homeTeam": "MIL",
+            "awayTeam": "TOR"
+        },
+        {
+            "homeTeam": "PHX",
+            "awayTeam": "OKC"
+        },
+        {
+            "homeTeam": "GSW",
+            "awayTeam": "DEN"
+        },
+        {
+            "homeTeam": "LAL",
             "awayTeam": "UTA"
+        },
+        {
+            "homeTeam": "SAC",
+            "awayTeam": "MIN"
+        },
+        {
+            "homeTeam": "LAC",
+            "awayTeam": "HOU"
         }
     ],
     "12/12/2026": [
