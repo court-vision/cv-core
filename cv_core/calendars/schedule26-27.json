@@ -1001,7 +1001,8 @@
             "games": {
                 "ATL": {
                     "1": true,
-                    "3": true
+                    "2": true,
+                    "4": true
                 },
                 "BKN": {
                     "0": true,
@@ -1009,7 +1010,8 @@
                 },
                 "BOS": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "5": true
                 },
                 "CHA": {
                     "0": true,
@@ -1021,42 +1023,50 @@
                 },
                 "CLE": {
                     "1": true,
-                    "3": true
+                    "3": true,
+                    "6": true
                 },
                 "DAL": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "4": true
                 },
                 "DEN": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "DET": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "5": true
                 },
                 "GSW": {
                     "1": true
                 },
                 "HOU": {
                     "0": true,
-                    "1": true
+                    "1": true,
+                    "6": true
                 },
                 "IND": {
                     "1": true,
-                    "3": true
+                    "2": true
                 },
                 "LAC": {
                     "1": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "LAL": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "MEM": {
                     "1": true,
-                    "2": true
+                    "2": true,
+                    "5": true
                 },
                 "MIA": {
                     "1": true,
@@ -1064,11 +1074,13 @@
                 },
                 "MIL": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "MIN": {
                     "1": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "NOP": {
                     "0": true,
@@ -1076,46 +1088,56 @@
                 },
                 "NYK": {
                     "1": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "OKC": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "ORL": {
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "PHI": {
                     "1": true,
-                    "2": true
+                    "2": true,
+                    "4": true
                 },
                 "PHX": {
                     "1": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "POR": {
                     "1": true,
-                    "3": true
+                    "3": true,
+                    "5": true
                 },
                 "SAC": {
                     "0": true,
-                    "2": true
+                    "2": true,
+                    "6": true
                 },
                 "SAS": {
                     "0": true,
-                    "3": true
+                    "2": true,
+                    "4": true
                 },
                 "TOR": {
                     "1": true,
-                    "3": true
+                    "2": true
                 },
                 "UTA": {
                     "1": true,
-                    "3": true
+                    "3": true,
+                    "6": true
                 },
                 "WAS": {
                     "0": true,
-                    "3": true
+                    "3": true,
+                    "6": true
                 }
             }
         },
@@ -1128,86 +1150,117 @@
                     "5": true
                 },
                 "BKN": {
+                    "0": true,
+                    "3": true,
                     "6": true
                 },
                 "BOS": {
                     "6": true
                 },
                 "CHA": {
+                    "0": true,
+                    "3": true,
                     "5": true
                 },
                 "CHI": {
+                    "0": true,
+                    "3": true,
                     "6": true
                 },
                 "CLE": {
+                    "3": true,
                     "5": true
                 },
                 "DAL": {},
                 "DEN": {
+                    "3": true,
                     "5": true
                 },
                 "DET": {
                     "6": true
                 },
                 "GSW": {
+                    "0": true,
+                    "3": true,
                     "5": true
                 },
                 "HOU": {
+                    "3": true,
                     "6": true
                 },
                 "IND": {
+                    "0": true,
+                    "3": true,
                     "6": true
                 },
                 "LAC": {
+                    "3": true,
                     "6": true
                 },
-                "LAL": {},
+                "LAL": {
+                    "3": true
+                },
                 "MEM": {
                     "5": true
                 },
                 "MIA": {
+                    "0": true,
+                    "3": true,
                     "5": true
                 },
                 "MIL": {
+                    "3": true,
                     "5": true
                 },
                 "MIN": {
+                    "3": true,
                     "5": true
                 },
                 "NOP": {
+                    "0": true,
+                    "3": true,
                     "6": true
                 },
                 "NYK": {
+                    "3": true,
                     "5": true
                 },
                 "OKC": {
+                    "3": true,
                     "6": true
                 },
                 "ORL": {
+                    "3": true,
                     "5": true
                 },
                 "PHI": {
                     "5": true
                 },
                 "PHX": {
+                    "3": true,
                     "5": true
                 },
                 "POR": {
                     "5": true
                 },
                 "SAC": {
+                    "3": true,
                     "6": true
                 },
                 "SAS": {
                     "6": true
                 },
                 "TOR": {
+                    "0": true,
+                    "3": true,
                     "6": true
                 },
                 "UTA": {
+                    "3": true,
                     "5": true
                 },
                 "WAS": {
+                    "3": true,
                     "5": true
                 }
             }
