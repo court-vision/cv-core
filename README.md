@@ -22,7 +22,7 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
 | `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name`, `minutes_to_int` |
 | `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), scoring types, and the JSON walkers |
 | `cv_core.season_calendar` | The fantasy-week calendar: the generated `schedule{yy}-{yy}.json` and `matchupsPerDay{yy}-{yy}.json` files as package data (`cv_core/calendars/`), and the week and season math over them (`iter_weeks`, `week_containing`, `season_bounds`, `season_day`, ...). Backend's `scripts/build_season_calendar.py` writes the files here, so a regenerated calendar is one cv-core release |
-| `cv_core.availability` | What an availability verdict (nba.player_availability) says about the chance a player plays his next game: `NEXT_GAME_CHANCE` (out 0, doubtful 0.05, questionable 0.15, probable 0.9, set by hand), `capped`, and `verdict_game`/`game_caps` (which game a standing verdict speaks for). The backend applies it where it reads the live prices |
+| `cv_core.availability` | What an availability verdict (nba.player_availability) says about the chance a player plays his next game: `NEXT_GAME_CHANCE` (out 0, doubtful 0.05, questionable 0.15, ESPN's day-to-day 0.5, probable 0.9, set by hand), `capped`, and `verdict_game`/`game_caps` (which game a standing verdict speaks for). The backend applies it where it reads the live prices |
 | `cv_core.yahoo_helpers` | Yahoo team-key parsing and the team-abbreviation map (canonical `PHI`/`PHX`) |
 
 ## What's deliberately NOT here

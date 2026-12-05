@@ -24,7 +24,9 @@ THU, FRI, SAT, SUN, MON = (date(2026, 12, d) for d in (3, 4, 5, 6, 7))
 
 @pytest.mark.unit
 def test_the_caps_are_the_chosen_ones():
-    assert dict(NEXT_GAME_CHANCE) == {"out": 0.0, "doubtful": 0.05, "questionable": 0.15, "probable": 0.9}
+    assert dict(NEXT_GAME_CHANCE) == {
+        "out": 0.0, "doubtful": 0.05, "questionable": 0.15, "day_to_day": 0.5, "probable": 0.9,
+    }
 
 
 @pytest.mark.unit
@@ -35,15 +37,15 @@ def test_every_cap_is_a_verdict_and_every_espn_tier_is_one():
 
 @pytest.mark.unit
 def test_worse_verdicts_never_allow_more():
-    order = ["out", "doubtful", "questionable", "probable"]
+    order = ["out", "doubtful", "questionable", "day_to_day", "probable"]
     caps = [NEXT_GAME_CHANCE[v] for v in order]
     assert caps == sorted(caps)
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize("verdict, cap", [
-    ("out", 0.0), ("doubtful", 0.05), ("questionable", 0.15), ("probable", 0.9),
-    ("QUESTIONABLE", 0.15), (" Doubtful ", 0.05),
+    ("out", 0.0), ("doubtful", 0.05), ("questionable", 0.15), ("day_to_day", 0.5), ("probable", 0.9),
+    ("QUESTIONABLE", 0.15), (" Doubtful ", 0.05), ("DAY_TO_DAY", 0.5),
     ("available", None), ("unknown", None), (None, None), ("", None),
 ])
 def test_chance_cap(verdict, cap):
@@ -108,3 +110,11 @@ def test_game_caps_separate_games():
     # a back-to-back: Friday's questionable is about Friday; Saturday is free
     assert game_caps([(FRI, "questionable")], [FRI, SAT], THU) == {FRI: 0.15}
     assert game_caps([(FRI, "out"), (SAT, "probable")], [FRI, SAT, MON], FRI) == {FRI: 0.0, SAT: 0.9}
+
+
+@pytest.mark.unit
+def test_espn_day_to_day_is_its_own_verdict():
+    # ESPN's in-between word: an even guess until the news says more
+    assert ESPN_INJURY_STATUSES["DAY_TO_DAY"] == "day_to_day"
+    assert ESPN_INJURY_STATUSES["QUESTIONABLE"] == "questionable"
+    assert game_caps([(THU, "day_to_day")], [FRI, SUN], THU) == {FRI: 0.5}

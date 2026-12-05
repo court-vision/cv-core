@@ -199,14 +199,14 @@ IR_STATUSES: frozenset[str] = OUT_STATUSES - {"SUSPENSION"}
 # A player in one of these may sit: ESPN still scores him if he plays.
 MAY_SIT_STATUSES: frozenset[str] = frozenset({"QUESTIONABLE", "DOUBTFUL", "DAY_TO_DAY", "GTD", "DTD"})
 
-# ESPN fantasy `injuryStatus` -> availability tier.
+# ESPN fantasy `injuryStatus` -> availability tier (`cv_core.availability.VERDICTS`).
 ESPN_INJURY_STATUSES: dict[str, str] = {
     "OUT": "out",
     "SUSPENSION": "out",
     "INJURY_RESERVE": "out",
     "DOUBTFUL": "doubtful",
     "QUESTIONABLE": "questionable",
-    "DAY_TO_DAY": "questionable",
+    "DAY_TO_DAY": "day_to_day",
     "PROBABLE": "probable",
     "ACTIVE": "available",
 }
