@@ -100,7 +100,7 @@ class TestTheInjuryStatuses:
         for status, tier in ESPN_INJURY_STATUSES.items():
             if tier == "out":
                 assert status in OUT_STATUSES, status
-            elif tier in ("doubtful", "questionable"):
+            elif tier in ("doubtful", "questionable", "day_to_day"):
                 assert status in MAY_SIT_STATUSES, status
             else:
                 assert status not in OUT_STATUSES | MAY_SIT_STATUSES, status

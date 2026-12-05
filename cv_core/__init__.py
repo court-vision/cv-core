@@ -11,6 +11,7 @@ until a v2 tackles them.
 """
 
 __all__ = [
+    "availability",
     "correlation_middleware",
     "crypto",
     "errors",
