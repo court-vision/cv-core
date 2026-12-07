@@ -61,14 +61,15 @@ def test_both_files_come_from_the_build_script(season):
 
 # Games per team in the weekly file. A season is built before the NBA posts the
 # two Cup-window games each team plays (Dec 4-11 in 2026-27), so it reads 80
-# until it is regenerated after they are posted. 2026-27 was regenerated in
-# v0.4.1 (Dec 4), after the quarterfinals were named but before the semifinal
-# pairings and the quarterfinal losers' extra games: those eight teams read 81
-# until the next regeneration (then empty CUP_KNOCKOUT_PENDING here).
+# until it is regenerated after they are posted. A build made between the
+# quarterfinals and the semifinal pairings leaves the eight quarterfinalists at
+# 81 (v0.4.1, Dec 4): list them in CUP_KNOCKOUT_PENDING until the next build.
+# 2026-27 was rebuilt in v0.5.1 (Dec 7) with the semifinals and the
+# quarterfinal losers' games named, so every team reads 82.
 TEAM_GAMES = {"2025-26": 82, "2026-27": 82}
 CUP_KNOCKOUT_PENDING = {
     "2025-26": set(),
-    "2026-27": {"ATL", "PHI", "DAL", "SAS", "DET", "BOS", "POR", "MEM"},
+    "2026-27": set(),
 }
 
 
@@ -185,7 +186,8 @@ def test_2026_27_cup_window_days():
     """
     The NBA moved IND@ATL and TOR@SAS from Dec 3 to Dec 2 after the August feed,
     and posted the Cup-window games (Dec 4-10) in late November. v0.4.1 carries
-    both; nba.games is the truth these are checked against.
+    both; v0.5.1 adds the Dec 8 semifinals and the quarterfinal losers' Dec 10
+    games. nba.games is the truth these are checked against.
     """
     def pairs(day):
         return {(g["awayTeam"], g["homeTeam"]) for g in sc.games_by_date(S).get(day, [])}
@@ -194,4 +196,8 @@ def test_2026_27_cup_window_days():
     assert pairs("12/03/2026") == {("WAS", "MIA"), ("CLE", "CHI"), ("UTA", "POR")}
     assert pairs("12/04/2026") == {("PHI", "ATL"), ("SAS", "DAL")}
     assert pairs("12/05/2026") == {("BOS", "DET"), ("MEM", "POR")}
-    assert len(pairs("12/06/2026")) == 7 and len(pairs("12/10/2026")) == 11
+    assert len(pairs("12/06/2026")) == 7 and len(pairs("12/07/2026")) == 4
+    assert pairs("12/08/2026") == {("BOS", "ATL"), ("SAS", "MEM")}
+    assert pairs("12/09/2026") == set()
+    assert {("DET", "PHI"), ("POR", "DAL")} <= pairs("12/10/2026")
+    assert len(pairs("12/10/2026")) == 13
