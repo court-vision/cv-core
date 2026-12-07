@@ -1745,6 +1745,16 @@
             "awayTeam": "GSW"
         }
     ],
+    "12/08/2026": [
+        {
+            "homeTeam": "ATL",
+            "awayTeam": "BOS"
+        },
+        {
+            "homeTeam": "MEM",
+            "awayTeam": "SAS"
+        }
+    ],
     "12/10/2026": [
         {
             "homeTeam": "CHA",
@@ -1789,6 +1799,14 @@
         {
             "homeTeam": "LAC",
             "awayTeam": "HOU"
+        },
+        {
+            "homeTeam": "PHI",
+            "awayTeam": "DET"
+        },
+        {
+            "homeTeam": "DAL",
+            "awayTeam": "POR"
         }
     ],
     "12/12/2026": [
