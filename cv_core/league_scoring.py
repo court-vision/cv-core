@@ -1,0 +1,154 @@
+"""
+A league's scoring as plain data: the format its matchups are scored in, its
+points weights and its categories.
+
+This is the reader both services need: the backend wraps it in its scoring
+strategies (`services/scoring/resolver.py`), and the data platform sends it to
+the features service with the move ledger. It is pure and reads the scoring
+fields off anything that carries them: a `usr.leagues` row, the backend's
+`LeagueDetail`, or a `SimpleNamespace` a pipeline built from a SQL row. The
+fields read are `scoring_type`, `categories`, `point_weights`,
+`category_win_mode` and `settings_synced_at`.
+
+The rules, as the backend has always resolved them:
+
+- No league: points, on `DEFAULT_POINT_WEIGHTS`, not synced.
+- A category league (`scoring_type == "categories"` with categories), synced or
+  not: its categories, won `category_win_mode` (default `each_category`); its
+  points proxy is the default weights. Stored categories only ever come from a
+  sync, so the backend never gated on `settings_synced_at` here.
+- Roto is a category league scored as season-long standings. Only a caller
+  that can show one passes `roto=True` (the draft room); it then resolves to
+  categories with `win_mode == "roto"`, else it falls through to points.
+- Anything else: points, on the league's own weights when it has any.
+- A team's `preview` ("categories" or "points") renders it in that format
+  regardless; "categories" on a points league is the standard 9-cat.
+
+`settings_synced` says whether the answer can be trusted as the league's own
+scoring: false with no league or no sync yet. A preview is always true, because
+the user chose that format, so nothing is waiting on a sync (the backend's
+desks read it that way).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Mapping, Optional
+
+from cv_core.scoring_vocab import DEFAULT_CATEGORIES, DEFAULT_POINT_WEIGHTS, STATS, label_for
+
+EACH_CATEGORY = "each_category"
+
+
+@dataclass(frozen=True)
+class CategorySpec:
+    """One scored category."""
+
+    key: str
+    label: str
+    higher_is_better: bool = True
+    is_rate: bool = False
+
+    @classmethod
+    def from_json(cls, d: Mapping[str, Any]) -> "CategorySpec":
+        return cls(
+            key=d["key"],
+            label=d.get("label") or label_for(d["key"]),
+            higher_is_better=bool(d.get("higher_is_better", True)),
+            is_rate=bool(d.get("is_rate", False)),
+        )
+
+    @classmethod
+    def for_key(cls, key: str, higher_is_better: bool | None = None) -> "CategorySpec":
+        d = STATS[key]
+        return cls(
+            key=key,
+            label=d.label,
+            higher_is_better=d.higher_is_better if higher_is_better is None else higher_is_better,
+            is_rate=d.is_rate,
+        )
+
+    @property
+    def numerator(self) -> Optional[str]:
+        """The makes of a rate category (None for a counting one)."""
+        d = STATS.get(self.key)
+        return d.numerator if self.is_rate and d is not None else None
+
+    @property
+    def denominator(self) -> Optional[str]:
+        """The attempts of a rate category (None for a counting one)."""
+        d = STATS.get(self.key)
+        return d.denominator if self.is_rate and d is not None else None
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "key": self.key,
+            "label": self.label,
+            "higher_is_better": self.higher_is_better,
+            "is_rate": self.is_rate,
+        }
+
+
+@dataclass(frozen=True)
+class LeagueScoring:
+    """What a league's scoring computes."""
+
+    format: str                                         # points | categories
+    settings_synced: bool
+    point_weights: dict[str, float]                     # the league's for points leagues; the default otherwise
+    categories: Optional[tuple[CategorySpec, ...]] = None
+    win_mode: Optional[str] = None                      # each_category | most_categories | roto
+
+    @property
+    def is_categories(self) -> bool:
+        return self.format == "categories"
+
+
+def default_categories() -> tuple[CategorySpec, ...]:
+    """The standard 9-cat, in display order."""
+    return tuple(CategorySpec.for_key(k) for k in DEFAULT_CATEGORIES)
+
+
+def as_json(category: Any) -> Mapping[str, Any]:
+    """A stored category as a plain mapping: a JSONB dict as it is, a pydantic model dumped."""
+    return category if isinstance(category, Mapping) else category.model_dump()
+
+
+def league_categories(league: Any, roto: bool = False) -> Optional[tuple[tuple[CategorySpec, ...], str]]:
+    """The league's own categories and how a matchup is won, when it is a category league
+    (roto only with `roto=True`); else None."""
+    accepted = ("categories", "roto") if roto else ("categories",)
+    if league is not None and getattr(league, "scoring_type", None) in accepted and getattr(league, "categories", None):
+        cats = tuple(CategorySpec.from_json(as_json(c)) for c in league.categories)
+        mode = "roto" if league.scoring_type == "roto" else (getattr(league, "category_win_mode", None) or EACH_CATEGORY)
+        return cats, mode
+    return None
+
+
+def league_weights(league: Any) -> dict[str, float]:
+    """The league's points weights, else the default."""
+    weights = getattr(league, "point_weights", None) if league is not None else None
+    if weights:
+        return dict(weights)
+    return dict(DEFAULT_POINT_WEIGHTS)
+
+
+def resolve_league_scoring(league: Any, preview: Optional[str] = None, roto: bool = False) -> LeagueScoring:
+    """The league's scoring, or the team's `preview` override (module docstring)."""
+    synced = league is not None and getattr(league, "settings_synced_at", None) is not None
+
+    if preview == "categories":
+        own = league_categories(league, roto)
+        cats, mode = own if own is not None else (default_categories(), EACH_CATEGORY)
+        return LeagueScoring("categories", True, league_weights(league), cats, mode)
+    if preview == "points":
+        return LeagueScoring("points", True, league_weights(league))
+
+    if league is None:
+        return LeagueScoring("points", False, dict(DEFAULT_POINT_WEIGHTS))
+
+    own = league_categories(league, roto)
+    if own is not None:
+        cats, mode = own
+        return LeagueScoring("categories", synced, dict(DEFAULT_POINT_WEIGHTS), cats, mode)
+    return LeagueScoring("points", synced, league_weights(league))

@@ -19,6 +19,7 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
 | `cv_core.crypto` | Fernet envelope encryption for stored provider credentials |
 | `cv_core.resilience` | `@with_retry`, circuit breakers, `ResilientHTTPClient` |
 | `cv_core.scoring_vocab` | Canonical stat vocabulary, provider stat-id maps, `DEFAULT_POINT_WEIGHTS`, standard 9-cat |
+| `cv_core.league_scoring` | A league's scoring as plain data (`resolve_league_scoring`: format, points weights, categories, win mode, a team's preview, roto for the draft room). The backend wraps it in its scoring strategies; the data platform sends it with the move ledger |
 | `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name`, `minutes_to_int` |
 | `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), scoring types, and the JSON walkers |
 | `cv_core.season_calendar` | The fantasy-week calendar: the generated `schedule{yy}-{yy}.json` and `matchupsPerDay{yy}-{yy}.json` files as package data (`cv_core/calendars/`), and the week and season math over them (`iter_weeks`, `week_containing`, `season_bounds`, `season_day`, ...). Backend's `scripts/build_season_calendar.py` writes the files here, so a regenerated calendar is one cv-core release |
