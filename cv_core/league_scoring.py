@@ -13,15 +13,21 @@ fields read are `scoring_type`, `categories`, `point_weights`,
 The rules, as the backend has always resolved them:
 
 - No league: points, on `DEFAULT_POINT_WEIGHTS`, not synced.
-- A synced category league (`scoring_type == "categories"` with categories):
-  its categories, won `category_win_mode` (default `each_category`); its points
-  proxy is the default weights.
+- A category league (`scoring_type == "categories"` with categories), synced or
+  not: its categories, won `category_win_mode` (default `each_category`); its
+  points proxy is the default weights. Stored categories only ever come from a
+  sync, so the backend never gated on `settings_synced_at` here.
 - Roto is a category league scored as season-long standings. Only a caller
   that can show one passes `roto=True` (the draft room); it then resolves to
   categories with `win_mode == "roto"`, else it falls through to points.
 - Anything else: points, on the league's own weights when it has any.
 - A team's `preview` ("categories" or "points") renders it in that format
   regardless; "categories" on a points league is the standard 9-cat.
+
+`settings_synced` says whether the answer can be trusted as the league's own
+scoring: false with no league or no sync yet. A preview is always true, because
+the user chose that format, so nothing is waiting on a sync (the backend's
+desks read it that way).
 """
 
 from __future__ import annotations
