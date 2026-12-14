@@ -21,12 +21,14 @@ from cv_core.espn_vocab import (
     OUT_STATUSES,
     POSITION_MAP,
     PRO_TEAM_MAP,
+    REPORT_TO_ESPN_STATUS,
     TEAM_ABBREV_CORRECTIONS,
     UTIL_SLOT_ID,
     espn_scoring_format,
     first_values,
     json_parsing,
     normalize_nba_abbrev,
+    report_status,
 )
 
 # The 30 abbreviations seeded into nba.teams by both repos.
@@ -104,6 +106,27 @@ class TestTheInjuryStatuses:
                 assert status in MAY_SIT_STATUSES, status
             else:
                 assert status not in OUT_STATUSES | MAY_SIT_STATUSES, status
+
+    @pytest.mark.parametrize("raw, expected", [
+        ("Out", "OUT"),
+        ("Doubtful", "DOUBTFUL"),
+        ("Questionable", "QUESTIONABLE"),
+        ("Day-To-Day", "DAY_TO_DAY"),
+        ("  out ", "OUT"),
+        ("Probable", None),                  # plays: no flag
+        ("Available", None),
+        ("Suspended", "SUSPENDED"),          # one the map doesn't name keeps its own word
+        ("Not With Team", "NOT_WITH_TEAM"),
+        (None, None),
+        ("", None),
+        ("   ", None),
+    ])
+    def test_a_report_status_in_espns_words(self, raw, expected):
+        assert report_status(raw) == expected
+
+    def test_a_flagged_report_status_is_one_the_lineup_code_reads(self):
+        for flag in filter(None, REPORT_TO_ESPN_STATUS.values()):
+            assert flag in OUT_STATUSES | MAY_SIT_STATUSES, flag
 
 
 @pytest.mark.unit

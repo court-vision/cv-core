@@ -9,8 +9,9 @@ scoring types in about a dozen modules). They now read it from here.
 - Teams: `proTeamId` -> ESPN's abbreviation, and the fixes that turn ESPN's
   abbreviations into NBA tricodes (the `nba.teams` keys).
 - Stats: the stat ids and the stat-split ids a player's `stats` entries carry.
-- Injury statuses: the sets the lineup code reads, and one map from ESPN's
-  `injuryStatus` to an availability tier.
+- Injury statuses: the sets the lineup code reads, one map from ESPN's
+  `injuryStatus` to an availability tier, and one from an injury report's
+  status to ESPN's (`report_status`).
 - Scoring types: `scoringSettings.scoringType` -> Court Vision's format.
 - Two walkers for ESPN's deeply nested JSON.
 """
@@ -210,6 +211,31 @@ ESPN_INJURY_STATUSES: dict[str, str] = {
     "PROBABLE": "probable",
     "ACTIVE": "available",
 }
+
+# nba.player_injuries' statuses (the NBA's report, and our verdicts' copy there) in ESPN's
+# `injuryStatus` vocabulary, the one a draft board's flags speak. Probable and Available play,
+# so they carry no flag.
+REPORT_TO_ESPN_STATUS: dict[str, str | None] = {
+    "out": "OUT",
+    "doubtful": "DOUBTFUL",
+    "questionable": "QUESTIONABLE",
+    "day-to-day": "DAY_TO_DAY",
+    "probable": None,
+    "available": None,
+}
+
+
+def report_status(status: str | None) -> str | None:
+    """An injury report's status in ESPN's vocabulary (`REPORT_TO_ESPN_STATUS`); None for a
+    player who plays. A status the map doesn't name is upper-cased with its spaces as
+    underscores ("Suspended" -> "SUSPENDED")."""
+    if not status:
+        return None
+    key = str(status).strip().lower()
+    if key in REPORT_TO_ESPN_STATUS:
+        return REPORT_TO_ESPN_STATUS[key]
+    return str(status).strip().upper().replace(" ", "_") or None
+
 
 # ------------------------------------------ Scoring types ------------------------------------------
 
