@@ -104,6 +104,17 @@ def _cut(text: str, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
 
+def app_path(url: str) -> str:
+    """``url`` when it is a path on the app's own origin, else ``"/"``. A browser reads ``//host/x``
+    and ``/\\host/x`` (and tabs or newlines inside either) as another site, so a path must start with
+    one ``/`` and hold no backslash, whitespace or control character."""
+    if not isinstance(url, str) or not url.startswith("/") or url[1:2] in ("/", "\\"):
+        return "/"
+    if "\\" in url or any(ch.isspace() or ord(ch) < 0x20 or ord(ch) == 0x7F for ch in url):
+        return "/"
+    return url
+
+
 def notification_payload(title: str, body: str, url: str = "/", tag: Optional[str] = None,
                          **extra: Any) -> dict[str, Any]:
     """The JSON the app's service worker reads: a title, a line of body, the page a tap opens (a path
@@ -112,7 +123,7 @@ def notification_payload(title: str, body: str, url: str = "/", tag: Optional[st
     payload: dict[str, Any] = {
         "title": _cut(title, MAX_TITLE_CHARS),
         "body": _cut(body, MAX_BODY_CHARS),
-        "url": url if url.startswith("/") else "/",
+        "url": app_path(url),
     }
     if tag:
         payload["tag"] = tag

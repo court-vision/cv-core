@@ -95,6 +95,17 @@ class TestPayload:
     def test_never_points_off_the_app(self):
         assert notification_payload("t", "b", url="https://example.com/x")["url"] == "/"
 
+    @pytest.mark.parametrize("url", [
+        "//evil.example/x", "/\\evil.example/x", "/\\/evil.example/x", "/home\\..\\x",
+        "/\t/evil.example/x", "/\n/evil.example", "/home x", "/home\x7f", "", "home",
+    ])
+    def test_a_path_another_site_could_hide_behind_falls_back_to_home(self, url):
+        assert notification_payload("t", "b", url=url)["url"] == "/"
+
+    @pytest.mark.parametrize("url", ["/", "/home", "/account?v=automation", "/week#today"])
+    def test_a_plain_path_on_the_app_is_kept(self, url):
+        assert notification_payload("t", "b", url=url)["url"] == url
+
     def test_extra_keys_ride_along_and_none_is_left_out(self):
         payload = notification_payload("t", "b", team_id=21, kind=None)
         assert payload["team_id"] == 21 and "kind" not in payload
