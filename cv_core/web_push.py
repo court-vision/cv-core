@@ -32,6 +32,11 @@ DEFAULT_TTL_SECONDS = 12 * 3600
 # Push services drop the connection on a slow sender; one device never holds an alert run up long.
 DEFAULT_TIMEOUT_SECONDS = 10.0
 GONE_STATUSES = frozenset({404, 410})
+# The browser vendors' push services, by host: a subscription's endpoint is a URL the browser hands
+# over, and the server posts to it, so only these hosts are taken (anything else would let a client
+# point the server at an address of its choosing). Google's serves Chrome, Android, Samsung Internet
+# and Opera; Apple's Safari on iPhone, iPad and Mac; Mozilla's Firefox; Microsoft's Edge.
+PUSH_SERVICE_HOSTS = ("fcm.googleapis.com", "push.apple.com", "push.services.mozilla.com", "notify.windows.com")
 
 
 @dataclass(frozen=True)
@@ -78,6 +83,22 @@ def generate_vapid_keys() -> tuple[str, str]:
     return private, vapid_public_key(private)
 
 
+def is_push_endpoint(endpoint: str) -> bool:
+    """Whether an endpoint is an https URL on a known push service (PUSH_SERVICE_HOSTS: the host or
+    a subdomain of it, on the default port)."""
+    from urllib.parse import urlsplit
+
+    try:
+        parts = urlsplit(str(endpoint))
+        port = parts.port
+    except ValueError:
+        return False
+    host = (parts.hostname or "").lower().rstrip(".")
+    if parts.scheme != "https" or not host or port not in (None, 443) or parts.username or parts.password:
+        return False
+    return any(host == known or host.endswith("." + known) for known in PUSH_SERVICE_HOSTS)
+
+
 def _cut(text: str, limit: int) -> str:
     text = " ".join(str(text).split())
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
@@ -119,6 +140,9 @@ def send_push(
         private_key: the VAPID private key (base64url scalar, or base64 DER).
         subject: who sends, for the push service to contact: an https URL or a mailto: address.
     """
+    if not is_push_endpoint(endpoint):
+        # Never posted to: a stored row with such an endpoint is dropped like a gone one
+        return PushOutcome(ok=False, gone=True, error="not a push service endpoint")
     try:
         from pywebpush import WebPushException, webpush
     except ImportError as exc:  # the consumer didn't install pywebpush

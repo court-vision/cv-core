@@ -16,6 +16,7 @@ from cv_core import web_push
 from cv_core.web_push import (
     PushOutcome,
     generate_vapid_keys,
+    is_push_endpoint,
     notification_payload,
     send_push,
     vapid_public_key,
@@ -160,3 +161,38 @@ class TestSend:
         outcome = send_push(ENDPOINT, p256dh, auth, {"title": "t"}, private_key="not-a-key", subject=SUBJECT)
         assert outcome.ok is False and "VAPID key unreadable" in outcome.error
         assert post.calls == []
+
+    def test_an_endpoint_off_the_push_services_is_never_posted_to(self, browser, post):
+        private, _ = generate_vapid_keys()
+        _, p256dh, auth = browser
+        outcome = send_push("https://10.0.0.5/internal", p256dh, auth, {"title": "t"},
+                            private_key=private, subject=SUBJECT)
+        assert outcome.ok is False and outcome.gone is True
+        assert post.calls == []
+
+
+class TestPushEndpoints:
+    @pytest.mark.parametrize("endpoint", [
+        "https://web.push.apple.com/QGuQyavXutnMH8iP1TkDS",
+        "https://fcm.googleapis.com/fcm/send/dEbLs6Ya:APA91b",
+        "https://updates.push.services.mozilla.com/wpush/v2/gAAAAA",
+        "https://wns2-par02p.notify.windows.com/w/?token=BQYAAA",
+        "https://web.push.apple.com:443/x",
+    ])
+    def test_the_vendors_push_services(self, endpoint):
+        assert is_push_endpoint(endpoint)
+
+    @pytest.mark.parametrize("endpoint", [
+        "http://web.push.apple.com/x",              # not https
+        "https://web.push.apple.com:8443/x",        # another port
+        "https://push.apple.com.evil.example/x",    # the name inside another host
+        "https://evilpush.apple.com.example/x",
+        "https://notfcm.googleapis.com.example/x",
+        "https://user:pw@fcm.googleapis.com/x",     # credentials in the URL
+        "https://localhost/x",
+        "https://169.254.169.254/latest",
+        "not a url",
+        "",
+    ])
+    def test_anything_else(self, endpoint):
+        assert not is_push_endpoint(endpoint)
