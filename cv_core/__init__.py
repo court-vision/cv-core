@@ -18,6 +18,7 @@ __all__ = [
     "errors",
     "logging",
     "nba_calendar",
+    "notifications",
     "resilience",
     "scoring_vocab",
     "season",
