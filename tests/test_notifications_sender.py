@@ -89,6 +89,21 @@ def test_a_kind_nobody_picked_goes_by_the_delivery(wire):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("lane", [{"lane_id": 3, "lane": {"lane_id": 3, "notify": "email"}}, {"lane_id": 3}, {}])
+def test_a_lane_pickup_goes_by_stream_lanes_even_without_its_details(wire, lane):
+    # Stream lanes by push, scheduled pickups off: a lane's pickup still arrives when its lane's
+    # bookkeeping failed and only the id came through
+    store = Store(account={"stream_lane": "push", "scheduled_pickup": "off"})
+    result = service(store).send_scheduled_pickup_result(USER, TEAM, {
+        "outcome": "executed", "add": {"name": "Victor Wembanyama", "team": "SAS"}, "nba_date": "2026-12-19",
+        **lane})
+    if lane:
+        assert result.success and not result.muted and wire.pushes == ["stream_lane"]
+    else:
+        assert result.success and result.muted and wire.pushes == []
+
+
+@pytest.mark.unit
 def test_push_with_no_push_taken_emails(wire):
     wire.answer = PushOutcome(ok=False, status=500, error="down")
     store = Store(delivery="push")

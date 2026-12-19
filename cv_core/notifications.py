@@ -266,7 +266,8 @@ class NotificationService:
         Args:
             result: The backend's PickupResult as a dict — `outcome` (executed |
                 skipped | failed | expired), `reason`, `detail`, `add` / `drop`
-                ({name, team}), `nba_date` (ISO), `seated_slot`, `verified`.
+                ({name, team}), `nba_date` (ISO), `seated_slot`, `verified`, and for a
+                stream lane's pickup `lane_id` (and `lane`, its details, when they were read).
         """
         email = self._recipient(user, prefs)
         team_name = self._team_name(team)
@@ -280,7 +281,9 @@ class NotificationService:
             subject=subject,
         )
 
-        kind = STREAM_LANE if result.get("lane") else SCHEDULED_PICKUP
+        # The lane's id, not only its details: a pickup whose lane bookkeeping failed still
+        # arrives without `lane`, and is a stream lane's all the same
+        kind = STREAM_LANE if result.get("lane") or result.get("lane_id") else SCHEDULED_PICKUP
         payload = self._push_payload(subject, body, kind=kind, team_id=self._team_id(team))
         return self._deliver(email, self._user_id(user), subject, body, payload)
 
