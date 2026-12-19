@@ -107,6 +107,13 @@ def test_check_channels_keeps_table_order_and_refuses_typos():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("picks", [["late_scratch"], "late_scratch=push", None, {LATE_SCRATCH: ["push"]}, {1: "push"}])
+def test_check_channels_refuses_anything_but_kinds_to_channels_with_a_value_error(picks):
+    with pytest.raises(ValueError):
+        check_channels(picks)
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(("channel", "email", "push"), [
     ("off", False, False), ("email", True, False), ("push", False, True), ("both", True, True),
 ])

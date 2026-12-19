@@ -68,10 +68,12 @@ def check_channels(picks: Mapping[str, Any]) -> dict[str, str]:
     """The picks a client sent, checked before they are stored: every key a kind, every value a
     channel. Raises ValueError naming the first that isn't, so a typo never reads as "follow the
     account". Returned in the table's order."""
+    if not isinstance(picks, Mapping):
+        raise ValueError(f"channels must be an object of kind: channel, not {type(picks).__name__}")
     for kind, channel in picks.items():
-        if kind not in KINDS:
+        if not isinstance(kind, str) or kind not in KINDS:
             raise ValueError(f"unknown alert kind {kind!r}; the kinds are {', '.join(KINDS)}")
-        if channel not in CHANNELS:
+        if not isinstance(channel, str) or channel not in CHANNELS:
             raise ValueError(f"unknown channel {channel!r} for {kind}; pick one of {', '.join(CHANNELS)}")
     return {kind: picks[kind] for kind in KINDS if kind in picks}
 
