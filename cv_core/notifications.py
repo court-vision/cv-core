@@ -281,9 +281,7 @@ class NotificationService:
             subject=subject,
         )
 
-        # The lane's id, not only its details: a pickup whose lane bookkeeping failed still
-        # arrives without `lane`, and is a stream lane's all the same
-        kind = STREAM_LANE if result.get("lane") or result.get("lane_id") else SCHEDULED_PICKUP
+        kind = STREAM_LANE if NotificationService._is_lane_pickup(result) else SCHEDULED_PICKUP
         payload = self._push_payload(subject, body, kind=kind, team_id=self._team_id(team))
         return self._deliver(email, self._user_id(user), subject, body, payload)
 
@@ -506,7 +504,7 @@ class NotificationService:
                 "drop_missing": f"{drop} is no longer on your roster and there was no open seat.",
                 "drop_locked": f"{drop} was locked for the day and there was no open seat.",
                 # A lane's switch is skipped whatever the seats (its add alone would leave the spot to no one)
-                "drop_protected": (f"{drop} is protected." if result.get("lane")
+                "drop_protected": (f"{drop} is protected." if NotificationService._is_lane_pickup(result)
                                    else f"{drop} is protected and there was no open seat."),
                 "roster_full": "your roster is full.",
                 "acquisition_limit": "you had used every add your league allows for it.",
@@ -535,8 +533,9 @@ class NotificationService:
                 lines.append(f"ESPN said: {detail}")
             lines.append("Nothing was changed on ESPN.")
 
-        lane = result.get("lane")
-        if lane:
+        if NotificationService._is_lane_pickup(result):
+            # Without its details (lane bookkeeping failed) it is still the lane's, told without them
+            lane = result.get("lane") or {}
             subject = {
                 "executed": f"Stream lane picked up {add} for {team_name}",
                 "skipped": f"Stream lane skipped {add} for {team_name}",
@@ -547,6 +546,13 @@ class NotificationService:
         lines.append("")
         lines.append(SIGNATURE)
         return subject, "\n".join(lines)
+
+    @staticmethod
+    def _is_lane_pickup(result: dict) -> bool:
+        """A stream lane's pickup: by its details, or by its id alone. A pickup whose lane bookkeeping
+        failed still arrives with `lane_id` and without `lane`, and is the lane's all the same: it is
+        routed and told as one."""
+        return bool(result.get("lane") or result.get("lane_id"))
 
     @staticmethod
     def _lane_pickup_lines(lane: dict, outcome, add: str, drop, *, reason: str = "") -> list[str]:

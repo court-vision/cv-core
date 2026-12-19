@@ -207,6 +207,22 @@ def test_a_lane_switch_skipped_for_a_protected_player_says_the_lane_ended():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("outcome, reason, subject, line", [
+    ("executed", None, "Stream lane picked up Kawhi Leonard for Hoop Dreams", "Your stream lane made this move"),
+    ("skipped", "drop_protected", "Stream lane skipped Kawhi Leonard for Hoop Dreams",
+     "You protected the spot's player, so the lane has ended."),
+])
+def test_a_lane_pickup_without_its_details_is_still_told_as_the_lanes(outcome, reason, subject, line):
+    """Lane bookkeeping failed: the result carries the lane's id alone, is routed as a stream lane's,
+    and reads as one (a protected spot ends the lane whatever the open seats)."""
+    result = {**_pickup(outcome, reason), "lane_id": 7}
+    got, body = NotificationService._build_pickup_email("Hoop Dreams", result)
+    assert got == subject and line in body
+    if reason == "drop_protected":
+        assert "The pickup was not made: Anthony Edwards is protected." in body and "no open seat" not in body
+
+
+@pytest.mark.unit
 def test_lane_notices(service):
     holder = {"name": "Anthony Edwards"}
     result = service.send_stream_lane_notice(USER, TEAM, {"action": "paused", "reason": "holder_gone", "holder": holder})
