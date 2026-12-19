@@ -11,12 +11,14 @@ until a v2 tackles them.
 """
 
 __all__ = [
+    "alert_channels",
     "availability",
     "correlation_middleware",
     "crypto",
     "errors",
     "logging",
     "nba_calendar",
+    "notifications",
     "resilience",
     "scoring_vocab",
     "season",
