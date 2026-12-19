@@ -405,7 +405,7 @@ class NotificationService:
         body: str,
         *,
         user_id: Optional[int] = None,
-        url: str = PUSH_URL_TEAM,
+        url: Optional[str] = None,
         kind: str = DIME_PAUSED,
         team_id: Optional[int] = None,
     ) -> NotificationResult:
@@ -417,9 +417,12 @@ class NotificationService:
             to: The address the email goes to
             subject, body: The email; the push's title is the subject and its text the body's first line
             user_id: Whose picks and devices it goes by; without it the alert only emails
-            url: The page a tap on the push opens
-            kind, team_id: What the alert is about: the channel it goes by, and the page a tap opens
+            url: The page a tap on the push opens. Left out, Dime's pause opens AI and automation
+                (where its check-ins resume) and any other kind opens Home
+            kind, team_id: What the alert is about, which decides the channel it goes by
         """
+        if url is None:
+            url = PUSH_URL_AUTOMATION if kind == DIME_PAUSED else PUSH_URL_TEAM
         payload = self._push_payload(subject, body, url=url, kind=kind, team_id=team_id)
         return self._deliver(to, user_id, subject, body, payload)
 

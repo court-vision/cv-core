@@ -89,6 +89,21 @@ def test_a_kind_nobody_picked_goes_by_the_delivery(wire):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("kind, url, opens", [
+    ("dime_paused", None, notifications.PUSH_URL_AUTOMATION),
+    ("late_scratch", None, notifications.PUSH_URL_TEAM),
+    ("dime_paused", "/ai", "/ai"),
+])
+def test_a_message_push_opens_the_page_its_kind_belongs_on_unless_told(monkeypatch, wire, kind, url, opens):
+    sent = []
+    monkeypatch.setattr(notifications, "send_push", lambda endpoint, p256dh, auth, payload, **kw: sent.append(payload) or wire.answer)
+    store = Store(delivery="push")
+    service(store).send_message(USER.email, "Dime paused itself", "Body.", user_id=42, team_id=7, kind=kind,
+                                **({"url": url} if url else {}))
+    assert [p["url"] for p in sent] == [opens]
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize("lane", [{"lane_id": 3, "lane": {"lane_id": 3, "notify": "email"}}, {"lane_id": 3}, {}])
 def test_a_lane_pickup_goes_by_stream_lanes_even_without_its_details(wire, lane):
     # Stream lanes by push, scheduled pickups off: a lane's pickup still arrives when its lane's
