@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cv-core"
-version = "0.9.0"
-description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, ESPN vocabulary, season calendar, fantasy-points formula, availability verdict caps, league scoring, web push, alert channels, the alert sender"
+version = "0.10.0"
+description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, ESPN vocabulary, season calendar, fantasy-points formula, availability verdict caps, league scoring, web push, alert channels, the alert sender, the catalog of messages on the durable flows"
 requires-python = ">=3.12"
 dependencies = [
     # Floors, not pins: the consumers' requirements.txt pin exact versions.
@@ -24,17 +24,20 @@ dependencies = [
     "pywebpush>=2.3.0",
     # cv_core.notifications emails through Resend (imported when an email is sent)
     "resend>=2.19.0",
+    # cv_core.catalog's messages are pydantic models (both services pin the exact version)
+    "pydantic>=2.10",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "freezegun>=1.5"]
+# PyYAML: cv_core.catalog.generate reads the catalog's source. jsonschema: its tests check the schemas.
+dev = ["pytest>=8", "freezegun>=1.5", "pyyaml>=6", "jsonschema>=4.23"]
 
 [tool.setuptools.packages.find]
 include = ["cv_core*"]
 
-# The generated season calendars ship inside the package (cv_core.season_calendar).
+# The generated season calendars (cv_core.season_calendar) and the catalog as data ship inside the package.
 [tool.setuptools.package-data]
-cv_core = ["calendars/*.json"]
+cv_core = ["calendars/*.json", "catalog/*.json", "catalog/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
