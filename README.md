@@ -44,7 +44,7 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
   watched by `data-platform/scripts/check_backend_mirror.py`, which fails when
   they drift.
 - **Messages between services** — their shapes live in the code of the service that serves them,
-  and the type registry (`court-vision/lingo`) generates the other side's types.
+  and the type registry (`court-vision/archetype`) generates the other side's types.
 
 ## Consuming
 
