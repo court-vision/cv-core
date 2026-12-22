@@ -1,0 +1,176 @@
+# The catalog: every message that crosses a service on its way through Restate, written once.
+#
+# Work enters the durable flows (Backboard row `restate-flows`) by one of two doors:
+#
+#   command  the backend asks for something on a person's behalf (or a script's), and waits
+#   clock    cron-runner asks the outside world what it looks like now, and pushes the answer
+#
+# From there the flow runs in steps, each one call to a service. This file names the doors, the
+# steps and the shape of what goes through them; `python -m cv_core.catalog.generate` writes the
+# code each side uses (the README's "The catalog" section has the outputs and the rules for a change).
+#
+# A field: {of: <type>, says: <what it is>}, and one of
+#   optional: true   may be left out or null
+#   default: x       may be left out; only a type's empty value (false, 0, ""), so Go reads it the same
+#   list: true       a list of them
+# A type is one of `types`, a name under `words`, or a message.
+#
+# `planned: <when>` marks what nothing sends yet; it may still change. `retired: <date and why>` marks
+# what nothing new uses; it stays until nothing in flight does, and only then is it deleted.
+
+types:
+  text: {is: string}
+  bool: {is: bool}
+  date: {is: date, says: "a calendar day, YYYY-MM-DD"}
+  time: {is: time, says: "an instant, with its offset"}
+  row: {is: object, says: "a row in the words of the service that wrote it, passed on unread (Go keeps its bytes)"}
+  user: {is: id, says: "a Court Vision user (usr.users.id)"}
+  team: {is: id, says: "a team someone saved in Court Vision (usr.teams.team_id), not an NBA team"}
+  pickup: {is: id, says: "a scheduled pickup (usr.scheduled_pickups.id)"}
+  espn_player: {is: id, says: "a player in ESPN's numbering, not the NBA's (nba.players.id)"}
+  espn_day: {is: id, says: "a day of the season in ESPN's count (its scoringPeriodId)"}
+  nba_game: {is: string, says: "a game in the NBA's numbering, ten digits with leading zeros"}
+
+# Closed sets of words, each with what it means.
+words:
+  PickupOutcome:
+    says: What a step did about a pickup. An answer, never an error, so nothing retries a step that gave one.
+    values:
+      stored: "write: the row is in (this call's, or an earlier run of it)"
+      duplicate: "write: that player already has a pending pickup on the team"
+      refused: "write: the player to drop holds an active stream lane"
+      conflict: "write: the id is another pickup's, or one the table's sequence never handed out"
+      cancelled: "cancel: it was pending, and now it is off"
+      not_pending: "cancel: it had already ended"
+      in_progress: "cancel: an attempt has its move out with no answer yet, so it can't be called back"
+      not_found: "cancel, attempt: no such pickup of this team's that the flow times"
+      attempted: "attempt: this call ran the attempt (the row says how it went)"
+      waiting: "attempt: not due yet, or another attempt holds it"
+      settled: "attempt: it had already ended"
+
+messages:
+  SchedulePickup:
+    says: A pickup the backend has checked against the board and the pool, to store and to make at its time.
+    fields:
+      user_id: {of: user, says: whose pickup it is}
+      team_id: {of: team, says: the team it is for}
+      add_player_id: {of: espn_player, says: the free agent to add}
+      drop_player_id: {of: espn_player, optional: true, says: the player to release; none when a seat is open}
+      add_name: {of: text, says: "the add's name, for the emails and the desk"}
+      add_team: {of: text, optional: true, says: "the add's NBA team, abbreviated"}
+      drop_name: {of: text, optional: true, says: "the drop's name"}
+      drop_team: {of: text, optional: true, says: "the drop's NBA team, abbreviated"}
+      scoring_period_id: {of: espn_day, says: the day the pickup is for}
+      nba_date: {of: date, says: that day on the calendar}
+      not_before_at: {of: time, says: when the first attempt is made}
+      deadline_at: {of: time, optional: true, says: "the day's first tip, after which it has expired; none: until the day passes"}
+      made_by_autopilot: {of: bool, default: false, says: whether Dime scheduled it}
+    example:
+      user_id: 11
+      team_id: 24
+      add_player_id: 5104157
+      drop_player_id: 3078576
+      add_name: Victor Wembanyama
+      add_team: SAS
+      drop_name: Derrick White
+      drop_team: BOS
+      scoring_period_id: 64
+      nba_date: "2026-12-22"
+      not_before_at: "2026-12-22T00:02:00Z"
+      deadline_at: "2026-12-23T00:00:00Z"
+      made_by_autopilot: false
+
+  CancelPickup:
+    says: Call a pickup off, if it is this team's and nothing is making it right now.
+    fields:
+      team_id: {of: team, says: the team the caller owns}
+    example: {team_id: 24}
+
+  PickupRefusal:
+    says: Why a pickup wasn't stored, for the desk to show.
+    fields:
+      error_code: {of: text, says: "the API's code for it"}
+      message: {of: text, says: the sentence the desk shows}
+      data: {of: row, optional: true, says: what the desk needs to explain it}
+    example:
+      error_code: SCHEDULED_PICKUP_INVALID
+      message: A stream lane holds its spot with that player — stop the lane to drop them
+      data: {reason: drop_is_lane_holder, player_id: 3078576}
+
+  PickupAnswer:
+    says: What a step or a command answers about one pickup.
+    fields:
+      outcome: {of: PickupOutcome, says: what happened}
+      pickup: {of: row, optional: true, says: "the pickup as the desk shows it (the backend's ScheduledPickup)"}
+      due_at: {of: time, optional: true, says: "when the next attempt is due, while it is pending: the flow's timer"}
+      error: {of: PickupRefusal, optional: true, says: "duplicate, refused, conflict: why"}
+    example:
+      outcome: stored
+      pickup: {id: 43, team_id: 24, status: pending}
+      due_at: "2026-12-22T00:02:00Z"
+
+  NightState:
+    planned: step 4 (game night)
+    says: >-
+      Where a night stands, as one live-stats tick found it. A state, not a change: every tick says all of it
+      again until tomorrow's slate, so a push that got lost is made up by the next one.
+    fields:
+      night: {of: date, says: the slate's date}
+      final_games: {of: nba_game, list: true, says: "every game of the night that is final with its box score stored, not only the new ones"}
+      slate_final: {of: bool, says: whether that is all of them}
+    example: {night: "2026-12-22", final_games: ["0022600412", "0022600413"], slate_final: false}
+
+# The flows. A handler is reached through a door: `command`, or `timer` when only the object calls
+# it, later. A step is one call the flow makes; its answer is the `data` of the service's envelope.
+# {key} in a path is the object's key.
+objects:
+  Pickup:
+    says: One scheduled pickup, from the desk's command to its outcome.
+    key: pickup
+    handlers:
+      schedule:
+        door: command
+        says: Store the pickup and time its first attempt.
+        takes: SchedulePickup
+        answers: PickupAnswer
+        steps: [write]
+      cancel:
+        door: command
+        says: Call it off and drop its timer.
+        takes: CancelPickup
+        answers: PickupAnswer
+        steps: [cancel]
+      fire:
+        door: timer
+        says: Make one attempt, and time the next while the pickup is pending.
+        steps: [attempt]
+    steps:
+      write:
+        says: Store the checked row under its id. Run again, it answers the row it stored.
+        service: backend
+        path: /v1/internal/flows/pickups/{key}/write
+        takes: SchedulePickup
+        answers: PickupAnswer
+        outcomes: [stored, duplicate, refused, conflict]
+      cancel:
+        says: Cancel the row, if it is the team's and pending.
+        service: backend
+        path: /v1/internal/flows/pickups/{key}/cancel
+        takes: CancelPickup
+        answers: PickupAnswer
+        outcomes: [cancelled, not_pending, in_progress, not_found]
+      attempt:
+        says: Make one attempt, as the executor makes one, and email the owner once it settles.
+        service: backend
+        path: /v1/internal/flows/pickups/{key}/attempt
+        answers: PickupAnswer
+        outcomes: [attempted, waiting, settled, not_found]
+
+# What cron-runner's clocks push on: the answer it reads, and from where.
+clocks:
+  live_stats:
+    planned: step 4 (game night)
+    says: One live-stats tick, every five seconds while a game is on.
+    service: data-platform
+    path: /v1/internal/pipelines/live-stats
+    answers: NightState

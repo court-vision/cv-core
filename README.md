@@ -27,6 +27,7 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
 | `cv_core.web_push` | One web push to one browser subscription (`send_push`, over pywebpush): signs with the app's VAPID key, encrypts the payload, says whether the subscription is gone (404/410). `notification_payload` is what the app's service worker shows; `vapid_public_key` derives the browser's key from the one configured private key; `generate_vapid_keys` for the setup; `is_push_endpoint` takes only the browser vendors' push services (nothing else is posted to). Both services send alerts by it |
 | `cv_core.alert_channels` | Which way each alert reaches its owner: the seven alert kinds (`KINDS`) and `channel_for` (the team's pick for the kind, else the account's, else the account's one `delivery` choice, else email; `off` sends nothing). `check_channels` for writes, `parse_channels` for stored values. Both services send alerts by it |
 | `cv_core.notifications` | The alert sender, one copy for both services: what every alert says (lineup suggestions, auto-lineup, daily actions, pickups, stream lanes, late scratches, Dime pausing), the push each becomes, the channel it goes by (`alert_channels`), email through Resend and push through `web_push`. A service hands it its settings and an `AlertStore` (its preference and device tables, since models stay out of cv-core) in its own thin `services/notification_service.py` |
+| `cv_core.catalog` | Every message that crosses a service on its way through Restate (the durable flows), typed once in `catalog.yaml`: pydantic models, typed commands and steps, JSON Schemas, and Go structs in `go/catalog`. See [The catalog](#the-catalog) |
 | `cv_core.yahoo_helpers` | Yahoo team-key parsing and the team-abbreviation map (canonical `PHI`/`PHX`) |
 
 ## What's deliberately NOT here
@@ -44,6 +45,41 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
   watched by `data-platform/scripts/check_backend_mirror.py`, which fails when
   they drift.
 
+## The catalog
+
+`cv_core/catalog/catalog.yaml` is where a message between the backend, the flows service and
+cron-runner's clocks is written down: its fields, what each one means, an example, and the door,
+handler or step it goes through. The code each side uses is generated from it.
+
+```
+pip install -e ".[dev]"
+python -m cv_core.catalog.generate
+```
+
+| Output | Who uses it |
+|---|---|
+| `cv_core/catalog/messages.py` | The Python services: a pydantic model per message (`SchedulePickup`), a typed handle per command (`PICKUP_SCHEDULE`) and per step (`PICKUP_WRITE_STEP`, with its route). Import from `cv_core.catalog.messages` |
+| `go/catalog/catalog_gen.go` | The Go services: a struct per message, a type per kind of id (a `TeamID` is not an `ESPNPlayerID`), constants for the words and handlers, a function per step's route |
+| `cv_core/catalog/catalog.json`, `go/catalog/catalog.json` | The whole catalog as data, with a JSON Schema (2020-12) per message: tests, and anything that draws it |
+
+Each message's example goes through its model, its JSON Schema and its Go struct in the tests, so
+the two languages can't read it differently.
+
+**Changing a message.** Its two ends deploy at different times, and Restate keeps messages in its
+journal across a deploy, so one end is often reading what an older or newer end wrote.
+
+- A message only gains fields, and a new one is `optional` or has a `default`.
+- Anything else is a new message, or a new handler (`fire_v2`), beside the old one. A handler that
+  runs other steps is a new handler too: a call in flight replays its journal against the steps it
+  recorded.
+- What nothing new uses is marked `retired`, and deleted once nothing in flight uses it.
+- `python -m cv_core.catalog.changes old.json` names every change an older end can't take. CI runs
+  it against the pull request's base. What is `planned` may change freely.
+- Readers deploy first. A new word in a set (an outcome) is refused by a Python service that
+  doesn't have it yet, and a Go service that passes a message on drops the fields it doesn't know,
+  so a new field on a pickup's answer reaches the backend once flows has it. For the same reason a
+  reader isn't rolled back past a word that has been sent: the journal still holds it.
+
 ## Consuming
 
 Both services pin an exact release tag by tarball URL (public repo — no auth,
@@ -54,6 +90,13 @@ checkout, so path dependencies are impossible):
 cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.5.1.tar.gz
 ```
 
+The Go services take `go/` as a module, pinned in `go.mod` to a commit of `main` (the repo's tags
+name the Python release; a module in a folder would need tags of its own):
+
+```
+go get github.com/court-vision/cv-core/go@<commit>
+```
+
 ## Releasing
 
 1. PR into `main` here; CI must pass (pytest on 3.12 and 3.13).
@@ -61,7 +104,9 @@ cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.5.1.tar.g
 3. Bump the pin in each consumer's `requirements.txt` (separate PRs; either
    order — v1 modules carry no cross-service wire contract).
 
-Consumers pin exact tags, never a branch. One rule with teeth: the
+Consumers pin an exact tag, or an exact commit when a change goes out as one chain of pull requests
+(a merge commit keeps the pinned commit on `main`; the next bump moves to the tag). Never a branch.
+One rule with teeth: the
 `cryptography` floor here and the `==` pins in **both** consumers must move
 together — the two services decrypt the same `usr.provider_connections` rows.
 

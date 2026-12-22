@@ -30,3 +30,45 @@ jobs:
 
       - name: Test
         run: python -m pytest -q
+
+  # The catalog's Go side (go/, imported by the flows service), and what a pull request changes in
+  # the catalog: the two ends of a message deploy at different times, so an end still on the base
+  # has to be able to read it (cv_core/catalog/changes.py).
+  catalog:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+          cache: false
+
+      - name: Go
+        working-directory: go
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+          go vet ./...
+          go test -count=1 ./...
+
+      - name: Set up Python
+        if: github.event_name == 'pull_request'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Changes an older end can't take
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch -q --depth 1 origin "$BASE"
+          if [ -z "$(git ls-tree --name-only "$BASE" cv_core/catalog/catalog.json)" ]; then
+            echo "The base has no catalog yet."
+            exit 0
+          fi
+          git show "$BASE:cv_core/catalog/catalog.json" > "$RUNNER_TEMP/base.json"
+          python cv_core/catalog/changes.py "$RUNNER_TEMP/base.json"
