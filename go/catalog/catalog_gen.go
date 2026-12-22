@@ -161,6 +161,9 @@ const (
 	PickupFireHandler = "fire"
 )
 
+// PickupHandlers is every one of them, for the service that serves the object to check itself against.
+var PickupHandlers = []string{PickupScheduleHandler, PickupCancelHandler, PickupFireHandler}
+
 // PickupWritePath is the write step's route on the backend. Store the checked row under its id. Run again,
 // it answers the row it stored.
 func PickupWritePath(key string) string {

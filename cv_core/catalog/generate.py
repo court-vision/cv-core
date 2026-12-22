@@ -344,7 +344,11 @@ def go(catalog: dict[str, Any]) -> str:
             door = {"command": "A command.", "timer": "A timer: only the object calls it."}[h["door"]]
             body += [*([""] if i else []), _comment("//", f"{_doc(h)} {door}", "\t"),
                      f'\t{obj}{_go_name(handler)}Handler = "{handler}"']
-        body += [")", ""]
+        body += [")", "",
+                 _comment("//", f"{obj}Handlers is every one of them, for the service that serves the object to check "
+                                "itself against.", ""),
+                 f"var {obj}Handlers = []string{{" +
+                 ", ".join(f"{obj}{_go_name(handler)}Handler" for handler in o["handlers"]) + "}", ""]
         for step, s in o["steps"].items():
             func = f"{obj}{_go_name(step)}Path"
             before, after = s["path"].split("{key}")
