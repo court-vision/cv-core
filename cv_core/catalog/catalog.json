@@ -16,7 +16,7 @@
     },
     "row": {
       "is": "object",
-      "says": "a row in the words of the service that wrote it, passed on unread"
+      "says": "a row in the words of the service that wrote it, passed on unread (Go keeps its bytes)"
     },
     "user": {
       "is": "id",

@@ -36,7 +36,7 @@ PRIMITIVES: dict[str, dict[str, Any]] = {
     "id": {"py": "int", "go": "int", "schema": {"type": "integer", "exclusiveMinimum": 0}},
     "date": {"py": "date", "go": "string", "schema": {"type": "string", "format": "date"}},
     "time": {"py": "AwareDatetime", "go": "time.Time", "schema": {"type": "string", "format": "date-time"}},
-    "object": {"py": "dict[str, Any]", "go": "map[string]any", "schema": {"type": "object"}},
+    "object": {"py": "dict[str, Any]", "go": "json.RawMessage", "schema": {"type": "object"}},
 }
 
 
@@ -332,7 +332,7 @@ def go(catalog: dict[str, Any]) -> str:
                 of = f"[]{of}"
             if f.get("optional"):
                 tag += ",omitempty"
-                if not of.startswith(("[]", "map[")):   # these are nil when left out already
+                if not of.startswith("[]") and of != "json.RawMessage":   # these are nil when left out already
                     of = f"*{of}"
             says = f["says"] + (" (YYYY-MM-DD)" if catalog["types"].get(f["of"], {}).get("is") == "date" else "")
             body += [*([""] if i else []), _comment("//", says, "\t"), f'\t{_go_name(field)} {of} `json:"{tag}"`']
@@ -356,7 +356,9 @@ def go(catalog: dict[str, Any]) -> str:
             body += [_comment("//", f"{func} is the {step} step's route on the {s['service']}. {_doc(s)}", ""),
                      f"func {func}(key string) string {{", f"\treturn {call}", "}", ""]
     text = "\n".join(body).rstrip("\n")
-    imports = ['import "time"', ""] if "time.Time" in text else []
+    needs = [f'"{package}"' for package, name in (("encoding/json", "json."), ("time", "time.Time")) if name in text]
+    imports = [f"import {needs[0]}", ""] if len(needs) == 1 else \
+        ["import (", *(f"\t{package}" for package in needs), ")", ""] if needs else []
     return "\n".join(["// Code generated from cv_core/catalog/catalog.yaml by `python -m cv_core.catalog.generate`. "
                       "DO NOT EDIT.", "", "package catalog", "", *imports, text, ""])
 

@@ -23,7 +23,7 @@ types:
   bool: {is: bool}
   date: {is: date, says: "a calendar day, YYYY-MM-DD"}
   time: {is: time, says: "an instant, with its offset"}
-  row: {is: object, says: "a row in the words of the service that wrote it, passed on unread"}
+  row: {is: object, says: "a row in the words of the service that wrote it, passed on unread (Go keeps its bytes)"}
   user: {is: id, says: "a Court Vision user (usr.users.id)"}
   team: {is: id, says: "a team someone saved in Court Vision (usr.teams.team_id), not an NBA team"}
   pickup: {is: id, says: "a scheduled pickup (usr.scheduled_pickups.id)"}

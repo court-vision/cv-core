@@ -62,6 +62,19 @@ func TestEveryExampleComesThroughItsStructUnchanged(t *testing.T) {
 	}
 }
 
+// A row belongs to the service that wrote it: an id past a float's precision,
+// the order of its keys and its nulls reach the reader as they were written.
+func TestARowIsPassedOnUnread(t *testing.T) {
+	const sent = `{"outcome":"stored","pickup":{"id":9007199254740993,"fpts":22.0,"add":{"name":"Victor Wembanyama"},"drop":null}}`
+	var answer PickupAnswer
+	if err := json.Unmarshal([]byte(sent), &answer); err != nil {
+		t.Fatal(err)
+	}
+	if back, err := json.Marshal(answer); err != nil || string(back) != sent {
+		t.Fatalf("sent %s\npassed on %s (%v)", sent, back, err)
+	}
+}
+
 func TestAnOptionalFieldLeftOutStaysOut(t *testing.T) {
 	for name, m := range read(t) {
 		raw, _ := json.Marshal(messages()[name]) // nothing set

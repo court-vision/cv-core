@@ -2,7 +2,10 @@
 
 package catalog
 
-import "time"
+import (
+	"encoding/json"
+	"time"
+)
 
 // UserID is a Court Vision user (usr.users.id).
 type UserID int
@@ -113,7 +116,7 @@ type PickupRefusal struct {
 	Message string `json:"message"`
 
 	// what the desk needs to explain it
-	Data map[string]any `json:"data,omitempty"`
+	Data json.RawMessage `json:"data,omitempty"`
 }
 
 // PickupAnswer: What a step or a command answers about one pickup.
@@ -122,7 +125,7 @@ type PickupAnswer struct {
 	Outcome PickupOutcome `json:"outcome"`
 
 	// the pickup as the desk shows it (the backend's ScheduledPickup)
-	Pickup map[string]any `json:"pickup,omitempty"`
+	Pickup json.RawMessage `json:"pickup,omitempty"`
 
 	// when the next attempt is due, while it is pending: the flow's timer
 	DueAt *time.Time `json:"due_at,omitempty"`

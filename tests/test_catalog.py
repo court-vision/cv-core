@@ -158,6 +158,8 @@ class TestWhatAnOlderEndCantTake:
         lambda c: c["words"]["PickupOutcome"]["values"].update(postponed="attempt: x"),
         lambda c: c["messages"]["NightState"]["fields"]["slate_final"].update(of="text"),   # only planned
         lambda c: (c["messages"].pop("NightState"), c["clocks"].clear()),
+        lambda c: (c["types"]["nba_game"].update({"is": "id"}),                             # used by it alone
+                   c["messages"]["NightState"]["example"].update(final_games=[22600412])),
     ])
     def test_a_change_it_can(self, edit):
         assert self.found(edit) == []
@@ -182,6 +184,7 @@ class TestWhatAnOlderEndCantTake:
         (lambda c: c["messages"]["SchedulePickup"]["fields"]["add_player_id"].update(of="team"), ["`of` was espn_player"]),
         (lambda c: c["messages"]["PickupAnswer"]["fields"]["pickup"].pop("optional"), ["`optional` was True"]),
         (lambda c: c["types"]["date"].update({"is": "time"}), ["type date: `is` was date"]),
+        (lambda c: c["types"]["pickup"].update({"is": "string"}), ["type pickup: `is` was id"]),   # an object's key
         (lambda c: (c["words"]["PickupOutcome"]["values"].pop("conflict"),
                     c["objects"]["Pickup"]["steps"]["write"].update(outcomes=["stored"])), ["no longer has conflict"]),
         (new_step, ["Pickup.fire runs other steps"]),

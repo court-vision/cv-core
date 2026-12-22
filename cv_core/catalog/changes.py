@@ -40,11 +40,13 @@ def _differs(what: str, old: dict[str, Any], new: dict[str, Any], parts: tuple[s
 def breaks(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     """Every change from `old` to `new` that an end still on `old` (or a journal it wrote) can't take."""
     out: list[str] = []
+    used = {f["of"] for _, m in _live(old["messages"]) for f in m["fields"].values()} | {
+        o["key"] for _, o in _live(old["objects"])}     # what is live never holds what is only planned
     for name, t in old["types"].items():
-        if name in new["types"]:
+        if name in used and name in new["types"]:
             out += _differs(f"type {name}", t, new["types"][name], ("is",))
     for name, w in old["words"].items():
-        if name in new["words"]:
+        if name in used and name in new["words"]:
             lost = [v for v in w["values"] if v not in new["words"][name]["values"]]
             out += [f"{name} no longer has {', '.join(lost)}"] if lost else []
 
