@@ -103,7 +103,9 @@ go get github.com/court-vision/cv-core/go@<commit>
 3. Bump the pin in each consumer's `requirements.txt` (separate PRs; either
    order — v1 modules carry no cross-service wire contract).
 
-Consumers pin exact tags, never a branch. One rule with teeth: the
+Consumers pin an exact tag, or an exact commit when a change goes out as one chain of pull requests
+(a merge commit keeps the pinned commit on `main`; the next bump moves to the tag). Never a branch.
+One rule with teeth: the
 `cryptography` floor here and the `==` pins in **both** consumers must move
 together — the two services decrypt the same `usr.provider_connections` rows.
 
