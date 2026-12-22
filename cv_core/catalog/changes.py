@@ -18,7 +18,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from typing import Any, Iterator, Optional
+from typing import Any, Iterable, Iterator, Optional
 
 CURRENT = Path(__file__).resolve().parent / "catalog.json"
 
@@ -37,24 +37,32 @@ def _differs(what: str, old: dict[str, Any], new: dict[str, Any], parts: tuple[s
             if old.get(part) != new.get(part)]
 
 
+def _lost(what: str, verb: str, old: Iterable[str], new: Iterable[str]) -> list[str]:
+    lost = [v for v in old if v not in new]
+    return [f"{what} no longer {verb} {', '.join(lost)}"] if lost else []
+
+
 def breaks(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     """Every change from `old` to `new` that an end still on `old` (or a journal it wrote) can't take."""
     out: list[str] = []
-    used = {f["of"] for _, m in _live(old["messages"]) for f in m["fields"].values()} | {
-        o["key"] for _, o in _live(old["objects"])}     # what is live never holds what is only planned
+    # The types and words that both ends still use. What is live never holds what is only planned.
+    used = {f["of"] for name, m in _live(old["messages"]) if name in new["messages"] for f in m["fields"].values()} | {
+        o["key"] for name, o in _live(old["objects"]) if name in new["objects"]}
     for name, t in old["types"].items():
-        if name in used and name in new["types"]:
+        if name in used and name in new["types"]:       # a field or key that names another type says so below
             out += _differs(f"type {name}", t, new["types"][name], ("is",))
     for name, w in old["words"].items():
-        if name in used and name in new["words"]:
-            lost = [v for v in w["values"] if v not in new["words"][name]["values"]]
-            out += [f"{name} no longer has {', '.join(lost)}"] if lost else []
+        if name in used and name not in new["words"]:   # a message may have taken the name, so no field says so
+            out.append(f"{name} is no longer a set of words")
+        elif name in used:
+            out += _lost(name, "has", w["values"], new["words"][name]["values"])
 
     for name, m in _live(old["messages"]):
         now = new["messages"].get(name)
         if now is None:
             out += _gone(name, m)
             continue
+        out += _differs(name, m, now, ("planned",))
         for field, f in m["fields"].items():
             if field not in now["fields"]:
                 out.append(f"{name}.{field} is gone")
@@ -70,7 +78,7 @@ def breaks(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
             if not all(h.get("retired") for h in o["handlers"].values()):
                 out += _gone(name, {})
             continue
-        out += _differs(name, o, now, ("key",))
+        out += _differs(name, o, now, ("key", "planned"))
         for handler, h in o["handlers"].items():
             what = f"{name}.{handler}"
             if handler not in now["handlers"]:
@@ -86,12 +94,13 @@ def breaks(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
                 out += _gone(what, s)
             else:
                 out += _differs(what, s, now["steps"][step], ("service", "path", "takes", "answers"))
+                out += _lost(what, "answers", s.get("outcomes") or (), now["steps"][step].get("outcomes") or ())
 
     for name, c in _live(old["clocks"]):
         if name not in new["clocks"]:
             out += _gone(f"clock {name}", c)
         else:
-            out += _differs(f"clock {name}", c, new["clocks"][name], ("service", "path", "answers"))
+            out += _differs(f"clock {name}", c, new["clocks"][name], ("service", "path", "answers", "planned"))
     return out
 
 

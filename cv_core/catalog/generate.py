@@ -115,7 +115,7 @@ def read(source: dict[str, Any]) -> dict[str, Any]:
         _need(not unused, f"object {name}", f"no handler runs {', '.join(sorted(unused))}")
         out["objects"][name] = o
     for name, c in (source.get("clocks") or {}).items():
-        _keys(f"clock {name}", c, ("says", "service", "path", "answers", "planned"),
+        _keys(f"clock {name}", c, ("says", "service", "path", "answers", "planned", "retired"),
               ("says", "service", "path", "answers"))
         uses(f"clock {name}", c, bool(c.get("planned")))
         out["clocks"][name] = c

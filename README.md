@@ -58,7 +58,7 @@ python -m cv_core.catalog.generate
 
 | Output | Who uses it |
 |---|---|
-| `cv_core/catalog/messages.py` | The Python services: a pydantic model per message (`SchedulePickup`), a typed handle per command (`PICKUP_SCHEDULE`) and per step (`PICKUP_WRITE_STEP`, with its route). Import from `cv_core.catalog` |
+| `cv_core/catalog/messages.py` | The Python services: a pydantic model per message (`SchedulePickup`), a typed handle per command (`PICKUP_SCHEDULE`) and per step (`PICKUP_WRITE_STEP`, with its route). Import from `cv_core.catalog.messages` |
 | `go/catalog/catalog_gen.go` | The Go services: a struct per message, a type per kind of id (a `TeamID` is not an `ESPNPlayerID`), constants for the words and handlers, a function per step's route |
 | `cv_core/catalog/catalog.json`, `go/catalog/catalog.json` | The whole catalog as data, with a JSON Schema (2020-12) per message: tests, and anything that draws it |
 
@@ -77,7 +77,8 @@ journal across a deploy, so one end is often reading what an older or newer end 
   it against the pull request's base. What is `planned` may change freely.
 - Readers deploy first. A new word in a set (an outcome) is refused by a Python service that
   doesn't have it yet, and a Go service that passes a message on drops the fields it doesn't know,
-  so a new field on a pickup's answer reaches the backend once flows has it.
+  so a new field on a pickup's answer reaches the backend once flows has it. For the same reason a
+  reader isn't rolled back past a word that has been sent: the journal still holds it.
 
 ## Consuming
 

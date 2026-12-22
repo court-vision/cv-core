@@ -8,6 +8,9 @@ file is named, not generated; and a change that an end still on the old catalog 
 
 import copy
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -15,8 +18,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from pydantic import ValidationError
 
-from cv_core import catalog
-from cv_core.catalog import generate
+from cv_core.catalog import generate, messages
 from cv_core.catalog.changes import breaks
 
 SOURCE = yaml.safe_load(generate.SOURCE.read_text())
@@ -35,7 +37,7 @@ def schema_takes(name, body):
 
 def model_takes(name, body):
     try:
-        getattr(catalog, name).model_validate(body)
+        getattr(messages, name).model_validate(body)
     except ValidationError:
         return False
     return True
@@ -52,12 +54,19 @@ class TestTheGeneratedFiles:
         assert generate.main(["--check"]) == 1
         assert "catalog_gen.go is behind" in capsys.readouterr().err
 
+    def test_the_generator_runs_over_a_file_it_cant_import(self, tmp_path):
+        shutil.copytree(generate.HERE.parent, tmp_path / "cv_core", ignore=shutil.ignore_patterns("__pycache__"))
+        written = tmp_path / "cv_core" / "catalog" / "messages.py"
+        written.write_text("<<<<<<< HEAD\n")
+        subprocess.run([sys.executable, "-m", "cv_core.catalog.generate"], cwd=tmp_path, check=True, capture_output=True)
+        assert written.read_text() == generate.python(CATALOG)
+
 
 @pytest.mark.unit
 class TestTheMessages:
     @pytest.mark.parametrize("name", MESSAGES)
     def test_the_example_comes_through_the_model_unchanged(self, name):
-        got = getattr(catalog, name).model_validate(example(name))
+        got = getattr(messages, name).model_validate(example(name))
         assert json.loads(got.model_dump_json(exclude_none=True)) == example(name)
 
     @pytest.mark.parametrize("name", MESSAGES)
@@ -88,19 +97,19 @@ class TestTheMessages:
     def test_a_field_from_a_newer_catalog_is_ignored(self):
         body = {**example("CancelPickup"), "why": "changed my mind"}
         assert schema_takes("CancelPickup", body)
-        assert catalog.CancelPickup.model_validate(body) == catalog.CancelPickup(team_id=24)
+        assert messages.CancelPickup.model_validate(body) == messages.CancelPickup(team_id=24)
 
 
 @pytest.mark.unit
 class TestTheHandles:
     def test_a_command_is_a_handler_whose_door_is_command(self):
         got = {(c.object, c.handler, c.takes.__name__, c.answers.__name__)
-               for c in vars(catalog).values() if isinstance(c, catalog.Command)}
+               for c in vars(messages).values() if isinstance(c, messages.Command)}
         assert got == {(obj, handler, h["takes"], h["answers"]) for obj, o in CATALOG["objects"].items()
                        for handler, h in o["handlers"].items() if h["door"] == "command"}
 
     def test_every_step_is_in_steps(self):
-        assert {(s.object, s.name, s.path) for s in catalog.STEPS} == {
+        assert {(s.object, s.name, s.path) for s in messages.STEPS} == {
             (obj, step, s["path"]) for obj, o in CATALOG["objects"].items() for step, s in o["steps"].items()}
 
 
@@ -158,6 +167,7 @@ class TestWhatAnOlderEndCantTake:
         lambda c: c["words"]["PickupOutcome"]["values"].update(postponed="attempt: x"),
         lambda c: c["messages"]["NightState"]["fields"]["slate_final"].update(of="text"),   # only planned
         lambda c: (c["messages"].pop("NightState"), c["clocks"].clear()),
+        lambda c: (c["messages"]["NightState"].pop("planned"), c["clocks"]["live_stats"].pop("planned")),   # built
         lambda c: (c["types"]["nba_game"].update({"is": "id"}),                             # used by it alone
                    c["messages"]["NightState"]["example"].update(final_games=[22600412])),
     ])
@@ -174,6 +184,14 @@ class TestWhatAnOlderEndCantTake:
         c["messages"]["CancelPickup"]["fields"]["user_id"] = {"of": "user", "says": "x"}
         c["messages"]["CancelPickup"]["example"]["user_id"] = 11
 
+    def words_to_message(c):
+        c["words"].pop("PickupOutcome")
+        c["messages"]["PickupOutcome"] = {
+            "says": "x", "fields": {"value": {"of": "text", "says": "x"}}, "example": {"value": "stored"}}
+        c["messages"]["PickupAnswer"]["example"]["outcome"] = {"value": "stored"}
+        for step in c["objects"]["Pickup"]["steps"].values():
+            step["outcomes"] = []
+
     def new_step(c):
         c["objects"]["Pickup"]["steps"]["email"] = {**c["objects"]["Pickup"]["steps"]["attempt"], "path": "/v1/{key}/email"}
         c["objects"]["Pickup"]["handlers"]["fire"]["steps"] = ["attempt", "email"]
@@ -186,7 +204,13 @@ class TestWhatAnOlderEndCantTake:
         (lambda c: c["types"]["date"].update({"is": "time"}), ["type date: `is` was date"]),
         (lambda c: c["types"]["pickup"].update({"is": "string"}), ["type pickup: `is` was id"]),   # an object's key
         (lambda c: (c["words"]["PickupOutcome"]["values"].pop("conflict"),
-                    c["objects"]["Pickup"]["steps"]["write"].update(outcomes=["stored"])), ["no longer has conflict"]),
+                    c["objects"]["Pickup"]["steps"]["write"]["outcomes"].remove("conflict")),
+         ["PickupOutcome no longer has conflict", "step write no longer answers conflict"]),
+        (words_to_message, ["PickupOutcome is no longer a set of words", *[f"step {s} no longer answers" for s in
+                                                                         ("write", "cancel", "attempt")]]),
+        (lambda c: c["objects"]["Pickup"]["steps"]["attempt"]["outcomes"].remove("waiting"),
+         ["step attempt no longer answers waiting"]),
+        (lambda c: c["objects"]["Pickup"].update(planned="step 9"), ["Pickup: `planned` was None, now step 9"]),
         (new_step, ["Pickup.fire runs other steps"]),
         (lambda c: c["objects"]["Pickup"]["steps"]["write"].update(path="/v2/{key}/write"), ["step write: `path` was"]),
         (lambda c: (c["objects"]["Pickup"]["handlers"].pop("fire"), c["objects"]["Pickup"]["steps"].pop("attempt")),
@@ -207,6 +231,16 @@ class TestWhatAnOlderEndCantTake:
             c["objects"]["Pickup"]["steps"].pop("attempt")
 
         assert self.found(drop, base=retire) == []
+
+    def test_and_so_may_a_clock_and_a_message_with_its_words(self):
+        def retire(c):
+            c["words"]["Mood"] = {"says": "x", "values": {"calm": "x"}}
+            c["messages"]["NightMood"] = {"says": "x", "fields": {"mood": {"of": "Mood", "says": "x"}},
+                                          "example": {"mood": "calm"}, "retired": "2027-01-04, nobody asked"}
+            c["clocks"]["mood"] = {"says": "x", "service": "data-platform", "path": "/mood", "answers": "NightMood",
+                                   "retired": "2027-01-04, with its message"}
+
+        assert self.found(lambda c: None, base=retire) == []
 
 
 @pytest.mark.unit

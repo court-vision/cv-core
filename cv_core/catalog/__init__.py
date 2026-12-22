@@ -1,10 +1,10 @@
 """
 The catalog: every message that crosses a service on its way through Restate, typed once.
 
-catalog.yaml is the source, written by hand; generate.py writes the pydantic models re-exported
-here, the Go structs cron-runner uses, and catalog.json. The README's "The catalog" section has the
-rules for changing one.
-"""
+catalog.yaml is the source, written by hand; generate.py writes messages.py (the pydantic models and
+the typed commands and steps, which a service imports from there), the Go structs cron-runner uses,
+and catalog.json. The README's "The catalog" section has the rules for changing one.
 
-from cv_core.catalog.base import Command, Message, Step  # noqa: F401
-from cv_core.catalog.messages import *  # noqa: F401,F403
+Nothing is imported here: the generator has to run when messages.py is missing or holds a merge
+conflict.
+"""
