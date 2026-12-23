@@ -21,6 +21,7 @@ import hashlib
 import hmac
 from dataclasses import dataclass, field
 from typing import Any, Mapping
+from urllib.parse import quote
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.annotated_handlers import GetJsonSchemaHandler
@@ -46,7 +47,8 @@ class Words:
 
     def __get_pydantic_json_schema__(self, core: CoreSchema, handler: GetJsonSchemaHandler) -> dict[str, Any]:
         schema = handler(core)
-        schema["x-enum-descriptions"] = [self.says[word] for word in schema["enum"]]
+        words = schema["enum"] if "const" not in schema else [schema["const"]]      # a Literal of one word
+        schema["x-enum-descriptions"] = [self.says[word] for word in words]
         return schema
 
 
@@ -86,9 +88,10 @@ def signature(token: str, obj: str, key: str | int, handler: str, body: bytes) -
 
 def request(ingress_url: str, token: str, command: Command, key: str | int, message: Message, *,
             idempotency_key: str, wait: bool = True) -> Request:
-    """`command` with `message` to its object under `key`, signed and ready to post."""
+    """`command` with `message` to its object under `key`, signed and ready to post. The signature is over the
+    key as it is, which is how the flow reads it back from Restate."""
     body = message.model_dump_json().encode()
-    url = f"{ingress_url.rstrip('/')}/{command.object}/{key}/{command.handler}"
+    url = f"{ingress_url.rstrip('/')}/{command.object}/{quote(str(key), safe='')}/{command.handler}"
     return Request(url if wait else f"{url}/send", body, {
         "content-type": "application/json",
         "idempotency-key": idempotency_key,

@@ -44,6 +44,12 @@ def test_one_nobody_waits_on_goes_to_send_with_the_same_signature():
     assert (sent.body, sent.headers) == (waits.body, waits.headers)
 
 
+def test_a_key_is_one_piece_of_the_path_and_is_signed_as_it_is():
+    got = request("http://restate:8080", "t", PING, "east/west#1", Ping(n=1), idempotency_key="k")
+    assert got.url == "http://restate:8080/Echo/east%2Fwest%231/ping"
+    assert got.headers["x-cv-command"] == signature("t", "Echo", "east/west#1", "ping", got.body)
+
+
 def test_a_message_ignores_what_it_does_not_know_and_refuses_what_is_missing():
     assert Ping.model_validate({"n": 1, "later": True}) == Ping(n=1)
     with pytest.raises(ValidationError):
@@ -54,6 +60,7 @@ def test_the_schema_says_what_a_field_and_a_word_are():
     assert Ping.model_json_schema()["properties"]["n"]["description"] == "how many"
     word = Annotated[Literal["on", "off"], Words({"on": "it runs", "off": "it waits"})]
     assert TypeAdapter(word).json_schema()["x-enum-descriptions"] == ["it runs", "it waits"]
+    assert TypeAdapter(Annotated[Literal["on"], Words({"on": "it runs"})]).json_schema()["x-enum-descriptions"] == ["it runs"]
     with pytest.raises(KeyError):
         TypeAdapter(Annotated[Literal["on", "off"], Words({"on": "it runs"})]).json_schema()
 
