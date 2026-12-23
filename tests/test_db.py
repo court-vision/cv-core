@@ -1,0 +1,155 @@
+"""The shared tables: the plug, what binds to it, and the helpers that read through it."""
+
+import importlib
+import json
+import pkgutil
+from datetime import datetime
+from types import SimpleNamespace
+
+import pytest
+from cryptography.fernet import Fernet
+from peewee import DatabaseProxy, SqliteDatabase
+
+from cv_core import crypto
+from cv_core import db as shared
+from cv_core.db import alerts, credentials, models
+from cv_core.db.models.nba.live_game_score_snapshots import LatestSnapshot
+from cv_core.db.models.provider_connections import ProviderConnection
+from cv_core.db.models.users import User
+
+
+def every_table() -> list[type[shared.BaseModel]]:
+    for module in pkgutil.walk_packages(models.__path__, f"{models.__name__}."):
+        importlib.import_module(module.name)
+    return [t for t in shared.BaseModel.__subclasses__() if t.__module__.startswith(models.__name__)]
+
+
+@pytest.fixture
+def unplugged():
+    """The plug as a service finds it, empty again afterwards."""
+    yield shared.database
+    shared.database.initialize(None)
+
+
+@pytest.fixture
+def plugged(unplugged):
+    """A small database with the one schema the tests touch."""
+    db = SqliteDatabase(":memory:")
+    db.connect()
+    db.execute_sql("ATTACH DATABASE ':memory:' AS usr")
+    shared.use_database(db)
+    yield db
+    db.close()
+
+
+@pytest.mark.unit
+class TestThePlug:
+    def test_a_query_before_a_service_plugs_its_connection_in_raises(self):
+        assert isinstance(shared.database, DatabaseProxy)
+        with pytest.raises(AttributeError):
+            User.select().count()
+
+    def test_every_table_is_on_the_connection_plugged_in(self, plugged):
+        tables = every_table()
+        assert len(tables) >= 40
+        for table in tables:
+            assert table._meta.database.obj is plugged, table
+
+    def test_a_service_s_own_table_on_the_same_base_is_too(self, plugged):
+        class OnlyOurs(shared.BaseModel):
+            class Meta:
+                table_name = "only_ours"
+                schema = "usr"
+
+        plugged.create_tables([OnlyOurs])
+        OnlyOurs.create()
+        assert OnlyOurs.select().count() == 1
+
+    def test_each_table_is_declared_once(self):
+        names = [(t._meta.schema, t._meta.table_name) for t in every_table()]
+        assert len(names) == len(set(names))
+        assert {schema for schema, _ in names} == {"nba", "usr", "stats_s2"}
+
+
+@pytest.mark.unit
+class TestLatestSnapshot:
+    """Where the live pipeline last had a game, against what another source says of it."""
+
+    HAVE = LatestSnapshot(2, 3, "PT06M30.00S", 70, 68, datetime(2026, 12, 23, 1, 0))
+
+    @pytest.mark.parametrize("theirs, ahead", [
+        ({"game_status": 1}, True),
+        ({"game_status": 2, "period": 2, "home_score": 70, "away_score": 68}, True),
+        ({"game_status": 2, "period": 3, "home_score": 70, "away_score": 66}, True),
+        ({"game_status": 2, "period": 3, "home_score": 70, "away_score": 68, "game_clock": "PT07M00.00S"}, True),
+        ({"game_status": 2, "period": 3, "home_score": 70, "away_score": 68, "game_clock": "PT06M00.00S"}, False),
+        ({"game_status": 2, "period": 3, "home_score": 70, "away_score": 68, "game_clock": ""}, False),
+        ({"game_status": 2, "period": 3, "home_score": 72, "away_score": 68}, False),
+        ({"game_status": 3, "period": 4, "home_score": 101, "away_score": 99}, False),
+    ])
+    def test_ahead_of(self, theirs, ahead):
+        assert self.HAVE.ahead_of(theirs) is ahead
+
+    def test_a_game_with_no_score_or_period_yet_counts_as_nil(self):
+        before = LatestSnapshot(1, None, None, None, None, datetime(2026, 12, 23))
+        assert before.score == 0
+        assert before.ahead_of({"game_status": 1}) is False
+
+
+@pytest.fixture
+def keys():
+    crypto.set_keys_source(lambda: f"1:{Fernet.generate_key().decode()}")
+    crypto._keys()   # one key for the whole test: the source makes a new one each time it is read
+    yield
+    crypto.set_keys_source(lambda: "")
+
+
+@pytest.mark.unit
+class TestCredentials:
+    PUBLIC = {"provider": "yahoo", "yahoo_team_key": "466.l.1.t.2"}
+
+    @pytest.fixture
+    def linked(self, plugged, keys):
+        # By hand: sqlite can't name another schema in REFERENCES, as the model's own DDL does
+        columns = ", ".join(f.column_name for f in ProviderConnection._meta.sorted_fields if f.name != "id")
+        plugged.execute_sql(f"CREATE TABLE usr.provider_connections (id INTEGER PRIMARY KEY, {columns})")
+        ciphertext, version = crypto.encrypt(json.dumps({"yahoo_access_token": "old", "yahoo_refresh_token": "r"}))
+        ProviderConnection.insert(id=7, user=1, provider="yahoo", secret_ciphertext=ciphertext, key_version=version).execute()
+        return SimpleNamespace(team_id=1, provider_connection_id=7)
+
+    def test_a_team_with_no_connection_is_answered_as_it_came(self, keys):
+        team = SimpleNamespace(team_id=1, provider_connection_id=None)
+        assert credentials.hydrate(team, self.PUBLIC) == self.PUBLIC
+        assert credentials.update_yahoo_tokens(team, "a", "r", "2026-12-24T00:00:00") is False
+
+    def test_the_store_off_reads_and_writes_nothing(self):
+        team = SimpleNamespace(team_id=1, provider_connection_id=7)
+        assert credentials.hydrate(team, self.PUBLIC) == self.PUBLIC
+        assert credentials.update_yahoo_tokens(team, "a", "r", "2026-12-24T00:00:00") is False
+
+    def test_a_linked_team_s_secrets_are_merged_in(self, linked):
+        assert credentials.hydrate(linked, self.PUBLIC) == {
+            **self.PUBLIC, "yahoo_access_token": "old", "yahoo_refresh_token": "r",
+        }
+
+    def test_a_renewed_token_is_what_the_next_read_gives(self, linked):
+        assert credentials.update_yahoo_tokens(linked, "new", "r2", "2026-12-24T00:00:00") is True
+        assert credentials.hydrate(linked, self.PUBLIC)["yahoo_access_token"] == "new"
+        assert "new" not in ProviderConnection.get_by_id(7).secret_ciphertext
+
+    def test_a_connection_that_is_gone_leaves_the_payload_alone(self, linked):
+        ProviderConnection.delete().execute()
+        assert credentials.hydrate(linked, self.PUBLIC) == self.PUBLIC
+
+
+@pytest.mark.unit
+def test_the_alert_sender_takes_a_service_s_settings_and_reads_the_shared_tables():
+    sender = alerts.AlertSender(SimpleNamespace(notification_from_email="hi@example.com"))
+    assert isinstance(sender.store, alerts.TableAlertStore)
+
+
+@pytest.mark.unit
+def test_an_alert_s_query_gives_back_a_connection_it_opened_and_keeps_one_it_found(plugged):
+    with alerts.connection():
+        assert not plugged.is_closed()
+    assert not plugged.is_closed()        # the caller's own, still open

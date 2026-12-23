@@ -6,12 +6,17 @@ had already drifted — including a fantasy-points formula that existed in five
 copies and an NBA-day rule open-coded ~20 times in two timezones
 (`docs/PRODUCTION_READINESS.md` item 5).
 
+The rule: anything both services need is written here, once. No file is copied from one repo to
+the other, so nothing checks that copies agree.
+
 ## What's here
 
 | Module | What |
 |---|---|
 | `cv_core.nba_calendar` | The NBA game date (6 AM Eastern) and ESPN's fantasy day (3 AM Eastern, `fantasy_day`, `fantasy_day_start`): one definition each |
-| `cv_core.season` | Season keys ("2026-27"), derivation and validation |
+| `cv_core.season` | Season keys ("2026-27"), derivation and validation, and `current_season`: the season the running service is in (its settings, plugged in with `set_season_source`) |
+| `cv_core.db` | The database both services share: `BaseModel`, `use_database` (a service plugs its own connection in) and `cv_core.db.models`, one file per table. `cv_core.db.alerts` is the alert sender on the shared tables, `cv_core.db.credentials` reads a team's encrypted provider credentials and saves a renewed Yahoo token |
+| `cv_core.pipeline_auth` | `verify_pipeline_token`, the bearer token guard on the routes other services call |
 | `cv_core.status` | `ApiStatus` — the response-envelope status vocabulary |
 | `cv_core.errors` | Error codes and the error-envelope helpers |
 | `cv_core.logging` | structlog setup, `get_logger`, correlation-id contextvars |
@@ -23,29 +28,60 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
 | `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name`, `minutes_to_int` |
 | `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), an injury report's status in ESPN's words (`report_status`), scoring types, whose team a league payload's team is (`find_espn_team`, `normalize_swid`), and the JSON walkers |
 | `cv_core.season_calendar` | The fantasy-week calendar: the generated `schedule{yy}-{yy}.json` and `matchupsPerDay{yy}-{yy}.json` files as package data (`cv_core/calendars/`), and the week and season math over them (`iter_weeks`, `week_containing`, `season_bounds`, `season_day`, ...). Backend's `scripts/build_season_calendar.py` writes the files here, so a regenerated calendar is one cv-core release |
+| `cv_core.schedule_service` | The same calendar for the season the service is in and today's fantasy day (`get_current_matchup`, `get_season_bounds`, `get_nba_today`, ...) |
 | `cv_core.availability` | What an availability verdict (nba.player_availability) says about the chance a player plays his next game: `NEXT_GAME_CHANCE` (out 0, doubtful 0.05, questionable 0.15, ESPN's day-to-day 0.5, probable 0.9, set by hand), `capped`, and `verdict_game`/`game_caps` (which game a standing verdict speaks for). The backend applies it where it reads the live prices |
 | `cv_core.web_push` | One web push to one browser subscription (`send_push`, over pywebpush): signs with the app's VAPID key, encrypts the payload, says whether the subscription is gone (404/410). `notification_payload` is what the app's service worker shows; `vapid_public_key` derives the browser's key from the one configured private key; `generate_vapid_keys` for the setup; `is_push_endpoint` takes only the browser vendors' push services (nothing else is posted to). Both services send alerts by it |
 | `cv_core.alert_channels` | Which way each alert reaches its owner: the seven alert kinds (`KINDS`) and `channel_for` (the team's pick for the kind, else the account's, else the account's one `delivery` choice, else email; `off` sends nothing). `check_channels` for writes, `parse_channels` for stored values. Both services send alerts by it |
-| `cv_core.notifications` | The alert sender, one copy for both services: what every alert says (lineup suggestions, auto-lineup, daily actions, pickups, stream lanes, late scratches, Dime pausing), the push each becomes, the channel it goes by (`alert_channels`), email through Resend and push through `web_push`. A service hands it its settings and an `AlertStore` (its preference and device tables, since models stay out of cv-core) in its own thin `services/notification_service.py` |
+| `cv_core.notifications` | The alert sender, one copy for both services: what every alert says (lineup suggestions, auto-lineup, daily actions, pickups, stream lanes, late scratches, Dime pausing), the push each becomes, the channel it goes by (`alert_channels`), email through Resend and push through `web_push`. It reads through an `AlertStore`; `cv_core.db.alerts` is the one on the shared tables |
 | `cv_core.flows` | How a message to the durable flows is declared (`Message`, `Words`, `Command`) and sent (`request`: the address at Restate's ingress, the body, and the signature the flows service checks). What each message holds stays in the service it belongs to |
 | `cv_core.yahoo_helpers` | Yahoo team-key parsing and the team-abbreviation map (canonical `PHI`/`PHX`) |
 
 ## What's deliberately NOT here
 
-- **Peewee models** — every model inherits each repo's own `db.base.BaseModel`,
-  and the two repos' DB runtimes are genuinely different (bounded executor +
-  `run_db` in backend; `run_in_db_thread` in data-platform). Sharing models
-  needs a `DatabaseProxy` refactor → v2.
-- **`credential_service`** — imports the models.
-- **Extractors** — they live in data-platform; the backend keeps only the two live
-  calls of its `nba_api` client.
-- **`settings`, `db/base`, `health`, `middleware`** — deliberately different
-  per service.
-- The remaining byte-identical duplicates (models, extractor bases, misc) are
-  watched by `data-platform/scripts/check_backend_mirror.py`, which fails when
-  they drift.
+- **A table only one service has a model of** stays in that service's `db/models`, on the same
+  `cv_core.db.BaseModel`. It moves here when the other service needs a model of it too (a count in
+  a data-quality check's SQL does not).
+- **Migrations.** The schema is the backend's (`backend/migrations`); a model here describes it.
+- **The connection.** `db/base.py` is each service's own: pool sizes, timeouts and which threads hold
+  a connection are different (`run_db` in the backend, `run_in_db_thread` in data-platform).
+- **Extractors** live in data-platform; the backend keeps only the two live calls of its `nba_api`
+  client.
+- **`settings`, `health`, `middleware`** are deliberately different per service.
 - **Messages between services** — their shapes live in the code of the service that serves them,
   and the type registry (`court-vision/typestry`) generates the other side's types.
+
+## Tables
+
+A service makes its connection in `db/base.py` and plugs it in; every table is then on it:
+
+```python
+from cv_core.db import BaseModel, use_database
+
+db = PooledPostgresqlExtDatabase(...)
+use_database(db)
+```
+
+Import a table from where it is: `from cv_core.db.models.nba.players import Player`.
+
+**A new table that both services use**
+
+1. Backend: a migration in `backend/migrations`.
+2. Here: the model in `cv_core/db/models/` (one of the `nba` schema in `nba/`, exported from its
+   `__init__.py`), its name in the list in `cv_core/db/models/__init__.py`, and a version bump.
+3. Backend: pin the cv-core commit in the migration's pull request.
+4. Data-platform: pin the same commit in its own pull request.
+
+Merge them in the order cv-core, backend, data-platform. The backend applies its migrations as it
+starts, so the table is there before data-platform reads it.
+
+**A new column** goes the same way, in the same order: peewee selects every column a model names, so
+a service must not run a model that is ahead of the database. A new column has a default or allows
+NULL, because the other service still writes the table without it for a while.
+
+**A column to remove** goes the other way: first a cv-core release without it, pinned by both services
+and live; then the migration that drops it.
+
+The backend's integration tests check every model here against the database its migrations make.
 
 ## Consuming
 
@@ -54,15 +90,15 @@ no git binary needed in Docker builds; `railway up` tarballs a single-repo
 checkout, so path dependencies are impossible):
 
 ```
-cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.9.0.tar.gz   # or archive/<commit>.tar.gz
+cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.14.0.tar.gz   # or archive/<commit>.tar.gz
 ```
 
 ## Releasing
 
 1. PR into `main` here; CI must pass (pytest on 3.12 and 3.13).
 2. Tag: `git tag v0.x.y && git push origin v0.x.y`.
-3. Bump the pin in each consumer's `requirements.txt` (separate PRs; either
-   order — v1 modules carry no cross-service wire contract).
+3. Bump the pin in each consumer's `requirements.txt` (separate PRs; either order, except when a
+   table changed: see Tables).
 
 Consumers pin an exact tag, or an exact commit when a change goes out as one chain of pull requests
 (a merge commit keeps the pinned commit on `main`; the next bump moves to the tag). Never a branch.

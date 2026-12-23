@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cv-core"
-version = "0.13.0"
-description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, ESPN vocabulary, season calendar, fantasy-points formula, availability verdict caps, league scoring, web push, alert channels, the alert sender, messages to the durable flows"
+version = "0.14.0"
+description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, ESPN vocabulary, season calendar, fantasy-points formula, availability verdict caps, league scoring, web push, alert channels, the alert sender, messages to the durable flows, the tables both services share"
 requires-python = ">=3.12"
 dependencies = [
     # Floors, not pins: the consumers' requirements.txt pin exact versions.
@@ -25,6 +25,11 @@ dependencies = [
     "pydantic>=2.11",
     # cv_core.notifications emails through Resend (imported when an email is sent)
     "resend>=2.19.0",
+    # cv_core.db: the tables both services share (peewee's Postgres column types need psycopg2)
+    "peewee>=3.18.2",
+    "psycopg2-binary>=2.9.10",
+    # cv_core.pipeline_auth is a FastAPI dependency
+    "fastapi>=0.115",
 ]
 
 [project.optional-dependencies]

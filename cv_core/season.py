@@ -3,12 +3,14 @@ Season keys — the one place that knows how "2026-27" is derived and formatted.
 
 The NBA season string flips on August 1 (month >= 8 → the season that starts
 this calendar year). `settings.nba_season` / `settings.espn_year` default to
-these derivations; the env vars remain overrides.
+these derivations; the env vars remain overrides. `current_season` is the
+season the running service is in, override included.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from datetime import date
 
 _SEASON_RE = re.compile(r"^(\d{4})-(\d{2})$")
@@ -23,6 +25,22 @@ def season_for_date(d: date) -> str:
 def season_key(today: date | None = None) -> str:
     """The current NBA season key, e.g. "2026-27"."""
     return season_for_date(today or date.today())
+
+
+# Where the service's season comes from: today's date, until its settings are
+# plugged in (each service's core/settings.py), which NBA_SEASON may pin.
+_season_source: Callable[[], str] = season_key
+
+
+def set_season_source(source: Callable[[], str]) -> None:
+    """Replace where `current_season` reads the season: `set_season_source(lambda: settings.nba_season)`."""
+    global _season_source
+    _season_source = source
+
+
+def current_season() -> str:
+    """The season this service is in, "2026-27"."""
+    return _season_source()
 
 
 def season_from_year(start_year: int) -> str:
