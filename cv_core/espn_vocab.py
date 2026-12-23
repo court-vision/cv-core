@@ -13,9 +13,12 @@ scoring types in about a dozen modules). They now read it from here.
   `injuryStatus` to an availability tier, and one from an injury report's
   status to ESPN's (`report_status`).
 - Scoring types: `scoringSettings.scoringType` -> Court Vision's format.
+- Whose team: a SWID's one spelling, and which team in a league payload is the
+  user's.
 - Two walkers for ESPN's deeply nested JSON.
 """
 
+import re
 from collections.abc import Iterable
 from typing import Any
 
@@ -252,6 +255,60 @@ ESPN_SCORING_TYPES: dict[str, tuple[str, str | None]] = {
 def espn_scoring_format(scoring_type: str | None) -> str:
     """points | categories | roto for a scoringType; an unknown or missing one is points."""
     return ESPN_SCORING_TYPES.get(scoring_type or "H2H_POINTS", ("points", None))[0]
+
+
+# ------------------------------------------ Whose team ------------------------------------------
+
+_SWID_NOISE = re.compile(r"[\s{}]")
+
+
+def normalize_swid(value: str | None) -> str:
+    """ESPN's SWID in its canonical form: an upper-case GUID in braces.
+
+    ESPN issues the cookie as `{XXXXXXXX-XXXX-...}`; people paste it with or
+    without the braces, in either case, with stray whitespace. It keys the
+    backend's connection row, so every spelling of one account must be one
+    string. Empty stays empty. The backend's migration 0024 applied the same
+    rule to rows written before.
+    """
+    guid = _SWID_NOISE.sub("", value or "").upper()
+    return "{" + guid + "}" if guid else ""
+
+
+def find_espn_team(
+    teams: Iterable[dict] | None,
+    *,
+    team_name: str | None,
+    espn_team_id: int | None = None,
+    swid: str | None = None,
+) -> dict | None:
+    """Which team in an ESPN league payload is the user's.
+
+    The team name is the identity a user types when adding a team, but it is the
+    one thing they can change on ESPN at any time. So a stored team is found by,
+    in order: ESPN's numeric team id (once learned), the stored name, then the one
+    team the user's SWID owns. The last rule is what keeps a renamed team working
+    before its id has been learned.
+    """
+    teams = list(teams or [])
+    if espn_team_id is not None:
+        found = next((t for t in teams if t.get("id") == espn_team_id), None)
+        if found is not None:
+            return found
+    wanted = (team_name or "").strip()
+    if wanted:
+        found = next((t for t in teams if (t.get("name") or "").strip() == wanted), None)
+        if found is not None:
+            return found
+    mine = normalize_swid(swid)
+    if mine:
+        owned = [
+            t for t in teams
+            if mine in {normalize_swid(o) for o in (t.get("owners") or []) if isinstance(o, str)}
+        ]
+        if len(owned) == 1:
+            return owned[0]
+    return None
 
 
 # ------------------------------------------ JSON walkers ------------------------------------------

@@ -17,11 +17,11 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
 | `cv_core.logging` | structlog setup, `get_logger`, correlation-id contextvars |
 | `cv_core.correlation_middleware` | X-Correlation-ID Starlette middleware |
 | `cv_core.crypto` | Fernet envelope encryption for stored provider credentials |
-| `cv_core.resilience` | `@with_retry`, circuit breakers, `ResilientHTTPClient` |
+| `cv_core.resilience` | `@with_retry`, circuit breakers, the retryable error classes |
 | `cv_core.scoring_vocab` | Canonical stat vocabulary, provider stat-id maps, `DEFAULT_POINT_WEIGHTS`, standard 9-cat |
 | `cv_core.league_scoring` | A league's scoring as plain data (`resolve_league_scoring`: format, points weights, categories, win mode, a team's preview, roto for the draft room). The backend wraps it in its scoring strategies; the data platform sends it with the move ledger |
 | `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name`, `minutes_to_int` |
-| `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), an injury report's status in ESPN's words (`report_status`), scoring types, and the JSON walkers |
+| `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), an injury report's status in ESPN's words (`report_status`), scoring types, whose team a league payload's team is (`find_espn_team`, `normalize_swid`), and the JSON walkers |
 | `cv_core.season_calendar` | The fantasy-week calendar: the generated `schedule{yy}-{yy}.json` and `matchupsPerDay{yy}-{yy}.json` files as package data (`cv_core/calendars/`), and the week and season math over them (`iter_weeks`, `week_containing`, `season_bounds`, `season_day`, ...). Backend's `scripts/build_season_calendar.py` writes the files here, so a regenerated calendar is one cv-core release |
 | `cv_core.availability` | What an availability verdict (nba.player_availability) says about the chance a player plays his next game: `NEXT_GAME_CHANCE` (out 0, doubtful 0.05, questionable 0.15, ESPN's day-to-day 0.5, probable 0.9, set by hand), `capped`, and `verdict_game`/`game_caps` (which game a standing verdict speaks for). The backend applies it where it reads the live prices |
 | `cv_core.web_push` | One web push to one browser subscription (`send_push`, over pywebpush): signs with the app's VAPID key, encrypts the payload, says whether the subscription is gone (404/410). `notification_payload` is what the app's service worker shows; `vapid_public_key` derives the browser's key from the one configured private key; `generate_vapid_keys` for the setup; `is_push_endpoint` takes only the browser vendors' push services (nothing else is posted to). Both services send alerts by it |
@@ -37,8 +37,8 @@ copies and an NBA-day rule open-coded ~20 times in two timezones
   `run_db` in backend; `run_in_db_thread` in data-platform). Sharing models
   needs a `DatabaseProxy` refactor → v2.
 - **`credential_service`** — imports the models.
-- **Extractors** — the backend's copies are stale forks of data-platform's;
-  reconcile before sharing.
+- **Extractors** — they live in data-platform; the backend keeps only the two live
+  calls of its `nba_api` client.
 - **`settings`, `db/base`, `health`, `middleware`** — deliberately different
   per service.
 - The remaining byte-identical duplicates (models, extractor bases, misc) are
@@ -54,7 +54,7 @@ no git binary needed in Docker builds; `railway up` tarballs a single-repo
 checkout, so path dependencies are impossible):
 
 ```
-cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.5.1.tar.gz
+cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.9.0.tar.gz   # or archive/<commit>.tar.gz
 ```
 
 ## Releasing

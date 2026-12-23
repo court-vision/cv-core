@@ -25,9 +25,11 @@ from cv_core.espn_vocab import (
     TEAM_ABBREV_CORRECTIONS,
     UTIL_SLOT_ID,
     espn_scoring_format,
+    find_espn_team,
     first_values,
     json_parsing,
     normalize_nba_abbrev,
+    normalize_swid,
     report_status,
 )
 
@@ -168,3 +170,44 @@ class TestTheJsonWalkers:
 
     def test_a_key_with_no_match_is_left_out(self):
         assert first_values({"a": 1}, ("b",)) == {}
+
+
+SWID = "{AAAAAAAA-1111-2222-3333-444444444444}"
+LEAGUE_TEAMS = [
+    {"id": 3, "name": "Someone Else", "owners": ["{BBBBBBBB-1111-2222-3333-444444444444}"]},
+    {"id": 7, "name": "New Name", "owners": [SWID]},
+]
+
+
+@pytest.mark.unit
+class TestWhoseTeam:
+    """A team renamed on ESPN is still the user's team."""
+
+    @pytest.mark.parametrize("raw", [SWID, SWID.strip("{}"), SWID.lower(), f"  {SWID.lower()} "])
+    def test_every_spelling_of_a_swid_is_one_string(self, raw):
+        assert normalize_swid(raw) == SWID
+
+    @pytest.mark.parametrize("raw", [None, "", "  ", "{}"])
+    def test_no_swid_stays_empty(self, raw):
+        assert normalize_swid(raw) == ""
+
+    def test_finds_by_id_before_name(self):
+        assert find_espn_team(LEAGUE_TEAMS, team_name="Someone Else", espn_team_id=7)["id"] == 7
+
+    def test_an_id_the_league_lacks_falls_back_to_the_name(self):
+        assert find_espn_team(LEAGUE_TEAMS, team_name="New Name", espn_team_id=99)["id"] == 7
+
+    def test_finds_by_name(self):
+        assert find_espn_team(LEAGUE_TEAMS, team_name="  New Name ")["id"] == 7
+
+    def test_a_renamed_team_is_found_by_its_owner(self):
+        swid = SWID.strip("{}").lower()  # any spelling of the cookie
+        assert find_espn_team(LEAGUE_TEAMS, team_name="Old Name", swid=swid)["id"] == 7
+
+    def test_an_owner_of_two_teams_is_not_a_match(self):
+        teams = LEAGUE_TEAMS + [{"id": 9, "name": "Second Team", "owners": [SWID]}]
+        assert find_espn_team(teams, team_name="Old Name", swid=SWID) is None
+
+    def test_no_match_without_a_swid(self):
+        assert find_espn_team(LEAGUE_TEAMS, team_name="Old Name") is None
+        assert find_espn_team(None, team_name="Old Name", swid=SWID) is None
