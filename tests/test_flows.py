@@ -56,3 +56,9 @@ def test_the_schema_says_what_a_field_and_a_word_are():
     assert TypeAdapter(word).json_schema()["x-enum-descriptions"] == ["it runs", "it waits"]
     with pytest.raises(KeyError):
         TypeAdapter(Annotated[Literal["on", "off"], Words({"on": "it runs"})]).json_schema()
+
+
+def test_a_set_of_words_can_annotate_a_parameter():
+    """FastAPI puts a parameter's annotation in a set."""
+    word = Annotated[Literal["on", "off"], Words({"on": "it runs", "off": "it waits"})]
+    assert len({word, word}) == 1

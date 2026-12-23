@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 from pydantic import BaseModel, ConfigDict
@@ -42,7 +42,7 @@ class Words:
     """What each word of a Literal means, for the contract (`x-enum-descriptions`, in the words' order).
     Writing the contract fails on a word that has no meaning here."""
 
-    says: Mapping[str, str]
+    says: Mapping[str, str] = field(hash=False)     # a dict: FastAPI hashes what a parameter is annotated with
 
     def __get_pydantic_json_schema__(self, core: CoreSchema, handler: GetJsonSchemaHandler) -> dict[str, Any]:
         schema = handler(core)
