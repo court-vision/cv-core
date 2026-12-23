@@ -1,13 +1,12 @@
 """
 cv-core — utilities shared by the Court Vision backend and data-platform.
 
-Everything here is pure with respect to the services: no database, no
-settings object, no FastAPI app. What is deliberately NOT here (and why) is
-recorded in the README — in short: Peewee models (they bind to each repo's
-own db runtime), credential_service (imports models), extractors (drifted
-forks), and each service's settings/db/health/middleware (deliberately
-different). Those stay duplicated under data-platform's mirror-drift guard
-until a v2 tackles them.
+Nothing here opens a database connection, reads a settings object or builds a
+FastAPI app: a service plugs its own in (`db.use_database`,
+`season.set_season_source`, `crypto.set_keys_source`). What both services need
+is here once and never copied between them. What is deliberately NOT here (and
+why) is recorded in the README: in short, tables only one service uses,
+extractors, and each service's settings/db/health/middleware.
 """
 
 __all__ = [
@@ -15,13 +14,20 @@ __all__ = [
     "availability",
     "correlation_middleware",
     "crypto",
+    "db",
     "errors",
+    "espn_vocab",
+    "flows",
+    "league_scoring",
     "logging",
     "nba_calendar",
     "notifications",
+    "pipeline_auth",
     "resilience",
+    "schedule_service",
     "scoring_vocab",
     "season",
+    "season_calendar",
     "status",
     "transformers",
     "web_push",

@@ -4,9 +4,9 @@ The alert sender: every alert Court Vision sends its users, by email, push, both
 Both services send alerts (the data platform: lineup alerts, auto-lineup, daily actions; the
 backend: scheduled pickups, stream lanes, late scratches, Dime pausing itself), so the one
 sender lives here: what each alert says, the push it becomes, the channel it goes by, Resend
-for email and cv_core.web_push for push. What it can't hold is the service's own: its settings
-and its database (cv-core has no models). Each service hands those over in its own thin
-`services/notification_service.py` (an `AlertStore` over its preference and device tables).
+for email and cv_core.web_push for push. It reads no database and no settings itself:
+`cv_core.db.alerts` gives it the preference and device tables (an `AlertStore`), and each
+service's `services/notification_service.py` its settings.
 
 Emails users about today's lineup: either the fill plan the backend suggested
 (`send_lineup_alert`) or the moves auto-lineup already applied to ESPN

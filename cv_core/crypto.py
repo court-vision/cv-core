@@ -47,7 +47,7 @@ class CredentialDecryptionError(Exception):
 
 # Where the raw CREDENTIAL_KEYS string comes from. The default reads the
 # environment; a consuming service whose settings layer also loads .env files
-# injects its own source at import time (see each repo's core/crypto.py shim):
+# injects its own source at import time (see each repo's core/settings.py):
 #
 #     from cv_core import crypto
 #     crypto.set_keys_source(lambda: settings.credential_keys)

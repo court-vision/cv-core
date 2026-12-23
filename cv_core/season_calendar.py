@@ -13,8 +13,8 @@ which stays in the backend repo):
   every game date, preseason included.
 
 A regenerated calendar ships as a cv-core release instead of files copied into
-each service. Everything here takes the season explicitly; each service's
-`services/schedule_service.py` fills in `settings.nba_season` and the ESPN
+each service. Everything here takes the season explicitly;
+`cv_core.schedule_service` fills in the service's own season and the ESPN
 fantasy day.
 """
 

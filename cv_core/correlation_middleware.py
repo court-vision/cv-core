@@ -145,7 +145,3 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
             log.debug("http_request", **fields)
         else:
             log.info("http_request", **fields)
-
-
-# Backwards-compatible name: the old middleware only did the correlation id part.
-CorrelationMiddleware = RequestContextMiddleware
