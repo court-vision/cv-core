@@ -15,7 +15,7 @@ the other, so nothing checks that copies agree.
 |---|---|
 | `cv_core.nba_calendar` | The NBA game date (6 AM Eastern) and ESPN's fantasy day (3 AM Eastern, `fantasy_day`, `fantasy_day_start`): one definition each |
 | `cv_core.season` | Season keys ("2026-27"), derivation and validation, and `current_season`: the season the running service is in (its settings, plugged in with `set_season_source`) |
-| `cv_core.db` | The database both services share: `BaseModel`, `use_database` (a service plugs its own connection in) and `cv_core.db.models`, one file per table. `cv_core.db.alerts` is the alert sender on the shared tables, `cv_core.db.credentials` reads a team's encrypted provider credentials and saves a renewed Yahoo token |
+| `cv_core.db` | The database both services share: `BaseModel`, `use_database` (a service plugs its own connection in) and `cv_core.db.models`, one file per table. `cv_core.db.alerts` is the alert sender on the shared tables, `cv_core.db.credentials` reads a team's encrypted provider credentials and saves a renewed Yahoo token, `cv_core.db.league_copy` puts our copy of a fantasy league back together as ESPN answers it |
 | `cv_core.pipeline_auth` | `verify_pipeline_token`, the bearer token guard on the routes other services call |
 | `cv_core.status` | `ApiStatus` — the response-envelope status vocabulary |
 | `cv_core.errors` | Error codes and the error-envelope helpers |
@@ -90,7 +90,7 @@ no git binary needed in Docker builds; `railway up` tarballs a single-repo
 checkout, so path dependencies are impossible):
 
 ```
-cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.14.0.tar.gz   # or archive/<commit>.tar.gz
+cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.15.0.tar.gz   # or archive/<commit>.tar.gz
 ```
 
 ## Releasing

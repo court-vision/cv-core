@@ -9,12 +9,14 @@ from cv_core.db import BaseModel
 class League(BaseModel):
     """Provider-detected league settings (scoring type, categories, point weights).
 
-    Identified by (provider, provider_league_id, season). Credentials are NOT
-    stored here — they remain in usr.teams.league_info.
+    Identified by (provider, sport, provider_league_id, season): ESPN numbers each
+    sport's leagues on their own. Credentials are NOT stored here (see
+    cv_core.db.credentials).
     """
 
     id = AutoField()
     provider = CharField(max_length=16)                 # espn | yahoo
+    sport = CharField(max_length=8, default="nba")
     provider_league_id = CharField(max_length=64)       # ESPN: str(league_id); Yahoo: league_key "466.l.12345"
     season = IntegerField()
     name = CharField(max_length=255, null=True)
@@ -35,7 +37,7 @@ class League(BaseModel):
         table_name = "leagues"
         schema = "usr"
         indexes = (
-            (("provider", "provider_league_id", "season"), True),
+            (("provider", "sport", "provider_league_id", "season"), True),
         )
 
     @property
