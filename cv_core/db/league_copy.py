@@ -25,6 +25,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Optional
 
+from peewee import fn
+
 from cv_core.db.models.league_copies import LeagueCopy, LeagueCopyDay
 
 
@@ -37,15 +39,18 @@ class Copy:
 
 def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Copy]:
     """The league in that period (default: the one it is in), or None when the copy doesn't have it."""
-    kept = LeagueCopy.get_or_none(LeagueCopy.league == league_id)
+    # One statement, so that the league and its rosters are of the same version, whatever is stored meanwhile
+    days = LeagueCopyDay.select(fn.jsonb_object_agg(LeagueCopyDay.scoring_period_id, LeagueCopyDay.teams)).where(
+        (LeagueCopyDay.league == LeagueCopy.league)
+        & LeagueCopyDay.scoring_period_id.in_([LeagueCopy.scoring_period_id, scoring_period_id or 0]))
+    kept = (LeagueCopy.select(LeagueCopy.version, LeagueCopy.checked_at, LeagueCopy.scoring_period_id,
+                              LeagueCopy.answer, days.alias("rosters"))
+            .where(LeagueCopy.league == league_id).namedtuples().first())
     if kept is None:
         return None
-    now, wanted = kept.scoring_period_id, scoring_period_id or kept.scoring_period_id
-    rosters = {
-        day.scoring_period_id: day.teams
-        for day in LeagueCopyDay.select().where(
-            (LeagueCopyDay.league == league_id) & LeagueCopyDay.scoring_period_id.in_({now, wanted}))
-    }
+    now = kept.scoring_period_id
+    wanted = now if scoring_period_id is None else scoring_period_id
+    rosters = {int(period): teams for period, teams in (kept.rosters or {}).items()}
     if wanted not in rosters or now not in rosters:
         return None
     return Copy(kept.version, kept.checked_at,
