@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cv-core"
-version = "0.15.0"
-description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, ESPN vocabulary, season calendar, fantasy-points formula, availability verdict caps, league scoring, web push, alert channels, the alert sender, messages to the durable flows, the tables both services share"
+version = "0.16.0"
+description = "Shared utilities for Court Vision services: NBA calendar, season keys, crypto, resilience, logging, scoring vocabulary, ESPN vocabulary, season calendar, fantasy-points formula, availability verdict caps, league scoring, web push, alert channels, the alert sender, messages to the durable flows, the Jev decision model client, the tables both services share"
 requires-python = ">=3.12"
 dependencies = [
     # Floors, not pins: the consumers' requirements.txt pin exact versions.
@@ -30,10 +30,12 @@ dependencies = [
     "psycopg2-binary>=2.9.10",
     # cv_core.pipeline_auth is a FastAPI dependency
     "fastapi>=0.115",
+    # cv_core.jev asks OpenRouter over HTTP
+    "requests>=2.32",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "freezegun>=1.5", "requests>=2.32"]
+dev = ["pytest>=8", "freezegun>=1.5"]
 
 [tool.setuptools.packages.find]
 include = ["cv_core*"]
