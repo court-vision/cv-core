@@ -46,6 +46,7 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping, Optional
 
 import requests
+from urllib3.exceptions import ReadTimeoutError
 
 from cv_core.logging import get_logger
 
@@ -62,6 +63,12 @@ _ERROR_EXCERPT_CHARS = 300
 def _excerpt(text: Optional[str]) -> str:
     text = (text or "").strip()
     return text if len(text) <= _ERROR_EXCERPT_CHARS else text[: _ERROR_EXCERPT_CHARS - 1] + "…"
+
+
+def _timed_out(exc: BaseException) -> bool:
+    """Whether the call ran out of time. requests has its own word for that until the headers are in; a body
+    that stops halfway comes as a ConnectionError around urllib3's."""
+    return isinstance(exc, requests.Timeout) or any(isinstance(arg, ReadTimeoutError) for arg in exc.args)
 
 
 def _amount(value: Any) -> Optional[float]:
@@ -146,15 +153,18 @@ class JevClient:
                     payload = None
                 result = Decision.from_payload(payload, self.model)
             else:
-                error = _excerpt(response.text)
+                # The body is the provider's own words: should it ever say the key back, that is not passed on
+                error = _excerpt((response.text or "").replace(self._api_key, "[key]"))
                 result = Decision.failed(f"http_{response.status_code}", detail=error,
                                          status_code=response.status_code)
-        except requests.Timeout:
-            result = Decision.failed("timeout")
-        except (requests.RequestException, ValueError) as exc:
-            # ValueError: a request that could not be built, such as a key no header can carry
-            error = type(exc).__name__
-            result = Decision.failed("unreachable", detail=error)
+        except (requests.RequestException, ValueError, TypeError) as exc:
+            # The last two: a request that could not be built, such as a key no header can carry
+            # or a state holding something JSON has no form for
+            if _timed_out(exc):
+                result = Decision.failed("timeout")
+            else:
+                error = type(exc).__name__
+                result = Decision.failed("unreachable", detail=error)
         if not result.ok:
             self._log.warning(
                 "jev_call_failed", reason=result.reason, status_code=result.status_code, error=error,

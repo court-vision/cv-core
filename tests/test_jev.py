@@ -6,8 +6,11 @@ OpenRouter's reference shows (fetched 2026-12-06).
 
 from __future__ import annotations
 
+from datetime import date
+
 import pytest
 import requests
+from urllib3.exceptions import ReadTimeoutError
 
 from cv_core import jev
 from cv_core.jev import DECISIONS_URL, Decision, JevClient
@@ -93,8 +96,15 @@ def test_a_long_error_body_is_cut(monkeypatch):
     assert len(client().decide(STATE, QUESTIONS).detail) == 300
 
 
+def test_a_key_said_back_in_an_error_is_not_passed_on(monkeypatch):
+    _calls(monkeypatch, Response(401, text='{"error":"no such key: sk-or-test"}'))
+    assert client().decide(STATE, QUESTIONS).detail == '{"error":"no such key: [key]"}'
+
+
 @pytest.mark.parametrize("raised,reason", [
     (requests.Timeout("slow"), "timeout"),
+    # How requests reports a body that stops halfway, once the headers are in
+    (requests.ConnectionError(ReadTimeoutError(None, "/", "Read timed out.")), "timeout"),  # type: ignore[arg-type]
     (requests.ConnectionError("refused"), "unreachable"),
 ])
 def test_a_request_that_never_answers_is_a_failed_call(monkeypatch, raised, reason):
@@ -120,6 +130,12 @@ def test_a_request_that_cannot_be_built_is_a_failed_call(monkeypatch):
     _calls(monkeypatch, UnicodeEncodeError("latin-1", "sk-or-\u2603", 6, 7, "ordinal not in range(256)"))
     decision = client().decide(STATE, QUESTIONS)
     assert (decision.ok, decision.reason, decision.detail) == (False, "unreachable", "UnicodeEncodeError")
+
+
+def test_a_state_json_has_no_form_for_is_a_failed_call():
+    # Nothing is faked: requests raises while it prepares the request, before anything is sent
+    decision = client().decide({"on": date(2026, 12, 25)}, QUESTIONS)
+    assert (decision.ok, decision.reason, decision.detail) == (False, "unreachable", "TypeError")
 
 
 @pytest.mark.parametrize("given", [float("nan"), float("inf"), -1, True, "0.01", None, 10 ** 400])
