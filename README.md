@@ -34,6 +34,7 @@ the other, so nothing checks that copies agree.
 | `cv_core.alert_channels` | Which way each alert reaches its owner: the seven alert kinds (`KINDS`) and `channel_for` (the team's pick for the kind, else the account's, else the account's one `delivery` choice, else email; `off` sends nothing). `check_channels` for writes, `parse_channels` for stored values. Both services send alerts by it |
 | `cv_core.notifications` | The alert sender, one copy for both services: what every alert says (lineup suggestions, auto-lineup, daily actions, pickups, stream lanes, late scratches, Dime pausing), the push each becomes, the channel it goes by (`alert_channels`), email through Resend and push through `web_push`. It reads through an `AlertStore`; `cv_core.db.alerts` is the one on the shared tables |
 | `cv_core.flows` | How a message to the durable flows is declared (`Message`, `Words`, `Command`) and sent (`request`: the address at Restate's ingress, the body, and the signature the flows service checks). What each message holds stays in the service it belongs to |
+| `cv_core.jev` | The client for Jev, TypeSafe's decision model on OpenRouter (`JevClient.decide`): typed questions about one state, answered with probabilities. Never raises; a failed call says why. data-platform asks it about injury news, the backend about a check-in's close calls |
 | `cv_core.yahoo_helpers` | Yahoo team-key parsing and the team-abbreviation map (canonical `PHI`/`PHX`) |
 
 ## What's deliberately NOT here
@@ -90,7 +91,7 @@ no git binary needed in Docker builds; `railway up` tarballs a single-repo
 checkout, so path dependencies are impossible):
 
 ```
-cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.15.0.tar.gz   # or archive/<commit>.tar.gz
+cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.16.0.tar.gz   # or archive/<commit>.tar.gz
 ```
 
 ## Releasing
