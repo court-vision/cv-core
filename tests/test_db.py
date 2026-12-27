@@ -13,11 +13,14 @@ from peewee import DatabaseProxy, SqliteDatabase
 from cv_core import crypto
 from cv_core import db as shared
 from cv_core.db import alerts, credentials, models
+from cv_core.db.models.guests import Guest
 from cv_core.db.models.nba.live_game_score_snapshots import LatestSnapshot
 from cv_core.db.models.nba.live_player_stats import LivePlayerStats
 from cv_core.db.models.nba.players import Player
 from cv_core.db.models.provider_connections import ProviderConnection
+from cv_core.db.models.teams import Team
 from cv_core.db.models.users import User
+from cv_core.db.saved_teams import of_an_account
 
 
 def every_table() -> list[type[shared.BaseModel]]:
@@ -184,3 +187,16 @@ class TestNames:
         LivePlayerStats.create(player=1629029, game_id="0022600400", game_date=night)
         for written in ("Luka Dončić", "Luka Doncic"):
             assert [s.player.id for s in LivePlayerStats.get_live_stats_by_names([written], night)] == [1629029]
+
+
+@pytest.mark.unit
+class TestSavedTeams:
+    def test_a_guests_team_is_left_out(self, plugged):
+        plugged.execute_sql("CREATE TABLE usr.users (user_id INTEGER PRIMARY KEY, email TEXT)")
+        plugged.execute_sql("CREATE TABLE usr.teams (team_id INTEGER PRIMARY KEY, user_id INTEGER)")
+        plugged.execute_sql("CREATE TABLE usr.guests (user_id INTEGER PRIMARY KEY, token_hash TEXT)")
+        plugged.execute_sql("INSERT INTO usr.teams VALUES (1, 10), (2, 20), (3, 10)")
+        assert Guest.select().count() == 0
+        assert [t for (t,) in Team.select(Team.team_id).where(of_an_account()).tuples()] == [1, 2, 3]
+        plugged.execute_sql("INSERT INTO usr.guests VALUES (20, 'x')")
+        assert [t for (t,) in Team.select(Team.team_id).where(of_an_account()).tuples()] == [1, 3]
