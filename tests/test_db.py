@@ -3,7 +3,7 @@
 import importlib
 import json
 import pkgutil
-from datetime import datetime
+from datetime import date, datetime
 from types import SimpleNamespace
 
 import pytest
@@ -14,6 +14,8 @@ from cv_core import crypto
 from cv_core import db as shared
 from cv_core.db import alerts, credentials, models
 from cv_core.db.models.nba.live_game_score_snapshots import LatestSnapshot
+from cv_core.db.models.nba.live_player_stats import LivePlayerStats
+from cv_core.db.models.nba.players import Player
 from cv_core.db.models.provider_connections import ProviderConnection
 from cv_core.db.models.users import User
 
@@ -153,3 +155,32 @@ def test_an_alert_s_query_gives_back_a_connection_it_opened_and_keeps_one_it_fou
     with alerts.connection():
         assert not plugged.is_closed()
     assert not plugged.is_closed()        # the caller's own, still open
+
+
+@pytest.mark.unit
+class TestNames:
+    """Sources write "Nikola Jokić" or "Nikola Jokic": the stored key and every lookup fold both to one."""
+
+    @pytest.fixture
+    def players(self, plugged):
+        plugged.execute_sql("ATTACH DATABASE ':memory:' AS nba")
+        for table in (Player, LivePlayerStats):
+            columns = ", ".join(f.column_name for f in table._meta.sorted_fields if f.name != "id")
+            plugged.execute_sql(f"CREATE TABLE nba.{table._meta.table_name} (id INTEGER PRIMARY KEY, {columns})")
+
+    def test_a_player_is_stored_under_the_name_every_lookup_asks_for(self, players, monkeypatch):
+        monkeypatch.setattr(Player, "in_play", classmethod(lambda cls: cls.id > 0))   # Postgres' own SQL
+        Player.upsert_player(203999, "Nikola Jokić")
+        assert Player.get_by_id(203999).name_normalized == "nikola jokic"
+        for written in ("Nikola Jokić", "nikola jokic", " NIKOLA JOKIC "):
+            assert Player.find_by_name(written).id == 203999
+
+        Player.upsert_player(203999, "Nikola Jokić Jr.")
+        assert Player.get_by_id(203999).name_normalized == "nikola jokic jr."
+
+    def test_live_lines_are_found_with_and_without_the_accents(self, players):
+        Player.upsert_player(1629029, "Luka Dončić")
+        night = date(2026, 12, 25)
+        LivePlayerStats.create(player=1629029, game_id="0022600400", game_date=night)
+        for written in ("Luka Dončić", "Luka Doncic"):
+            assert [s.player.id for s in LivePlayerStats.get_live_stats_by_names([written], night)] == [1629029]

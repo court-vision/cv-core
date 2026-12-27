@@ -25,6 +25,7 @@ from peewee import (
 
 from cv_core.db import BaseModel
 from cv_core.db.models.nba.players import Player
+from cv_core.transformers import normalize_name
 
 
 class LivePlayerStats(BaseModel):
@@ -258,7 +259,7 @@ class LivePlayerStats(BaseModel):
         """
         Get live stats for players matching a list of display names on a given date.
 
-        Matches using the normalized name (lowercase, stripped) for robustness.
+        Matches by `normalize_name`, so accents and case don't matter.
         Used to join ESPN/Yahoo fantasy roster players against live game stats.
 
         Args:
@@ -268,7 +269,7 @@ class LivePlayerStats(BaseModel):
         Returns:
             List of LivePlayerStats with Player pre-loaded via join
         """
-        normalized = [n.lower().strip() for n in names]
+        normalized = [normalize_name(n) for n in names]
         return list(
             cls.select(cls, Player)
             .join(Player)

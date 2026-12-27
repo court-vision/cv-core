@@ -16,6 +16,7 @@ from peewee import (
 
 from cv_core.db import BaseModel
 from cv_core.season import current_season, previous_season
+from cv_core.transformers import normalize_name
 
 
 class Player(BaseModel):
@@ -29,7 +30,9 @@ class Player(BaseModel):
         id: NBA player ID (primary key, from nba_api)
         espn_id: ESPN's player ID for cross-referencing fantasy data
         name: Player's display name
-        name_normalized: Lowercase, stripped name for fuzzy matching
+        name_normalized: The name as lookups compare it: `normalize_name(name)`, in lower
+            case and without accents. Every writer stores exactly that, and every lookup
+            compares it with exactly that, so "Nikola Jokić" and "Nikola Jokic" are one player.
         position: Player's primary position (G, F, C, etc.)
         created_at: When this record was first created
         updated_at: When this record was last modified
@@ -75,7 +78,7 @@ class Player(BaseModel):
         Returns:
             The created or updated Player instance
         """
-        name_normalized = name.lower().strip()
+        name_normalized = normalize_name(name)
 
         player, created = cls.get_or_create(
             id=player_id,
@@ -131,13 +134,13 @@ class Player(BaseModel):
         Find the one player in play with this normalized name.
 
         Args:
-            name: Player name to search for
+            name: Player name to search for, with or without its accents
 
         Returns:
             Player instance, or None if no player in play has the name or more
             than one does (a guess between namesakes is worse than no match)
         """
-        name_normalized = name.lower().strip()
+        name_normalized = normalize_name(name)
         matches = list(
             cls.select().where((cls.name_normalized == name_normalized) & cls.in_play()).limit(2)
         )
