@@ -25,7 +25,7 @@ the other, so nothing checks that copies agree.
 | `cv_core.resilience` | `@with_retry`, circuit breakers, the retryable error classes |
 | `cv_core.scoring_vocab` | Canonical stat vocabulary, provider stat-id maps, `DEFAULT_POINT_WEIGHTS`, standard 9-cat |
 | `cv_core.league_scoring` | A league's scoring as plain data (`resolve_league_scoring`: format, points weights, categories, win mode, a team's preview, roto for the draft room). The backend wraps it in its scoring strategies; the data platform sends it with the move ledger |
-| `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name`, `minutes_to_int` |
+| `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name` (a player's name as we compare it, without case or accents: what `nba.players.name_normalized` holds), `minutes_to_int` |
 | `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), an injury report's status in ESPN's words (`report_status`), scoring types, whose team a league payload's team is (`find_espn_team`, `normalize_swid`), and the JSON walkers |
 | `cv_core.season_calendar` | The fantasy-week calendar: the generated `schedule{yy}-{yy}.json` and `matchupsPerDay{yy}-{yy}.json` files as package data (`cv_core/calendars/`), and the week and season math over them (`iter_weeks`, `week_containing`, `season_bounds`, `season_day`, ...). Backend's `scripts/build_season_calendar.py` writes the files here, so a regenerated calendar is one cv-core release |
 | `cv_core.schedule_service` | The same calendar for the season the service is in and today's fantasy day (`get_current_matchup`, `get_season_bounds`, `get_nba_today`, ...) |
@@ -91,7 +91,7 @@ no git binary needed in Docker builds; `railway up` tarballs a single-repo
 checkout, so path dependencies are impossible):
 
 ```
-cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.16.0.tar.gz   # or archive/<commit>.tar.gz
+cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.17.1.tar.gz   # or archive/<commit>.tar.gz
 ```
 
 ## Releasing
