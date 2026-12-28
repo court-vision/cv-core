@@ -1,8 +1,8 @@
 """Which way each alert reaches its owner: off, email, push or both, picked per alert.
 
-Both services send alerts (the data platform: lineup alerts, auto-lineup, daily actions; the
-backend: scheduled pickups, stream lanes, late scratches, Dime pausing itself), and each alert
-goes out the way its owner picked for that kind of alert, so the one rule lives here.
+The notification service (`notifier`, in the repo gofer) sends every alert the way its owner picked for
+that kind of alert. This is what the rest needs of it: the kinds and the ways, for the settings that store
+the picks, and `channel_for`, the same rule, for a job that would do its work for nothing when an alert is off.
 
 An account picks a channel per kind (`usr.notification_preferences.channels`), and any team can
 take its own for any kind (`usr.notification_team_preferences.channels`). A kind the team leaves
@@ -10,35 +10,29 @@ out follows the account's pick; a kind the account leaves out follows the accoun
 (its one choice for every alert, since push came in); an account that never picked anything
 emails. `off` sends nothing: whatever the alert reports on still happens.
 
-Push with no device to take it still falls back to email in the sender: that is about delivery,
-not the pick, and an alert picked for push is never lost for want of a phone.
+Push with no device to take it still falls back to email in the notification service: that is about
+delivery, not the pick, and an alert picked for push is never lost for want of a phone.
 """
 
 from __future__ import annotations
 
 import json
 from collections.abc import Mapping
-from typing import Any, Optional
+from typing import Any, Final, Literal, Optional, get_args
 
-# Every kind of alert, in the order the Notifications table lists them. Each is the `kind` the
-# sender puts on the push payload too.
-LINEUP_ALERT = "lineup_alert"      # the moves to make before tip-off (Lineup at Notify)
-AUTO_LINEUP = "auto_lineup"        # auto-lineup set the lineup, or couldn't (Lineup at Act or AI)
-DAILY_ACTIONS = "daily_actions"    # the IR moves and pickups Daily actions made, or ESPN refused
-SCHEDULED_PICKUP = "scheduled_pickup"  # a pickup scheduled in the Week desk settled
-STREAM_LANE = "stream_lane"        # a lane's pickup, or the lane paused or missed a day
-LATE_SCRATCH = "late_scratch"      # the swap a ruling calls for (Notify) or made (Act)
-DIME_PAUSED = "dime_paused"        # Dime's limits stopped it on a team at AI
+# Every kind of alert, in the order the Notifications table lists them. The notification service's contract
+# has the same words (`Kind` in typestry's `notifier`).
+LINEUP_ALERT: Final = "lineup_alert"      # the moves to make before tip-off (Lineup at Notify)
+AUTO_LINEUP: Final = "auto_lineup"        # auto-lineup set the lineup, or couldn't (Lineup at Act or AI)
+DAILY_ACTIONS: Final = "daily_actions"    # the IR moves and pickups Daily actions made, or ESPN refused
+SCHEDULED_PICKUP: Final = "scheduled_pickup"  # a pickup scheduled in the Week desk settled
+STREAM_LANE: Final = "stream_lane"        # a lane's pickup, or the lane paused or missed a day
+LATE_SCRATCH: Final = "late_scratch"      # the swap a ruling calls for (Notify) or made (Act)
+DIME_PAUSED: Final = "dime_paused"        # Dime's limits stopped it on a team at AI
 
-KINDS: tuple[str, ...] = (
-    LINEUP_ALERT,
-    AUTO_LINEUP,
-    DAILY_ACTIONS,
-    SCHEDULED_PICKUP,
-    STREAM_LANE,
-    LATE_SCRATCH,
-    DIME_PAUSED,
-)
+Kind = Literal["lineup_alert", "auto_lineup", "daily_actions", "scheduled_pickup", "stream_lane", "late_scratch",
+               "dime_paused"]
+KINDS: tuple[Kind, ...] = get_args(Kind)
 
 OFF, EMAIL, PUSH, BOTH = "off", "email", "push", "both"
 CHANNELS: tuple[str, ...] = (OFF, EMAIL, PUSH, BOTH)
@@ -93,13 +87,3 @@ def channel_for(
         if picked is not None:
             return picked
     return delivery if delivery in DELIVERIES else DEFAULT_CHANNEL
-
-
-def emails(channel: str) -> bool:
-    """The channel sends an email (it is `email` or `both`)."""
-    return channel in (EMAIL, BOTH)
-
-
-def pushes(channel: str) -> bool:
-    """The channel sends a push (it is `push` or `both`)."""
-    return channel in (PUSH, BOTH)

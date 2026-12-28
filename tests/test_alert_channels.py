@@ -17,9 +17,7 @@ from cv_core.alert_channels import (
     STREAM_LANE,
     channel_for,
     check_channels,
-    emails,
     parse_channels,
-    pushes,
 )
 
 
@@ -111,12 +109,3 @@ def test_check_channels_keeps_table_order_and_refuses_typos():
 def test_check_channels_refuses_anything_but_kinds_to_channels_with_a_value_error(picks):
     with pytest.raises(ValueError):
         check_channels(picks)
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(("channel", "email", "push"), [
-    ("off", False, False), ("email", True, False), ("push", False, True), ("both", True, True),
-])
-def test_what_each_channel_sends(channel, email, push):
-    assert emails(channel) is email
-    assert pushes(channel) is push

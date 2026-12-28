@@ -12,7 +12,7 @@ from peewee import DatabaseProxy, SqliteDatabase
 
 from cv_core import crypto
 from cv_core import db as shared
-from cv_core.db import alerts, credentials, models
+from cv_core.db import credentials, models
 from cv_core.db.models.guests import Guest
 from cv_core.db.models.nba.live_game_score_snapshots import LatestSnapshot
 from cv_core.db.models.nba.live_player_stats import LivePlayerStats
@@ -145,19 +145,6 @@ class TestCredentials:
     def test_a_connection_that_is_gone_leaves_the_payload_alone(self, linked):
         ProviderConnection.delete().execute()
         assert credentials.hydrate(linked, self.PUBLIC) == self.PUBLIC
-
-
-@pytest.mark.unit
-def test_the_alert_sender_takes_a_service_s_settings_and_reads_the_shared_tables():
-    sender = alerts.AlertSender(SimpleNamespace(notification_from_email="hi@example.com"))
-    assert isinstance(sender.store, alerts.TableAlertStore)
-
-
-@pytest.mark.unit
-def test_an_alert_s_query_gives_back_a_connection_it_opened_and_keeps_one_it_found(plugged):
-    with alerts.connection():
-        assert not plugged.is_closed()
-    assert not plugged.is_closed()        # the caller's own, still open
 
 
 @pytest.mark.unit
