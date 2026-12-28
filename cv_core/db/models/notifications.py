@@ -91,7 +91,6 @@ class NotificationLog(BaseModel):
     notification_date = DateField(index=True)
     alert_data = TextField(null=True)  # JSON of issues found
     status = CharField(max_length=20, default="pending")  # pending/sent/failed/skipped
-    resend_message_id = CharField(max_length=100, null=True)
     error_message = TextField(null=True)
     created_at = DateTimeField(default=datetime.utcnow)
     sent_at = DateTimeField(null=True)
