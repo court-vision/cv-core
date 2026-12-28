@@ -3,6 +3,7 @@ Reading our copy of a fantasy league (cv_core.db.models.league_copies), put back
 
     copy = league_copy.read(league_id)              the period the league is in
     copy = league_copy.read(league_id, period)      another one: over, or ahead
+    league_copy.ahead(league_id, periods, team)     who is on a team in several periods ahead, and in which slot
     league_copy.last_check(league_id)               when ESPN last said it stands, and who asked
 
 `copy.answer` is what ESPN's league endpoint returns for that period with the views the copy is read with,
@@ -28,16 +29,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any, Iterable, Optional
 
-from peewee import JOIN, fn
+from peewee import JOIN, SQL, Value, fn
 
 from cv_core.db.models.league_copies import LeagueCopy, LeagueCopyDay
 from cv_core.db.models.teams import Team
 
 
-# How many free agents the copy keeps: as many as a team's suggested pickup is picked from
-FREE_AGENTS = 100
+# How many free agents the copy keeps: as many as the Week desk's market weighs
+FREE_AGENTS = 150
 
 
 @dataclass(frozen=True)
@@ -83,6 +84,24 @@ def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Co
     return Copy(kept.version, kept.checked_at,
                 as_answered(kept.answer, wanted, rosters[wanted], as_now=rosters[now] if wanted > now else None),
                 kept.free_agents, kept.user_id)
+
+
+def ahead(league_id: int, periods: Iterable[int], team_id: Optional[int] = None) -> dict[int, list[dict]]:
+    """Who is on every team, or on `team_id`'s (ESPN's id) alone, in each of these periods ahead, and in which slot:
+    the `teams` that `as_answered` puts into the league's answer.
+
+    A period is left out when the copy can't tell it: it isn't kept, the team isn't in it, or it is owed a read (the
+    league has changed, and ESPN is still to say what that did to it). The next period is asked about whenever the
+    league itself is, so that one is never owed."""
+    teams: Any = LeagueCopyDay.teams
+    if team_id is not None:
+        teams = fn.jsonb_path_query_array(teams, SQL("'$[*] ? (@.id == $team)'::jsonpath"),
+                                          fn.jsonb_build_object("team", Value(team_id)))
+    period, now = LeagueCopyDay.scoring_period_id, LeagueCopy.scoring_period_id
+    found = (LeagueCopyDay.select(period, teams.alias("rosters")).join(LeagueCopy, on=LeagueCopyDay.league == LeagueCopy.league)
+             .where((LeagueCopyDay.league == league_id) & period.in_([*periods])
+                    & ((period == now + 1) | ((period > now) & LeagueCopy.days_checked_at.is_null(False)))))
+    return {period: rosters for period, rosters in found.tuples() if rosters}
 
 
 def as_answered(answer: dict, period: int, teams: list[dict], *, as_now: Optional[list[dict]] = None) -> dict:
