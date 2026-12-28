@@ -3,6 +3,7 @@ Reading our copy of a fantasy league (cv_core.db.models.league_copies), put back
 
     copy = league_copy.read(league_id)              the period the league is in
     copy = league_copy.read(league_id, period)      another one: over, or ahead
+    league_copy.last_check(league_id)               when ESPN last said it stands, and who asked
 
 `copy.answer` is what ESPN's league endpoint returns for that period with the views the copy is read with,
 so the code that reads ESPN's payload reads this one unchanged. Three things are not ESPN's:
@@ -16,7 +17,11 @@ so the code that reads ESPN's payload reads this one unchanged. Three things are
 - **It has nothing that is one manager's own** (a waiver claim that hasn't run, a watch list, the members'
   settings), because everyone in the league reads one copy.
 
-Whether the user may see the league is the caller's to have checked. Blocking database access.
+`copy.free_agents` is ESPN's list of the players no team has, the FREE_AGENTS most owned first, as its player pool
+answers it, with each player's facts and no more. It is a read of its own, so it is None until the copy has made it.
+
+Whether the user may see the league is the caller's to check: `copy.user_id` says with whose sign-in this very copy was
+last held against ESPN. Blocking database access.
 """
 
 from __future__ import annotations
@@ -25,9 +30,14 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Optional
 
-from peewee import fn
+from peewee import JOIN, fn
 
 from cv_core.db.models.league_copies import LeagueCopy, LeagueCopyDay
+from cv_core.db.models.teams import Team
+
+
+# How many free agents the copy keeps: as many as a team's suggested pickup is picked from
+FREE_AGENTS = 100
 
 
 @dataclass(frozen=True)
@@ -35,6 +45,23 @@ class Copy:
     version: int                # of the league as a whole
     checked_at: datetime        # when ESPN last said it stands
     answer: dict[str, Any]
+    free_agents: Optional[list[dict[str, Any]]] = None
+    user_id: Optional[int] = None       # whose sign-in it was last checked with; None once their team is gone
+
+
+@dataclass(frozen=True)
+class Check:
+    """The last time ESPN was asked about a league."""
+
+    at: datetime
+    user_id: Optional[int]      # whose sign-in it was asked with; None once their team is gone
+
+
+def last_check(league_id: int) -> Optional[Check]:
+    """When the copy was last held against ESPN, without reading it. None when there is no copy."""
+    found = (LeagueCopy.select(LeagueCopy.checked_at, Team.user_id).join(Team, JOIN.LEFT_OUTER, on=LeagueCopy.read_as)
+             .where(LeagueCopy.league == league_id).tuples().first())
+    return Check(*found) if found is not None else None
 
 
 def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Copy]:
@@ -44,8 +71,8 @@ def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Co
         (LeagueCopyDay.league == LeagueCopy.league)
         & LeagueCopyDay.scoring_period_id.in_([LeagueCopy.scoring_period_id, scoring_period_id or 0]))
     kept = (LeagueCopy.select(LeagueCopy.version, LeagueCopy.checked_at, LeagueCopy.scoring_period_id,
-                              LeagueCopy.answer, days.alias("rosters"))
-            .where(LeagueCopy.league == league_id).namedtuples().first())
+                              LeagueCopy.answer, LeagueCopy.free_agents, Team.user_id, days.alias("rosters"))
+            .join(Team, JOIN.LEFT_OUTER, on=LeagueCopy.read_as).where(LeagueCopy.league == league_id).namedtuples().first())
     if kept is None:
         return None
     now = kept.scoring_period_id
@@ -54,7 +81,8 @@ def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Co
     if wanted not in rosters or now not in rosters:
         return None
     return Copy(kept.version, kept.checked_at,
-                as_answered(kept.answer, wanted, rosters[wanted], as_now=rosters[now] if wanted > now else None))
+                as_answered(kept.answer, wanted, rosters[wanted], as_now=rosters[now] if wanted > now else None),
+                kept.free_agents, kept.user_id)
 
 
 def as_answered(answer: dict, period: int, teams: list[dict], *, as_now: Optional[list[dict]] = None) -> dict:
