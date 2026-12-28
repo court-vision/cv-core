@@ -32,8 +32,8 @@ jobs:
       - name: Nothing waits, and no connection is opened
         run: |
           ruff check --output-format=github .
-          if git grep -nE 'noqa: TID251[[:space:]]*$' -- '*.py'; then
-            echo "::error::Say why, after noqa: TID251"
+          if git grep -n -e TID251 --and --not -e '# noqa: TID251 [A-Za-z]' -- '*.py'; then
+            echo "::error::Say why, after # noqa: TID251"
             exit 1
           fi
 
