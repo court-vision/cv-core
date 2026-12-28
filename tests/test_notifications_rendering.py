@@ -362,7 +362,7 @@ def test_every_alert_names_its_kind_and_team_and_opens_home():
         assert (alert["kind"], alert["team_id"], alert["url"]) == (kind, 7, "/home")
 
 
-def test_a_newer_word_on_the_lineup_replaces_the_last_and_nothing_else_does():
+def test_only_the_lineup_alerts_name_a_tag_of_their_own():
     for alert in lineup_alert(TEAM, [WEMBY], [], None), auto_lineup(TEAM, [WEMBY], [], None), late_scratch(TEAM, _scratch()):
         assert alert["tag"] == "lineup:7"
     for alert in scheduled_pickup(TEAM, _pickup()), daily_actions(TEAM, {"outcome": "applied", "adds": [ADD]}):
