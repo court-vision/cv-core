@@ -3,7 +3,7 @@ usr.league_copies / usr.league_copy_days — our one live copy of each fantasy l
 `next-infra-project`): ESPN's own answer about it, as last read, with a version that goes up whenever
 something in it has changed.
 
-    league_copies       a row per league: everything but the rosters
+    league_copies       a row per league: everything but the rosters, and the free agents most owned at ESPN
     league_copy_days    a row per scoring period: every team's roster in it, membership and slots
 
 Written by the data platform alone (its services/league_copy.py), which asks ESPN whether the league has
@@ -35,14 +35,16 @@ class LeagueCopy(BaseModel):
     """A league as last read."""
 
     league = ForeignKeyField(League, column_name="league_id", primary_key=True, on_delete="CASCADE")
-    version = BigIntegerField()                     # one more with every change to the row's answer or to a period's
+    version = BigIntegerField()                     # one more with every change to what is kept here or of a period
     scoring_period_id = IntegerField()              # the period the league is in: ESPN's own count
     answer = BinaryJSONField()                      # the provider's answer for that period, without the rosters
     etag = CharField(max_length=128, null=True)     # its fingerprint: sent back, an unchanged league answers empty
+    free_agents = BinaryJSONField(null=True)        # the players no team has, the most owned first; None: not read yet
+    free_agents_etag = CharField(max_length=128, null=True)     # the fingerprint of their own read
     read_as = ForeignKeyField(Team, column_name="read_as_team_id", null=True, on_delete="SET NULL")   # whose sign-in read it
     changed_at = DateTimeTZField(default=_now)      # when this version was read
     checked_at = DateTimeTZField(default=_now)      # when the provider last said it still stands
-    days_checked_at = DateTimeTZField(default=_now)  # the same, of every period ahead
+    days_checked_at = DateTimeTZField(default=_now, null=True)  # the same, of every period ahead; None: they are owed a read
 
     class Meta:
         table_name = "league_copies"
