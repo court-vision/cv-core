@@ -45,8 +45,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Optional
 
-import requests
-from urllib3.exceptions import ReadTimeoutError
+import requests  # noqa: TID251 Jev's client: both services ask it
+from urllib3.exceptions import ReadTimeoutError  # noqa: TID251 Jev's client
 
 from cv_core.logging import get_logger
 
