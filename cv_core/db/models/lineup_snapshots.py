@@ -1,5 +1,5 @@
 """
-usr.lineup_snapshots / usr.lineup_snapshot_players — every fantasy team's lineup
+league.lineup_snapshots / league.lineup_snapshot_players — every fantasy team's lineup
 for each finished provider day: who was rostered and the slot each one sat in.
 
 Written by data-platform's `lineup_snapshots` pipeline once a night (ESPN serves
@@ -55,7 +55,7 @@ class LineupSnapshot(BaseModel):
 
     class Meta:
         table_name = "lineup_snapshots"
-        schema = "usr"
+        schema = "league"
         indexes = (
             (("provider", "provider_league_id", "season", "provider_team_id", "scoring_period_id"), True),
             (("provider", "provider_league_id", "season", "nba_date"), False),
@@ -87,7 +87,7 @@ class LineupSnapshotPlayer(BaseModel):
 
     class Meta:
         table_name = "lineup_snapshot_players"
-        schema = "usr"
+        schema = "league"
         indexes = (
             (("snapshot", "player_id"), True),
         )

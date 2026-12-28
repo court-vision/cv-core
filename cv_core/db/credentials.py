@@ -70,5 +70,8 @@ def update_yahoo_tokens(team, access_token: str, refresh_token: str, token_expir
     }
     connection.secret_ciphertext, connection.key_version = crypto.encrypt(json.dumps(secrets))
     connection.expires_at = token_expiry or None
-    connection.save()
+    # Only what a renewal changes: the row was read before Yahoo was asked, and the user may have signed in again meanwhile.
+    # The data platform may write these four columns and no others (the backend's migration 0102).
+    connection.save(only=[ProviderConnection.secret_ciphertext, ProviderConnection.key_version, ProviderConnection.expires_at,
+                          ProviderConnection.updated_at])
     return True
