@@ -13,14 +13,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from cv_core.sports.base import BENCH, IR, LineupPeriod, Slot, SlotKind, Sport
+from cv_core.sports.base import BENCH, IR, LineupPeriod, Slot, SlotKind, Sport, SportKey
 from cv_core.sports.nba import NBA
 from cv_core.sports.nfl import NFL
 
 SPORTS: dict[str, Sport] = {s.key: s for s in (NBA, NFL)}
 
-__all__ = ["BENCH", "IR", "NBA", "NFL", "SPORTS", "LineupPeriod", "Slot", "SlotKind", "Sport", "by_espn_game", "get_sport",
-           "sport_of"]
+__all__ = ["BENCH", "IR", "NBA", "NFL", "SPORTS", "LineupPeriod", "Slot", "SlotKind", "Sport", "SportKey",
+           "by_espn_game", "get_sport", "sport_of"]
 
 
 def get_sport(key: str | None) -> Sport:

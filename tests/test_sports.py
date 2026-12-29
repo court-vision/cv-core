@@ -123,6 +123,18 @@ class TestWhatALeaguePays:
         assert resolve_league_scoring(league).position_weights == {}
 
 
+def test_a_line_is_read_off_espns_stats():
+    # as ESPN sends a week of a runner's, with what it also counts of the same thing, and a defense's
+    assert NFL.espn_line({"23": 16.0, "24": 72.0, "27": 14.0, "25": 1.0, "53": 0.0}) == {
+        "rush_att": 16.0, "rush_yds": 72.0, "rush_td": 1.0}
+    assert NFL.espn_line({"103": 1.0, "104": 1.0, "99": 3.0})["def_td"] == 2.0
+
+
+def test_espns_addresses_differ_by_the_game():
+    assert NBA.espn_league_url(2027, 555).endswith("/games/fba/seasons/2027/segments/0/leagues/555")
+    assert NFL.espn_season_url(2026).endswith("/games/ffl/seasons/2026")
+
+
 def test_a_defenses_id_is_espns():
     assert defense_id(12) == -16012
 

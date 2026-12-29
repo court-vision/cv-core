@@ -194,6 +194,9 @@ _ESPN_STATS: dict[int, tuple[tuple[str, float], ...]] = {
     115: (("ret_yds", 0.25),),
 }
 
+# A defense's touchdowns are five of ESPN's stats, and a returner's his own two.
+_LINE_PARTS = {"def_td": (93, 103, 104), "ret_td": (101, 102), "ret_yds": (114, 115)}
+
 # ESPN's own defaults for a new league (full PPR), as `leaguedefaults/3` answers them.
 DEFAULT_WEIGHTS: dict[str, float] = {
     "pass_yds": 0.04, "pass_td": 4.0, "pass_2pt": 2.0, "pass_int": -2.0,
@@ -238,6 +241,7 @@ NFL = Sport(
     pro_teams=_PRO_TEAMS,
     stats=STATS,
     espn_stats=_ESPN_STATS,
+    espn_line_parts=_LINE_PARTS,
     default_weights=DEFAULT_WEIGHTS,
     default_position_weights=DEFAULT_POSITION_WEIGHTS,
     season_on=season_on,

@@ -17,6 +17,9 @@ from cv_core.season_calendar import Calendar
 
 SlotKind = Literal["start", "bench", "ir", "other"]
 LineupPeriod = Literal["day", "week"]
+SportKey = Literal["nba", "nfl"]
+
+ESPN_FANTASY = "https://lm-api-reads.fantasy.espn.com/apis/v3/games/{}/seasons/{}"
 
 #: The bench and IR are called this in every sport, whatever ESPN's ids for them.
 BENCH = "BE"
@@ -35,7 +38,7 @@ class Slot:
 
 @dataclass(frozen=True)
 class Sport:
-    key: str                                            # "nba": in the database and on the wire
+    key: SportKey                                       # in the database and on the wire
     name: str                                           # "Basketball"
     league: str                                         # "NBA"
     espn_game: str                                      # ESPN's code in its URLs: "fba"
@@ -53,6 +56,8 @@ class Sport:
     season_of_year: Callable[[int], str]                # ESPN's seasonId -> the season
     calendar_for: Callable[[str], Calendar]             # a season's calendar
     default_position_weights: Mapping[str, Mapping[str, float]] = field(default_factory=dict)
+    #: Stats of a player's line that ESPN counts in parts: the stat -> its statIds.
+    espn_line_parts: Mapping[str, tuple[int, ...]] = field(default_factory=dict)
     #: A league may pay one position more or less than the others for a stat.
     pays_by_position: bool = False
     #: Leagues of this sport can be won on categories.
@@ -80,6 +85,26 @@ class Sport:
     @property
     def ir_slot_id(self) -> int:
         return self.slot_ids[IR]
+
+    # ---- ESPN ----------------------------------------------------------------
+
+    def espn_season_url(self, year: int) -> str:
+        """ESPN's fantasy API for a season of this sport: its schedule and its players."""
+        return ESPN_FANTASY.format(self.espn_game, int(year))
+
+    def espn_league_url(self, year: int, league_id: int | str) -> str:
+        return f"{self.espn_season_url(year)}/segments/0/leagues/{league_id}"
+
+    def espn_line(self, stats: Mapping[str, float]) -> dict[str, float]:
+        """A player's line by our stat keys, from the `stats` ESPN sends of a game or a week (by its statId).
+        Only what he has some of."""
+        line: dict[str, float] = {}
+        for key, stat in self.stats.items():
+            ids = self.espn_line_parts.get(key) or (() if stat.espn_id is None else (stat.espn_id,))
+            total = sum(float(stats.get(str(i)) or 0) for i in ids)
+            if total:
+                line[key] = total
+        return line
 
     # ---- time ----------------------------------------------------------------
 
