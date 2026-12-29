@@ -16,6 +16,7 @@ the other, so nothing checks that copies agree.
 | `cv_core.nba_calendar` | The NBA game date (6 AM Eastern) and ESPN's fantasy day (3 AM Eastern, `fantasy_day`, `fantasy_day_start`): one definition each |
 | `cv_core.season` | Season keys ("2026-27"), derivation and validation, and `current_season`: the season the running service is in (its settings, plugged in with `set_season_source`) |
 | `cv_core.db` | The database both services share: `BaseModel`, `use_database` (a service plugs its own connection in) and `cv_core.db.models`, one file per table. `cv_core.db.credentials` reads a team's encrypted provider credentials and saves a renewed Yahoo token, `cv_core.db.league_copy` puts our copy of a fantasy league back together as ESPN answers it and says when it was last checked, `cv_core.db.saved_teams` leaves guests' teams out of a job that goes through every team (`of_an_account`) |
+| `cv_core.service_role` | The role a service works as in the database (`as_role`), which may write its own tables and no others, and `owner_for_tests`, which lets a service's tests fill any table while its code runs as it does in production |
 | `cv_core.pipeline_auth` | `verify_pipeline_token`, the bearer token guard on the routes other services call |
 | `cv_core.status` | `ApiStatus` — the response-envelope status vocabulary |
 | `cv_core.errors` | Error codes and the error-envelope helpers |
@@ -83,6 +84,12 @@ NULL, because the other service still writes the table without it for a while.
 and live; then the migration that drops it.
 
 The backend's integration tests check every model here against the database its migrations make.
+
+**Which schema.** Its name says who writes it: `nba` for the NBA's facts, `nfl` for football's and `league` for facts about
+fantasy leagues (the data platform), `usr` for people, their teams and what was done for them (the backend), `ops` for what
+we measure (moxie).
+A new table has its rights by itself. A write from the other side is refused by Postgres, so ask the service it belongs to.
+The few that still cross, such as a renewed Yahoo sign-in, are in the backend's migration 0102, each with its reason.
 
 ## Consuming
 
