@@ -25,6 +25,7 @@ from pathlib import Path
 
 import psycopg2
 from peewee import Database
+from psycopg2.extensions import TRANSACTION_STATUS_INERROR
 
 
 def as_role(role: str, options: str = "") -> str:
@@ -55,8 +56,10 @@ def owner_for_tests(db: Database, role: str, root: Path, wrappers: tuple[str, ..
     def execute_sql(sql: str, *args, **kwargs):
         if not sent_by_a_test():
             return was(sql, *args, **kwargs)
+        # A transaction that has failed takes nothing but its own undoing (a nested `atomic` sends that as a statement)
+        failed = db.connection().get_transaction_status() == TRANSACTION_STATUS_INERROR
         try:
-            return was(f"SET ROLE NONE; {sql}", *args, **kwargs)
+            return was(sql if failed else f"SET ROLE NONE; {sql}", *args, **kwargs)
         finally:
             try:
                 db.cursor().execute(f"SET ROLE {role}")

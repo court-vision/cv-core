@@ -2,6 +2,7 @@
 
 import psycopg2
 import pytest
+from psycopg2.extensions import TRANSACTION_STATUS_INERROR, TRANSACTION_STATUS_INTRANS
 
 from cv_core.service_role import as_role, owner_for_tests
 
@@ -18,8 +19,16 @@ class Cursor:
         self.db.sent.append(sql)
 
 
+class Connection:
+    def __init__(self, db):
+        self.db = db
+
+    def get_transaction_status(self):
+        return TRANSACTION_STATUS_INERROR if self.db.failed else TRANSACTION_STATUS_INTRANS
+
+
 class Database:
-    """Notes what it is sent, in order."""
+    """Notes what it is sent, in order. A failed transaction takes only what undoes it."""
 
     def __init__(self):
         self.sent, self.failed = [], False
@@ -27,7 +36,13 @@ class Database:
     def cursor(self):
         return Cursor(self)
 
+    def connection(self):
+        return Connection(self)
+
     def execute_sql(self, sql, params=None):
+        if self.failed and not sql.startswith("ROLLBACK"):
+            raise psycopg2.errors.InFailedSqlTransaction()
+        self.failed = False
         self.sent.append(sql)
         if "BROKEN" in sql:
             self.failed = True
@@ -78,6 +93,17 @@ def test_the_error_of_a_statement_is_the_one_a_test_sees(tmp_path, repo):
     db = Database()
     with owner_for_tests(db, "backend", tmp_path), pytest.raises(ValueError, match="BROKEN"):
         repo["tests/test_moves.py"](db.execute_sql, "BROKEN")
+
+
+def test_a_test_can_undo_a_block_of_its_own_that_failed(tmp_path, repo):
+    db, test = Database(), repo["tests/test_moves.py"]
+    with owner_for_tests(db, "backend", tmp_path):
+        with pytest.raises(ValueError):
+            test(db.execute_sql, "BROKEN")
+        test(db.execute_sql, "ROLLBACK TO SAVEPOINT s1")
+        test(db.execute_sql, "the test's")
+    # what undoes it goes alone, and the role is taken again right after it
+    assert db.sent[1:] == ["ROLLBACK TO SAVEPOINT s1", "SET ROLE backend", "SET ROLE NONE; the test's", "SET ROLE backend"]
 
 
 def test_it_leaves_the_connection_as_it_was(tmp_path):
