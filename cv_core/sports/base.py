@@ -1,0 +1,104 @@
+"""What a sport is to Court Vision: the facts everything else asks for instead of assuming basketball's.
+
+A `Sport` is data and three small rules (its season's name, the day a lineup is set for, its
+calendar). It holds no logic a league or a team needs: that is written once, and takes a sport.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from typing import Literal
+
+from cv_core.nba_calendar import fantasy_day
+from cv_core.scoring_vocab import StatDef
+from cv_core.season_calendar import Calendar
+
+SlotKind = Literal["start", "bench", "ir", "other"]
+LineupPeriod = Literal["day", "week"]
+
+#: The bench and IR are called this in every sport, whatever ESPN's ids for them.
+BENCH = "BE"
+IR = "IR"
+
+
+@dataclass(frozen=True)
+class Slot:
+    """One of ESPN's lineup slots."""
+
+    id: int
+    name: str
+    #: `other`: ESPN's own, which nobody is moved in or out of.
+    kind: SlotKind = "start"
+
+
+@dataclass(frozen=True)
+class Sport:
+    key: str                                            # "nba": in the database and on the wire
+    name: str                                           # "Basketball"
+    league: str                                         # "NBA"
+    espn_game: str                                      # ESPN's code in its URLs: "fba"
+    lineup_period: LineupPeriod                         # how long one lineup counts for
+    slots: tuple[Slot, ...]                             # in the order a lineup is drawn
+    flex_slot: str                                      # the starting slot that takes the most players
+    positions: Mapping[int, str]                        # ESPN's defaultPositionId -> position
+    pro_teams: Mapping[int, str]                        # ESPN's proTeamId -> the code its facts are keyed by
+    stats: Mapping[str, StatDef]
+    #: ESPN's statId -> the stats it pays for, each with the points one of it is worth per point of
+    #: ESPN's ("every 25 passing yards" is 0.04 of a passing yard).
+    espn_stats: Mapping[int, tuple[tuple[str, float], ...]]
+    default_weights: Mapping[str, float]
+    season_on: Callable[[date], str]                    # the season a date is in
+    season_of_year: Callable[[int], str]                # ESPN's seasonId -> the season
+    calendar_for: Callable[[str], Calendar]             # a season's calendar
+    default_position_weights: Mapping[str, Mapping[str, float]] = field(default_factory=dict)
+    #: A league may pay one position more or less than the others for a stat.
+    pays_by_position: bool = False
+    #: Leagues of this sport can be won on categories.
+    has_categories: bool = False
+
+    # ---- slots ---------------------------------------------------------------
+
+    @property
+    def slot_names(self) -> dict[int, str]:
+        return {s.id: s.name for s in self.slots}
+
+    @property
+    def slot_ids(self) -> dict[str, int]:
+        return {s.name: s.id for s in self.slots if s.name}
+
+    @property
+    def active_slot_ids(self) -> frozenset[int]:
+        """The slots that score."""
+        return frozenset(s.id for s in self.slots if s.kind == "start")
+
+    @property
+    def bench_slot_id(self) -> int:
+        return self.slot_ids[BENCH]
+
+    @property
+    def ir_slot_id(self) -> int:
+        return self.slot_ids[IR]
+
+    # ---- time ----------------------------------------------------------------
+
+    def lineup_day(self, day: date) -> date:
+        """The day the lineup covering `day` is filed under: the day itself, or, where a lineup
+        covers a week, the Tuesday that week opens on."""
+        if self.lineup_period == "day":
+            return day
+        return date.fromordinal(day.toordinal() - (day.weekday() - 1) % 7)
+
+    def today(self, now: datetime | None = None) -> date:
+        """The lineup day we are in. ESPN's day turns at 3 AM Eastern in every sport."""
+        return self.lineup_day(fantasy_day(now))
+
+    def calendar(self, season: str | None = None) -> Calendar:
+        """A season's calendar; this one's when it isn't said."""
+        return self.calendar_for(season or self.season_on(self.today()))
+
+    # ---- players -------------------------------------------------------------
+
+    def position(self, default_position_id: int | None) -> str | None:
+        return self.positions.get(default_position_id) if default_position_id is not None else None

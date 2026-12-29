@@ -1,0 +1,1762 @@
+{
+ "schedule": {
+  "1": {
+   "startDate": "09/08/2026",
+   "endDate": "09/08/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "2": {
+   "startDate": "09/15/2026",
+   "endDate": "09/15/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "3": {
+   "startDate": "09/22/2026",
+   "endDate": "09/22/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "4": {
+   "startDate": "09/29/2026",
+   "endDate": "09/29/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "5": {
+   "startDate": "10/06/2026",
+   "endDate": "10/06/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "6": {
+   "startDate": "10/13/2026",
+   "endDate": "10/13/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "7": {
+   "startDate": "10/20/2026",
+   "endDate": "10/20/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    }
+   }
+  },
+  "8": {
+   "startDate": "10/27/2026",
+   "endDate": "10/27/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "9": {
+   "startDate": "11/03/2026",
+   "endDate": "11/03/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "10": {
+   "startDate": "11/10/2026",
+   "endDate": "11/10/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "11": {
+   "startDate": "11/17/2026",
+   "endDate": "11/17/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "12": {
+   "startDate": "11/24/2026",
+   "endDate": "11/24/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "13": {
+   "startDate": "12/01/2026",
+   "endDate": "12/01/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "14": {
+   "startDate": "12/08/2026",
+   "endDate": "12/08/2026",
+   "gameSpan": 1,
+   "games": {
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "15": {
+   "startDate": "12/15/2026",
+   "endDate": "12/15/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "16": {
+   "startDate": "12/22/2026",
+   "endDate": "12/22/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "17": {
+   "startDate": "12/29/2026",
+   "endDate": "12/29/2026",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  },
+  "18": {
+   "startDate": "01/05/2027",
+   "endDate": "01/05/2027",
+   "gameSpan": 1,
+   "games": {
+    "ARI": {
+     "0": true
+    },
+    "ATL": {
+     "0": true
+    },
+    "BAL": {
+     "0": true
+    },
+    "BUF": {
+     "0": true
+    },
+    "CAR": {
+     "0": true
+    },
+    "CHI": {
+     "0": true
+    },
+    "CIN": {
+     "0": true
+    },
+    "CLE": {
+     "0": true
+    },
+    "DAL": {
+     "0": true
+    },
+    "DEN": {
+     "0": true
+    },
+    "DET": {
+     "0": true
+    },
+    "GB": {
+     "0": true
+    },
+    "HOU": {
+     "0": true
+    },
+    "IND": {
+     "0": true
+    },
+    "JAX": {
+     "0": true
+    },
+    "KC": {
+     "0": true
+    },
+    "LAC": {
+     "0": true
+    },
+    "LAR": {
+     "0": true
+    },
+    "LV": {
+     "0": true
+    },
+    "MIA": {
+     "0": true
+    },
+    "MIN": {
+     "0": true
+    },
+    "NE": {
+     "0": true
+    },
+    "NO": {
+     "0": true
+    },
+    "NYG": {
+     "0": true
+    },
+    "NYJ": {
+     "0": true
+    },
+    "PHI": {
+     "0": true
+    },
+    "PIT": {
+     "0": true
+    },
+    "SEA": {
+     "0": true
+    },
+    "SF": {
+     "0": true
+    },
+    "TB": {
+     "0": true
+    },
+    "TEN": {
+     "0": true
+    },
+    "WSH": {
+     "0": true
+    }
+   }
+  }
+ }
+}

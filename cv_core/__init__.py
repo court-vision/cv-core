@@ -28,6 +28,7 @@ __all__ = [
     "scoring_vocab",
     "season",
     "season_calendar",
+    "sports",
     "status",
     "transformers",
     "yahoo_helpers",
