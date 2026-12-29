@@ -7,7 +7,7 @@ A retry decorator and circuit breakers for transient failures in external API ca
 from typing import Any, Callable, Optional, TypeVar
 
 from circuitbreaker import circuit, CircuitBreakerError
-from tenacity import (
+from tenacity import (  # noqa: TID251 with_retry sleeps between its tries, for the extractors that read outside sources
     retry,
     stop_after_attempt,
     wait_exponential,

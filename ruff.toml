@@ -1,0 +1,29 @@
+# What this library may not do. CI refuses it on every pull request (`ruff check .`).
+#
+# cv-core holds what the backend and the data platform must agree on: tables, words and rules. It keeps no time and opens no
+# connection. A line that has to says why, on the line itself: a note `noqa: TID251` and the reason.
+
+[lint]
+select = [
+    "TID251", # the list below
+    "RUF100", # a noqa that excuses nothing
+    "PGH004", # a noqa that doesn't say what it excuses
+]
+external = ["E", "F", "BLE"] # the older notes, for linters that don't run here
+
+[lint.per-file-ignores]
+"tests/**" = ["TID251"]
+
+[lint.flake8-tidy-imports.banned-api]
+"asyncio.sleep".msg = "Nothing here waits: that is for the service that calls"
+"time.sleep".msg = "Nothing here waits: that is for the service that calls"
+"tenacity".msg = "Nothing here waits: that is for the service that calls"
+"asyncio.create_task".msg = "Nothing here goes on by itself: that is for the service that calls"
+"asyncio.ensure_future".msg = "Nothing here goes on by itself: that is for the service that calls"
+"threading.Thread".msg = "Nothing here goes on by itself: that is for the service that calls"
+"threading.Timer".msg = "Nothing here goes on by itself: that is for the service that calls"
+"aiohttp".msg = "No connection is opened here: a client belongs to a service"
+"httpx".msg = "No connection is opened here: a client belongs to a service"
+"requests".msg = "No connection is opened here: a client belongs to a service"
+"urllib.request".msg = "No connection is opened here: a client belongs to a service"
+"urllib3".msg = "No connection is opened here: a client belongs to a service"

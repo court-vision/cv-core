@@ -28,5 +28,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
+      # ruff.toml says what this library may not do. A line that has to says why, and ruff can't ask for that itself.
+      - name: Nothing waits, and no connection is opened
+        run: |
+          ruff check --output-format=github .
+          if git grep -n -e TID251 --and --not -e '# noqa: TID251 [A-Za-z]' -- '*.py'; then
+            echo "::error::Say why, after # noqa: TID251"
+            exit 1
+          fi
+
       - name: Test
         run: python -m pytest -q
