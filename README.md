@@ -90,7 +90,7 @@ no git binary needed in Docker builds; `railway up` tarballs a single-repo
 checkout, so path dependencies are impossible):
 
 ```
-cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.19.0.tar.gz   # or archive/<commit>.tar.gz
+cv-core @ https://github.com/court-vision/cv-core/archive/refs/tags/v0.20.0.tar.gz   # or archive/<commit>.tar.gz
 ```
 
 ## Releasing
