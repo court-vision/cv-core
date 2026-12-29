@@ -20,7 +20,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-import requests
+import requests  # noqa: TID251 a script run by hand, not part of the package
 
 from cv_core.nba_calendar import fantasy_day
 from cv_core.season_calendar import CALENDAR_DIR
