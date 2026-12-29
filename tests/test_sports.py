@@ -46,6 +46,14 @@ def test_basketball_is_what_espn_vocab_says():
     assert NBA.pro_teams[21] == "PHX"
 
 
+def test_a_basketball_date_of_another_season_reads_its_own(monkeypatch):
+    from cv_core import season
+    monkeypatch.setattr(season, "_season_source", lambda: "pinned")
+    today = date.today()
+    assert NBA.season_on(today) == "pinned"
+    assert NBA.season_on(date(2020, 12, 1)) == "2020-21"
+
+
 def test_a_league_from_before_there_was_a_second_sport_is_basketballs():
     assert sport_of(None) is sport_of(SimpleNamespace()) is sport_of(SimpleNamespace(sport=None)) is NBA
     assert sport_of(SimpleNamespace(sport="nfl")) is NFL

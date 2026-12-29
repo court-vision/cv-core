@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests  # noqa: TID251 a script run by hand, not part of the package
@@ -51,11 +51,17 @@ def build(payload: dict) -> tuple[dict, dict]:
                     "kickoff": kickoff,
                     "_date": g.get("date"),
                 }
+    # The day each week opens, from its first game; a week whose games have no dates yet counts from one that has
+    dated = {week: NFL.lineup_day(fantasy_day(datetime.fromtimestamp(
+                 min(g["_date"] for g in played.values() if g["_date"]) / 1000, timezone.utc)))
+             for week, played in games.items() if any(g["_date"] for g in played.values())}
+    if games and not dated:
+        raise SystemExit("ESPN has no dates for this season yet")
     schedule, per_day = {}, {}
     for week in sorted(games):
         played = sorted(games[week].values(), key=lambda g: (g["_date"] or 0, g["id"]))
-        first = min(g["_date"] for g in played if g["_date"])
-        opens = NFL.lineup_day(fantasy_day(datetime.fromtimestamp(first / 1000, timezone.utc))).strftime("%m/%d/%Y")
+        near = min(dated, key=lambda w: abs(w - week))
+        opens = (dated[near] + timedelta(weeks=week - near)).strftime("%m/%d/%Y")
         teams = sorted({g[side] for g in played for side in ("homeTeam", "awayTeam")})
         schedule[str(week)] = {"startDate": opens, "endDate": opens, "gameSpan": 1,
                                "games": {team: {"0": True} for team in teams}}

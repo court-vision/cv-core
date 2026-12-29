@@ -26,8 +26,9 @@ def _kind(slot_id: int) -> SlotKind:
 
 
 def _season_on(day: date) -> str:
-    """The season the service is in, which its settings may pin, for today; else the date's own."""
-    return _season.current_season()
+    """The season the service is in, which its settings may pin, for a date in today's; else the date's own."""
+    own = _season.season_for_date(day)
+    return _season.current_season() if own == _season.season_for_date(date.today()) else own
 
 
 NBA = Sport(

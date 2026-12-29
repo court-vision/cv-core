@@ -22,7 +22,8 @@ from cv_core.db.models.nfl.games import TO_COME
 from cv_core.db.models.provider_connections import ProviderConnection
 from cv_core.db.models.teams import Team
 from cv_core.db.models.users import User
-from cv_core.db.saved_teams import of_an_account
+from cv_core.db.saved_teams import of_an_account, plays
+from cv_core.sports import NBA, NFL
 from cv_core.sports.nfl import DEFENSE, defense_id
 
 
@@ -208,3 +209,15 @@ class TestSavedTeams:
         assert [t for (t,) in Team.select(Team.team_id).where(of_an_account()).tuples()] == [1, 2, 3]
         plugged.execute_sql("INSERT INTO usr.guests VALUES (20, 'x')")
         assert [t for (t,) in Team.select(Team.team_id).where(of_an_account()).tuples()] == [1, 3]
+
+    def test_a_job_can_ask_for_one_sports_teams(self, plugged):
+        plugged.execute_sql("CREATE TABLE usr.leagues (id INTEGER PRIMARY KEY, sport TEXT)")
+        plugged.execute_sql("CREATE TABLE usr.teams (team_id INTEGER PRIMARY KEY, league_id INTEGER, league_info TEXT)")
+        plugged.execute_sql("INSERT INTO usr.leagues VALUES (1, 'nba'), (2, 'nfl')")
+        for team in ((1, 1, "{}"), (2, 2, "{}"), (3, None, '{"league_id": 7}'), (4, None, '{"sport": "nfl"}'),
+                     (5, None, '{"sport": "nba"}')):       # 3 to 5: their league was never stored
+            plugged.execute_sql("INSERT INTO usr.teams VALUES (?, ?, ?)", team)
+
+        def of(sport):
+            return [t for (t,) in Team.select(Team.team_id).where(plays(sport)).order_by(Team.team_id).tuples()]
+        assert of(NBA) == [1, 3, 5] and of(NFL) == [2, 4]
