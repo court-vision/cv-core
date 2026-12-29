@@ -13,14 +13,17 @@ from peewee import DatabaseProxy, SqliteDatabase
 from cv_core import crypto
 from cv_core import db as shared
 from cv_core.db import credentials, models
+from cv_core.db.models import nfl
 from cv_core.db.models.guests import Guest
 from cv_core.db.models.nba.live_game_score_snapshots import LatestSnapshot
 from cv_core.db.models.nba.live_player_stats import LivePlayerStats
 from cv_core.db.models.nba.players import Player
+from cv_core.db.models.nfl.games import TO_COME
 from cv_core.db.models.provider_connections import ProviderConnection
 from cv_core.db.models.teams import Team
 from cv_core.db.models.users import User
 from cv_core.db.saved_teams import of_an_account
+from cv_core.sports.nfl import DEFENSE, defense_id
 
 
 def every_table() -> list[type[shared.BaseModel]]:
@@ -73,7 +76,25 @@ class TestThePlug:
     def test_each_table_is_declared_once(self):
         names = [(t._meta.schema, t._meta.table_name) for t in every_table()]
         assert len(names) == len(set(names))
-        assert {schema for schema, _ in names} == {"nba", "usr", "stats_s2"}
+        assert {schema for schema, _ in names} == {"nba", "nfl", "usr", "stats_s2"}
+
+
+@pytest.mark.unit
+class TestFootball:
+    def test_a_line_is_stored_by_the_keys_of_the_sport_and_read_back(self, plugged):
+        plugged.execute_sql("ATTACH DATABASE ':memory:' AS nfl")
+        for table in (nfl.PlayerWeek, nfl.WeekReport):
+            columns = ", ".join(f.column_name for f in table._meta.sorted_fields)
+            plugged.execute_sql(f"CREATE TABLE nfl.{table._meta.table_name} ({columns}, PRIMARY KEY (player_id, season, week))")
+            assert table._meta.primary_key.field_names == ("player_id", "season", "week")
+        defense = {"player_id": defense_id(12), "season": 2026, "week": 16, "team": "KC", "position": DEFENSE}
+        nfl.PlayerWeek.insert(**defense, opponent="DEN", game_id=1).execute()
+        assert nfl.PlayerWeek.select(nfl.PlayerWeek.player_id, nfl.PlayerWeek.final).tuples().get() == (-16012, False)
+        nfl.WeekReport.insert(**defense).execute()
+        assert nfl.WeekReport.select(nfl.WeekReport.espn_line, nfl.WeekReport.starter).tuples().get() == (None, None)
+
+    def test_the_status_a_game_starts_with(self):
+        assert nfl.Game().status == TO_COME
 
 
 @pytest.mark.unit

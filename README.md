@@ -67,8 +67,8 @@ Import a table from where it is: `from cv_core.db.models.nba.players import Play
 **A new table that both services use**
 
 1. Backend: a migration in `backend/migrations`.
-2. Here: the model in `cv_core/db/models/` (one of the `nba` schema in `nba/`, exported from its
-   `__init__.py`), its name in the list in `cv_core/db/models/__init__.py`, and a version bump.
+2. Here: the model in `cv_core/db/models/` (one of the `nba` or `nfl` schema in `nba/` or `nfl/`, exported
+   from its `__init__.py`), its name in the list in `cv_core/db/models/__init__.py`, and a version bump.
 3. Backend: pin the cv-core commit in the migration's pull request.
 4. Data-platform: pin the same commit in its own pull request.
 
