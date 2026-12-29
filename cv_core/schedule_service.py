@@ -201,36 +201,8 @@ def get_espn_matchup_dates(
     current_matchup_period: int,
     latest_scoring_period: Optional[int] = None,
 ) -> Optional[tuple[date, date]]:
-    """
-    Date range of an ESPN matchup period.
-
-    Primary: the league's `scheduleSettings.matchupPeriods` weekly ids indexed
-    into our calendar (they match when ESPN merges the All-Star weeks the way
-    the calendar does). Safety net: `status.latestScoringPeriod` is a DAY index,
-    so if that day falls outside the resolved range (or nothing resolved), the
-    calendar week containing that day wins and a warning is logged — the
-    current week stays right even if ESPN's numbering diverges from ours.
-    """
-    ids = espn_scoring_periods(matchup_period_map, current_matchup_period)
-    dates = get_dates_for_scoring_periods(ids)
-
-    if latest_scoring_period:
-        try:
-            today = date_for_espn_scoring_period(int(latest_scoring_period))
-        except (TypeError, ValueError, FileNotFoundError):
-            today = None
-        if today is not None and (dates is None or not (dates[0] <= today <= dates[1])):
-            week = get_current_matchup(today)
-            if week is not None:
-                log.warning(
-                    "espn_period_misaligned",
-                    matchup_period=current_matchup_period, scoring_periods=ids,
-                    latest_scoring_period=latest_scoring_period, day=str(today),
-                    resolved=[str(d) for d in dates] if dates else None,
-                    calendar_week=week["matchup_number"],
-                )
-                return (week["start_date"], week["end_date"])
-    return dates
+    """The first and last day of an ESPN matchup period (`season_calendar.Calendar.matchup_dates`)."""
+    return _cal.nba_calendar(_season(None)).matchup_dates(matchup_period_map, current_matchup_period, latest_scoring_period)
 
 
 # ---- team schedule helpers -------------------------------------------------

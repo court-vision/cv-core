@@ -27,7 +27,10 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Iterator, Literal, Optional
 
+from cv_core.logging import get_logger
 from cv_core.season import espn_year_for, short_key
+
+log = get_logger("schedule_service")
 
 CALENDAR_DIR = Path(__file__).parent / "calendars"
 CalendarKind = Literal["schedule", "matchupsPerDay"]
@@ -186,6 +189,43 @@ class Calendar:
             return None
         return (min(starts), max(ends))
 
+    def matchup_dates(self, matchup_periods: Optional[dict], matchup_period: int,
+                      latest_scoring_period: Optional[int] = None) -> Optional[tuple[date, date]]:
+        """
+        The first and last lineup day of an ESPN matchup period.
+
+        Primary: the league's `scheduleSettings.matchupPeriods` weekly ids indexed
+        into the calendar (they match when ESPN merges the All-Star weeks the way
+        the calendar does). Safety net: `status.latestScoringPeriod` is ESPN's
+        lineup day, so if that day falls outside the resolved range (or nothing
+        resolved), the calendar week containing it wins and a warning is logged:
+        the current week stays right even if ESPN's numbering diverges from ours.
+        """
+        ids = espn_scoring_periods(matchup_periods, matchup_period)
+        dates = self.dates_for_scoring_periods(ids)
+
+        if latest_scoring_period:
+            try:
+                today = self.day_of_scoring_period(int(latest_scoring_period))
+            except (TypeError, ValueError, FileNotFoundError):
+                today = None
+            if today is not None and (dates is None or not (dates[0] <= today <= dates[1])):
+                week = self.week_containing(today)
+                if week is not None:
+                    log.warning(
+                        "espn_period_misaligned",
+                        matchup_period=matchup_period, scoring_periods=ids,
+                        latest_scoring_period=latest_scoring_period, day=str(today),
+                        resolved=[str(d) for d in dates] if dates else None,
+                        calendar_week=week["matchup_number"],
+                    )
+                    return (week["start_date"], week["end_date"])
+        return dates
+
+    def lineup_days(self, first: date, last: date) -> list[date]:
+        """Every lineup day from `first` to `last`."""
+        return [first + timedelta(days=i) for i in range((last - first).days + 1)]
+
     # ---- season bounds -------------------------------------------------------
 
     def bounds(self) -> SeasonBounds:
@@ -235,6 +275,14 @@ class Calendar:
         team_games = week["games"].get(team_abbrev, {})
         return sorted(int(d) for d in team_games if int(d) >= current_day_index)
 
+    def games_between(self, team_abbrev: str, first: date, last: date) -> int:
+        """How many games a team plays from one lineup day to another."""
+        return sum(
+            week["start_date"] + timedelta(days=day) <= last
+            for week in self.iter_weeks() if week["start_date"] <= last and week["end_date"] >= first
+            for day in self.remaining_game_days(team_abbrev, max(first, week["start_date"]))
+        )
+
     def games_on_date(self, day: date) -> list[dict]:
         """Games on a date from the per-day file ([{homeTeam, awayTeam}]; [] if none)."""
         return self.games_by_date().get(day.strftime("%m/%d/%Y"), [])
@@ -254,6 +302,9 @@ class WeeklyCalendar(Calendar):
         if week is not None:
             return week["start_date"]
         return self.bounds().opening_night + timedelta(weeks=int(period_id) - 1)
+
+    def lineup_days(self, first: date, last: date) -> list[date]:
+        return [week["start_date"] for week in self.iter_weeks() if first <= week["start_date"] <= last]
 
 
 def reset_cache() -> None:
