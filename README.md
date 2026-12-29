@@ -87,6 +87,7 @@ The backend's integration tests check every model here against the database its 
 **Which schema.** Its name says who writes it: `nba` for the NBA's facts and `league` for facts about fantasy leagues (the
 data platform), `usr` for people, their teams and what was done for them (the backend), `ops` for what we measure (moxie).
 A new table has its rights by itself. A write from the other side is refused by Postgres, so ask the service it belongs to.
+The few that still cross, such as a renewed Yahoo sign-in, are in the backend's migration 0102, each with its reason.
 
 ## Consuming
 
