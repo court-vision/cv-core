@@ -1,6 +1,6 @@
 """
-usr.move_outcomes — the move ledger: every add and drop a team made, read off
-the day-to-day differences in usr.lineup_snapshots, and what it earned in the
+league.move_outcomes — the move ledger: every add and drop a team made, read off
+the day-to-day differences in league.lineup_snapshots, and what it earned in the
 box scores afterwards, scored with the league's own scoring (migration 0041).
 
 Keyed by the provider's ids like the snapshots, so a rival's moves are rows
@@ -58,4 +58,4 @@ class MoveOutcome(BaseModel):
 
     class Meta:
         table_name = "move_outcomes"
-        schema = "usr"
+        schema = "league"

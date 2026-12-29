@@ -1,5 +1,5 @@
 """
-usr.league_copies / usr.league_copy_days — our one live copy of each fantasy league (Backboard row
+league.league_copies / league.league_copy_days — our one live copy of each fantasy league (Backboard row
 `next-infra-project`): ESPN's own answer about it, as last read, with a version that goes up whenever
 something in it has changed.
 
@@ -48,7 +48,7 @@ class LeagueCopy(BaseModel):
 
     class Meta:
         table_name = "league_copies"
-        schema = "usr"
+        schema = "league"
 
     def __repr__(self):
         return f"<LeagueCopy(league={self.league_id}, version={self.version}, period={self.scoring_period_id})>"
@@ -67,7 +67,7 @@ class LeagueCopyDay(BaseModel):
 
     class Meta:
         table_name = "league_copy_days"
-        schema = "usr"
+        schema = "league"
         primary_key = CompositeKey("league", "scoring_period_id")
 
     def __repr__(self):

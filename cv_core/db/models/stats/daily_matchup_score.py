@@ -58,7 +58,7 @@ class DailyMatchupScore(BaseModel):
 
     class Meta:
         table_name = "daily_matchup_scores"
-        schema = "stats_s2"
+        schema = "league"
         primary_key = False
         indexes = (
             (("team_id", "matchup_period", "date"), True),  # Composite unique

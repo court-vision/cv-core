@@ -73,7 +73,7 @@ class TestThePlug:
     def test_each_table_is_declared_once(self):
         names = [(t._meta.schema, t._meta.table_name) for t in every_table()]
         assert len(names) == len(set(names))
-        assert {schema for schema, _ in names} == {"nba", "usr", "stats_s2"}
+        assert {schema for schema, _ in names} == {"nba", "usr", "league"}
 
 
 @pytest.mark.unit
