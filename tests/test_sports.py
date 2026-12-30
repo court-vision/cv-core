@@ -1,5 +1,6 @@
 """The sports: what each one declares, football's week as one lineup day, and what a league pays."""
 
+from collections import Counter
 from datetime import date, datetime
 from types import SimpleNamespace
 
@@ -8,9 +9,11 @@ import pytest
 from cv_core import espn_vocab
 from cv_core.league_scoring import resolve_league_scoring
 from cv_core.nba_calendar import EASTERN
-from cv_core.sports import NBA, NFL, SPORTS, by_espn_game, get_sport, sport_of
+from cv_core.scoring_vocab import rate_of
+from cv_core.season_calendar import parse_date
+from cv_core.sports import MLB, NBA, NFL, SPORTS, by_espn_game, get_sport, sport_of
 from cv_core.sports.nfl import defense_id
-from cv_core.sports.scoring import read_points
+from cv_core.sports.scoring import category_totals, rate_parts, read_points
 from cv_core.sports.table import table
 
 pytestmark = pytest.mark.unit
@@ -31,6 +34,18 @@ class TestEverySport:
         assert set(sport.default_weights) <= set(sport.stats)
         for position, weights in sport.default_position_weights.items():
             assert position in sport.positions.values() and set(weights) <= set(sport.stats)
+
+    def test_its_rates_are_worked_out_from_counts_of_its_own(self, sport):
+        for stat in sport.stats.values():
+            ratios = stat.ratios(sport.stats)
+            assert bool(ratios) == stat.is_rate, stat.key
+            for part in (key for r in ratios for key in (r.numerator, r.denominator)):
+                assert not sport.stats[part].is_rate
+        assert set(sport.default_categories) <= set(sport.stats)
+
+    def test_a_count_made_of_others_is_made_of_ones_espn_has(self, sport):
+        for stat, ids in sport.espn_line_parts.items():
+            assert stat in sport.stats and set(ids) <= set(sport.espn_stats)
 
     def test_a_scoring_period_and_its_lineup_day_name_each_other(self, sport):
         calendar = sport.calendar("2026-27" if sport is NBA else "2026")
@@ -57,7 +72,7 @@ def test_a_basketball_date_of_another_season_reads_its_own(monkeypatch):
 def test_a_league_from_before_there_was_a_second_sport_is_basketballs():
     assert sport_of(None) is sport_of(SimpleNamespace()) is sport_of(SimpleNamespace(sport=None)) is NBA
     assert sport_of(SimpleNamespace(sport="nfl")) is NFL
-    assert by_espn_game("ffl") is NFL and by_espn_game("flb") is None
+    assert by_espn_game("ffl") is NFL and by_espn_game("fhl") is None
     with pytest.raises(KeyError):
         get_sport("curling")
 
@@ -91,6 +106,67 @@ class TestFootballsWeek:
         assert NFL.calendar("2026").espn_year == 2026
 
 
+class TestBaseball:
+    # one team's week as ESPN sent it, by statId; it leaves out total bases, which it makes SLG from
+    WEEK = {"0": 338, "1": 68, "2": 0.20118343, "3": 19, "4": 3, "5": 4, "6": 26, "9": 0.31065089, "10": 35,
+            "34": 233, "35": 336, "37": 79, "39": 27, "41": 1.36480687, "45": 40, "47": 4.63519313, "48": 80,
+            "82": 2.96296296}
+
+    @pytest.mark.parametrize("key", ["avg", "slg", "whip", "era", "kbb"])
+    def test_a_teams_rates_come_out_as_espns(self, key):
+        stat = MLB.stats[key]
+        assert rate_of(MLB.espn_line(self.WEEK), stat.ratios(MLB.stats)) == pytest.approx(self.WEEK[str(stat.espn_id)])
+
+    def test_ops_is_two_rates_added_up(self):
+        ops = MLB.stats["ops"].ratios(MLB.stats)
+        assert [(r.numerator, r.denominator) for r in ops] == [("on_base", "on_base_pa"), ("tb", "ab")]
+        # 2 for 4 with a homer, and a walk: .600 on base and 1.250 a bat
+        assert rate_of(MLB.espn_line({"0": 4, "1": 2, "5": 1, "10": 1}), ops) == pytest.approx(0.6 + 5 / 4)
+
+    def test_a_rate_with_nothing_to_divide_by_is_none(self):
+        era = MLB.stats["era"].ratios(MLB.stats)
+        assert rate_of({}, era) is rate_of({"er": 3.0, "outs": 0.0}, era) is None
+        assert rate_of({"outs": 9.0}, era) == 0.0
+        assert rate_of({"pts": 20.0}, NBA.stats["pts"].ratios(NBA.stats)) is None
+        # ESPN's own word for it isn't a number of a line's
+        assert MLB.espn_line({"45": 2, "34": 0, "47": "Infinity"}) == {"er": 2.0}
+
+    def test_a_teams_week_in_a_category_matchup(self):
+        week = {i: {"score": v, "result": None} for i, v in self.WEEK.items()}
+        totals = category_totals(MLB, week)
+        assert (totals["era"], totals["hr"]) == (self.WEEK["47"], 4)
+        assert (totals["tb"], totals["p_wh"], totals["outs"]) == (68 + 19 + 2 * 3 + 3 * 4, 79 + 27, 233)
+        # who was hit by a pitch it didn't say, so nothing that counts them is made up
+        assert not {"on_base", "obp", "ops"} & set(totals)
+
+    def test_a_rate_espn_leaves_out_is_made_and_an_infinite_one_is_not(self):
+        totals = category_totals(MLB, {"0": 20, "1": 5, "34": 0, "45": 0, "47": {"score": "Infinity"}, "junk": 1})
+        assert totals["avg"] == 0.25 and "era" not in totals
+        assert category_totals(MLB, {"0": 0, "1": 0})["avg"] == 0.0
+        assert category_totals(MLB, None) == {}
+
+    def test_a_hitter_and_a_pitcher_who_strike_out_are_two_things(self):
+        read = read_points(MLB, [{"statId": 27, "points": -1.0}, {"statId": 48, "points": 1.0}])
+        assert read.weights == {"so": -1.0, "k": 1.0}
+
+    def test_its_matchups_are_espns(self):
+        # the days of each matchup of a league of 2026, from what its teams scored on each
+        calendar = MLB.calendar("2026")
+        spans = [(calendar.scoring_period(w["start_date"]), calendar.scoring_period(w["end_date"]))
+                 for w in calendar.iter_weeks()]
+        assert spans[:2] == [(1, 12), (13, 19)] and len(spans) == 25
+        assert spans[14] == (104, 117)                          # the All-Star Game's, two weeks long
+        assert all(b == a + 6 for a, b in (*spans[1:14], *spans[15:])) and spans[-1][1] == 187
+
+    def test_two_games_on_a_day_are_one_lineup_day(self):
+        calendar = MLB.calendar("2026")
+        twice = [(day, team) for day, games in calendar.games_by_date().items()
+                 for team, n in Counter(g[k] for g in games for k in ("homeTeam", "awayTeam")).items() if n == 2]
+        assert len(twice) == 50
+        day = parse_date(twice[0][0])
+        assert calendar.lineup_days(day, day) == [day] and calendar.games_between(twice[0][1], day, day) == 1
+
+
 class TestWhatALeaguePays:
     def test_a_defense_is_paid_its_own(self):
         read = read_points(NFL, [
@@ -117,6 +193,12 @@ class TestWhatALeaguePays:
     def test_what_nothing_prices_is_named_only_when_it_pays(self):
         read = read_points(NFL, [{"statId": 161, "points": 10.0}, {"statId": 162, "points": 0.0}])
         assert read.unsupported == [161] and not read.weights
+
+    def test_basketballs_side_of_a_category_matchup(self):
+        side = {"13": {"score": 40}, "14": {"score": 90}, "3": {"score": 24.0}, "11": {"score": 10}, "0": {"score": None}}
+        assert category_totals(NBA, side) == {
+            "pts": 0.0, "ast": 24.0, "tov": 10.0, "fgm": 40.0, "fga": 90.0, "fg_pct": 0.4444, "ato": 2.4}
+        assert rate_parts(NBA) == ("fgm", "fga", "ftm", "fta", "fg3m", "fg3a", "ast", "tov")
 
     def test_basketball_pays_everybody_alike(self):
         read = read_points(NBA, [{"statId": 0, "points": 1.0, "pointsOverrides": {"5": 2.0}}, {"statId": 19, "points": 3.0}])

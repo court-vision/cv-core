@@ -14,7 +14,7 @@ from cv_core.espn_vocab import (
     PRO_TEAM_MAP,
     TEAM_ABBREV_CORRECTIONS,
 )
-from cv_core.scoring_vocab import DEFAULT_POINT_WEIGHTS, ESPN_ID_TO_KEY, STATS
+from cv_core.scoring_vocab import DEFAULT_CATEGORIES, DEFAULT_POINT_WEIGHTS, ESPN_ID_TO_KEY, STATS
 from cv_core.season_calendar import nba_calendar
 from cv_core.sports.base import Slot, SlotKind, Sport
 
@@ -47,5 +47,5 @@ NBA = Sport(
     season_on=_season_on,
     season_of_year=lambda year: _season.season_from_year(year - 1),
     calendar_for=nba_calendar,
-    has_categories=True,
+    default_categories=tuple(DEFAULT_CATEGORIES),
 )

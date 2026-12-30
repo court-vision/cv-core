@@ -7,7 +7,19 @@ same language. Rate stats are defined by their numerator/denominator so they are
 always recomputed from makes and attempts, never averaged.
 """
 
+from __future__ import annotations
+
+from collections.abc import Mapping
 from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Ratio:
+    """One count over another, or a rate's part of one: `per` times the numerator over the denominator."""
+
+    numerator: str
+    denominator: str
+    per: float = 1.0
 
 
 @dataclass(frozen=True)
@@ -20,6 +32,27 @@ class StatDef:
     denominator: str | None = None
     espn_id: int | None = None
     yahoo_id: int | None = None
+    #: What the ratio is counted per: an ERA is the earned runs of 27 outs.
+    per: float = 1.0
+    #: A rate that is other rates added up has no parts of its own: OPS is ("obp", "slg").
+    sum_of: tuple[str, ...] = ()
+
+    def ratios(self, stats: Mapping[str, StatDef]) -> tuple[Ratio, ...]:
+        """The ratios that add up to this rate: one for most, none for a count. `stats` is the
+        vocabulary the stat is in."""
+        if self.sum_of:
+            return tuple(ratio for key in self.sum_of for ratio in stats[key].ratios(stats))
+        if not self.is_rate or self.numerator is None or self.denominator is None:
+            return ()
+        return (Ratio(self.numerator, self.denominator, self.per),)
+
+
+def rate_of(line: Mapping[str, float], ratios: tuple[Ratio, ...]) -> float | None:
+    """A rate worked out from the counts of a line. None while any of its ratios has nothing to divide
+    by: no at bats is no batting average, and no innings is no ERA."""
+    if not ratios or any(not line.get(r.denominator) for r in ratios):
+        return None
+    return sum(r.per * (line.get(r.numerator) or 0.0) / line[r.denominator] for r in ratios)
 
 
 STATS: dict[str, StatDef] = {
@@ -70,8 +103,3 @@ DEFAULT_POINT_WEIGHTS: dict[str, float] = {
 
 # Standard 9-cat head-to-head categories, in conventional display order.
 DEFAULT_CATEGORIES: list[str] = ["fg_pct", "ft_pct", "fg3m", "pts", "reb", "ast", "stl", "blk", "tov"]
-
-
-def label_for(key: str) -> str:
-    d = STATS.get(key)
-    return d.label if d else key.upper()

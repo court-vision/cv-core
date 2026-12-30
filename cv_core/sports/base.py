@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from math import isfinite
 from typing import Literal
 
 from cv_core.nba_calendar import fantasy_day
@@ -17,7 +18,7 @@ from cv_core.season_calendar import Calendar
 
 SlotKind = Literal["start", "bench", "ir", "other"]
 LineupPeriod = Literal["day", "week"]
-SportKey = Literal["nba", "nfl"]
+SportKey = Literal["nba", "nfl", "mlb"]
 
 ESPN_FANTASY = "https://lm-api-reads.fantasy.espn.com/apis/v3/games/{}/seasons/{}"
 
@@ -56,12 +57,18 @@ class Sport:
     season_of_year: Callable[[int], str]                # ESPN's seasonId -> the season
     calendar_for: Callable[[str], Calendar]             # a season's calendar
     default_position_weights: Mapping[str, Mapping[str, float]] = field(default_factory=dict)
-    #: Stats of a player's line that ESPN counts in parts: the stat -> its statIds.
+    #: Stats of a player's line that ESPN counts in parts: the stat -> its statIds, added up. One said twice
+    #: counts twice.
     espn_line_parts: Mapping[str, tuple[int, ...]] = field(default_factory=dict)
     #: A league may pay one position more or less than the others for a stat.
     pays_by_position: bool = False
-    #: Leagues of this sport can be won on categories.
-    has_categories: bool = False
+    #: The categories of a league that hasn't said its own, in display order; none where leagues of
+    #: this sport can't be won on categories.
+    default_categories: tuple[str, ...] = ()
+
+    @property
+    def has_categories(self) -> bool:
+        return bool(self.default_categories)
 
     # ---- slots ---------------------------------------------------------------
 
@@ -97,12 +104,12 @@ class Sport:
 
     def espn_line(self, stats: Mapping[str, float]) -> dict[str, float]:
         """A player's line by our stat keys, from the `stats` ESPN sends of a game or a week (by its statId).
-        Only what he has some of."""
+        Only what he has some of: a rate with nothing to divide by, which ESPN sends as "Infinity", isn't."""
         line: dict[str, float] = {}
         for key, stat in self.stats.items():
             ids = self.espn_line_parts.get(key) or (() if stat.espn_id is None else (stat.espn_id,))
             total = sum(float(stats.get(str(i)) or 0) for i in ids)
-            if total:
+            if total and isfinite(total):
                 line[key] = total
         return line
 
