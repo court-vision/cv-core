@@ -45,8 +45,7 @@ the other, so nothing checks that copies agree.
 - **Migrations.** The schema is the backend's (`backend/migrations`); a model here describes it.
 - **The connection.** `db/base.py` is each service's own: pool sizes, timeouts and which threads hold
   a connection are different (`run_db` in the backend, `run_in_db_thread` in data-platform).
-- **Extractors** live in data-platform; the backend keeps only the two live calls of its `nba_api`
-  client.
+- **Extractors** live in data-platform, the only service that reads the NBA.
 - **`settings`, `health`, `middleware`** are deliberately different per service.
 - **Messages between services** — their shapes live in the code of the service that serves them,
   and the type registry (`court-vision/typestry`) generates the other side's types.
