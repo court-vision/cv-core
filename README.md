@@ -29,6 +29,7 @@ the other, so nothing checks that copies agree.
 | `cv_core.transformers` | `calculate_fantasy_points` (the weight table folded over a box score — the one copy), `normalize_name` (a player's name as we compare it, without case or accents: what `nba.players.name_normalized` holds), `minutes_to_int` |
 | `cv_core.espn_vocab` | ESPN's lineup slots, team codes (`normalize_nba_abbrev`), stat ids, injury sets (`OUT_STATUSES`, `IR_STATUSES`, `MAY_SIT_STATUSES`, `ESPN_INJURY_STATUSES`), an injury report's status in ESPN's words (`report_status`), scoring types, whose team a league payload's team is (`find_espn_team`, `normalize_swid`), and the JSON walkers |
 | `cv_core.season_calendar` | The fantasy-week calendar: the generated `schedule{yy}-{yy}.json` and `matchupsPerDay{yy}-{yy}.json` files as package data (`cv_core/calendars/`), and the week and season math over them (`iter_weeks`, `week_containing`, `season_bounds`, `season_day`, ...). Backend's `scripts/build_season_calendar.py` writes the files here, so a regenerated calendar is one cv-core release |
+| `cv_core.sports` | The sports a league can play: `sport_of(league)` answers a `Sport` (its slots, positions, pro teams, stats, default scoring, ESPN's code, its season's calendar and the day a lineup is filed under). `sports/scoring.py` reads what an ESPN league pays into a sport's stats; `python -m cv_core.sports` prints them all as JSON for the features service. Football's calendar files are written by `scripts/build_nfl_calendar.py` |
 | `cv_core.schedule_service` | The same calendar for the season the service is in and today's fantasy day (`get_current_matchup`, `get_season_bounds`, `get_nba_today`, ...) |
 | `cv_core.availability` | What an availability verdict (nba.player_availability) says about the chance a player plays his next game: `NEXT_GAME_CHANCE` (out 0, doubtful 0.05, questionable 0.15, ESPN's day-to-day 0.5, probable 0.9, set by hand), `capped`, and `verdict_game`/`game_caps` (which game a standing verdict speaks for). The backend applies it where it reads the live prices |
 | `cv_core.alert_channels` | The kinds of alert a user picks a way for (`KINDS`) and the ways (off, email, push, both). `check_channels` for writes, `parse_channels` for stored values, and `channel_for`: the way one alert would go (the team's pick for the kind, else the account's, else the account's one `delivery` choice, else email), for a job that asks before it does work nobody would hear of |
@@ -67,8 +68,8 @@ Import a table from where it is: `from cv_core.db.models.nba.players import Play
 **A new table that both services use**
 
 1. Backend: a migration in `backend/migrations`.
-2. Here: the model in `cv_core/db/models/` (one of the `nba` schema in `nba/`, exported from its
-   `__init__.py`), its name in the list in `cv_core/db/models/__init__.py`, and a version bump.
+2. Here: the model in `cv_core/db/models/` (one of the `nba` or `nfl` schema in `nba/` or `nfl/`, exported
+   from its `__init__.py`), its name in the list in `cv_core/db/models/__init__.py`, and a version bump.
 3. Backend: pin the cv-core commit in the migration's pull request.
 4. Data-platform: pin the same commit in its own pull request.
 
@@ -84,8 +85,9 @@ and live; then the migration that drops it.
 
 The backend's integration tests check every model here against the database its migrations make.
 
-**Which schema.** Its name says who writes it: `nba` for the NBA's facts and `league` for facts about fantasy leagues (the
-data platform), `usr` for people, their teams and what was done for them (the backend), `ops` for what we measure (moxie).
+**Which schema.** Its name says who writes it: `nba` for the NBA's facts, `nfl` for football's and `league` for facts about
+fantasy leagues (the data platform), `usr` for people, their teams and what was done for them (the backend), `ops` for what
+we measure (moxie).
 A new table has its rights by itself. A write from the other side is refused by Postgres, so ask the service it belongs to.
 The few that still cross, such as a renewed Yahoo sign-in, are in the backend's migration 0102, each with its reason.
 

@@ -1,8 +1,8 @@
 """
 A service works in the database as a role of its own, which may write its own tables and no others.
 
-    nba, league    the data platform writes     `data_platform`
-    usr            the backend writes           `backend`
+    nba, nfl, league    the data platform writes     `data_platform`
+    usr                 the backend writes           `backend`
 
 The backend's migration 0102 makes the roles and says what each may do. A service signs in as it always has and takes its
 role as the connection opens, which is one more option on it:

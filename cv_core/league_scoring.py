@@ -12,7 +12,8 @@ fields read are `scoring_type`, `categories`, `point_weights`,
 
 The rules, as the backend has always resolved them:
 
-- No league: points, on `DEFAULT_POINT_WEIGHTS`, not synced.
+- No league: points, on `DEFAULT_POINT_WEIGHTS`, not synced. A league that has no weights yet is on its
+  sport's (`cv_core.sports`).
 - A category league (`scoring_type == "categories"` with categories), synced or
   not: its categories, won `category_win_mode` (default `each_category`); its
   points proxy is the default weights. Stored categories only ever come from a
@@ -32,10 +33,11 @@ desks read it that way).
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Mapping, Optional
 
 from cv_core.scoring_vocab import DEFAULT_CATEGORIES, DEFAULT_POINT_WEIGHTS, STATS, label_for
+from cv_core.sports import sport_of
 
 EACH_CATEGORY = "each_category"
 
@@ -98,6 +100,8 @@ class LeagueScoring:
     point_weights: dict[str, float]                     # the league's for points leagues; the default otherwise
     categories: Optional[tuple[CategorySpec, ...]] = None
     win_mode: Optional[str] = None                      # each_category | most_categories | roto
+    # position -> stat -> points, where a position is paid its own (football's defenses)
+    position_weights: dict[str, dict[str, float]] = field(default_factory=dict)
 
     @property
     def is_categories(self) -> bool:
@@ -126,11 +130,25 @@ def league_categories(league: Any, roto: bool = False) -> Optional[tuple[tuple[C
 
 
 def league_weights(league: Any) -> dict[str, float]:
-    """The league's points weights, else the default."""
+    """The league's points weights, else its sport's default."""
     weights = getattr(league, "point_weights", None) if league is not None else None
     if weights:
         return dict(weights)
-    return dict(DEFAULT_POINT_WEIGHTS)
+    return dict(sport_of(league).default_weights)
+
+
+def league_position_weights(league: Any) -> dict[str, dict[str, float]]:
+    """What the league pays one position in place of `league_weights`; its sport's default until its
+    own scoring is known."""
+    if getattr(league, "point_weights", None):
+        own = getattr(league, "position_weights", None) or {}
+    else:
+        own = sport_of(league).default_position_weights
+    return {position: dict(weights) for position, weights in own.items()}
+
+
+def _points(league: Any, synced: bool) -> "LeagueScoring":
+    return LeagueScoring("points", synced, league_weights(league), position_weights=league_position_weights(league))
 
 
 def resolve_league_scoring(league: Any, preview: Optional[str] = None, roto: bool = False) -> LeagueScoring:
@@ -142,7 +160,7 @@ def resolve_league_scoring(league: Any, preview: Optional[str] = None, roto: boo
         cats, mode = own if own is not None else (default_categories(), EACH_CATEGORY)
         return LeagueScoring("categories", True, league_weights(league), cats, mode)
     if preview == "points":
-        return LeagueScoring("points", True, league_weights(league))
+        return _points(league, True)
 
     if league is None:
         return LeagueScoring("points", False, dict(DEFAULT_POINT_WEIGHTS))
@@ -151,4 +169,4 @@ def resolve_league_scoring(league: Any, preview: Optional[str] = None, roto: boo
     if own is not None:
         cats, mode = own
         return LeagueScoring("categories", synced, dict(DEFAULT_POINT_WEIGHTS), cats, mode)
-    return LeagueScoring("points", synced, league_weights(league))
+    return _points(league, synced)

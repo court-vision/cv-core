@@ -1,0 +1,1670 @@
+{
+ "09/08/2026": [
+  {
+   "id": 401872656,
+   "homeTeam": "SEA",
+   "awayTeam": "NE",
+   "kickoff": "2026-09-10T00:20:00Z"
+  },
+  {
+   "id": 401872657,
+   "homeTeam": "LAR",
+   "awayTeam": "SF",
+   "kickoff": "2026-09-11T00:35:00Z"
+  },
+  {
+   "id": 401872658,
+   "homeTeam": "PIT",
+   "awayTeam": "ATL",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872659,
+   "homeTeam": "IND",
+   "awayTeam": "BAL",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872660,
+   "homeTeam": "HOU",
+   "awayTeam": "BUF",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872661,
+   "homeTeam": "CAR",
+   "awayTeam": "CHI",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872922,
+   "homeTeam": "JAX",
+   "awayTeam": "CLE",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872923,
+   "homeTeam": "DET",
+   "awayTeam": "NO",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872924,
+   "homeTeam": "TEN",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872925,
+   "homeTeam": "CIN",
+   "awayTeam": "TB",
+   "kickoff": "2026-09-13T17:00:00Z"
+  },
+  {
+   "id": 401872926,
+   "homeTeam": "LAC",
+   "awayTeam": "ARI",
+   "kickoff": "2026-09-13T20:25:00Z"
+  },
+  {
+   "id": 401872927,
+   "homeTeam": "MIN",
+   "awayTeam": "GB",
+   "kickoff": "2026-09-13T20:25:00Z"
+  },
+  {
+   "id": 401872928,
+   "homeTeam": "LV",
+   "awayTeam": "MIA",
+   "kickoff": "2026-09-13T20:25:00Z"
+  },
+  {
+   "id": 401872929,
+   "homeTeam": "PHI",
+   "awayTeam": "WSH",
+   "kickoff": "2026-09-13T20:25:00Z"
+  },
+  {
+   "id": 401872930,
+   "homeTeam": "NYG",
+   "awayTeam": "DAL",
+   "kickoff": "2026-09-14T00:20:00Z"
+  },
+  {
+   "id": 401872931,
+   "homeTeam": "KC",
+   "awayTeam": "DEN",
+   "kickoff": "2026-09-15T00:15:00Z"
+  }
+ ],
+ "09/15/2026": [
+  {
+   "id": 401872932,
+   "homeTeam": "BUF",
+   "awayTeam": "DET",
+   "kickoff": "2026-09-18T00:15:00Z"
+  },
+  {
+   "id": 401872933,
+   "homeTeam": "ATL",
+   "awayTeam": "CAR",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872934,
+   "homeTeam": "HOU",
+   "awayTeam": "CIN",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872935,
+   "homeTeam": "TB",
+   "awayTeam": "CLE",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872936,
+   "homeTeam": "NYJ",
+   "awayTeam": "GB",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872937,
+   "homeTeam": "CHI",
+   "awayTeam": "MIN",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872938,
+   "homeTeam": "BAL",
+   "awayTeam": "NO",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872939,
+   "homeTeam": "TEN",
+   "awayTeam": "PHI",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872946,
+   "homeTeam": "NE",
+   "awayTeam": "PIT",
+   "kickoff": "2026-09-20T17:00:00Z"
+  },
+  {
+   "id": 401872940,
+   "homeTeam": "DEN",
+   "awayTeam": "JAX",
+   "kickoff": "2026-09-20T20:05:00Z"
+  },
+  {
+   "id": 401872941,
+   "homeTeam": "LAC",
+   "awayTeam": "LV",
+   "kickoff": "2026-09-20T20:05:00Z"
+  },
+  {
+   "id": 401872942,
+   "homeTeam": "SF",
+   "awayTeam": "MIA",
+   "kickoff": "2026-09-20T20:25:00Z"
+  },
+  {
+   "id": 401872943,
+   "homeTeam": "ARI",
+   "awayTeam": "SEA",
+   "kickoff": "2026-09-20T20:25:00Z"
+  },
+  {
+   "id": 401872944,
+   "homeTeam": "DAL",
+   "awayTeam": "WSH",
+   "kickoff": "2026-09-20T20:25:00Z"
+  },
+  {
+   "id": 401872945,
+   "homeTeam": "KC",
+   "awayTeam": "IND",
+   "kickoff": "2026-09-21T00:20:00Z"
+  },
+  {
+   "id": 401872947,
+   "homeTeam": "LAR",
+   "awayTeam": "NYG",
+   "kickoff": "2026-09-22T00:15:00Z"
+  }
+ ],
+ "09/22/2026": [
+  {
+   "id": 401872948,
+   "homeTeam": "GB",
+   "awayTeam": "ATL",
+   "kickoff": "2026-09-25T00:15:00Z"
+  },
+  {
+   "id": 401872949,
+   "homeTeam": "CLE",
+   "awayTeam": "CAR",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872950,
+   "homeTeam": "PIT",
+   "awayTeam": "CIN",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872951,
+   "homeTeam": "IND",
+   "awayTeam": "HOU",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872952,
+   "homeTeam": "MIA",
+   "awayTeam": "KC",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872953,
+   "homeTeam": "BUF",
+   "awayTeam": "LAC",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872954,
+   "homeTeam": "DET",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872955,
+   "homeTeam": "WSH",
+   "awayTeam": "SEA",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872956,
+   "homeTeam": "NYG",
+   "awayTeam": "TEN",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872957,
+   "homeTeam": "JAX",
+   "awayTeam": "NE",
+   "kickoff": "2026-09-27T17:00:00Z"
+  },
+  {
+   "id": 401872958,
+   "homeTeam": "SF",
+   "awayTeam": "ARI",
+   "kickoff": "2026-09-27T20:05:00Z"
+  },
+  {
+   "id": 401872959,
+   "homeTeam": "TB",
+   "awayTeam": "MIN",
+   "kickoff": "2026-09-27T20:05:00Z"
+  },
+  {
+   "id": 401872960,
+   "homeTeam": "DAL",
+   "awayTeam": "BAL",
+   "kickoff": "2026-09-27T20:25:00Z"
+  },
+  {
+   "id": 401872961,
+   "homeTeam": "NO",
+   "awayTeam": "LV",
+   "kickoff": "2026-09-27T20:25:00Z"
+  },
+  {
+   "id": 401872962,
+   "homeTeam": "DEN",
+   "awayTeam": "LAR",
+   "kickoff": "2026-09-28T00:20:00Z"
+  },
+  {
+   "id": 401872963,
+   "homeTeam": "CHI",
+   "awayTeam": "PHI",
+   "kickoff": "2026-09-29T00:15:00Z"
+  }
+ ],
+ "09/29/2026": [
+  {
+   "id": 401872964,
+   "homeTeam": "CLE",
+   "awayTeam": "PIT",
+   "kickoff": "2026-10-02T00:15:00Z"
+  },
+  {
+   "id": 401872965,
+   "homeTeam": "WSH",
+   "awayTeam": "IND",
+   "kickoff": "2026-10-04T13:30:00Z"
+  },
+  {
+   "id": 401872966,
+   "homeTeam": "NYG",
+   "awayTeam": "ARI",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872967,
+   "homeTeam": "HOU",
+   "awayTeam": "DAL",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872968,
+   "homeTeam": "TB",
+   "awayTeam": "GB",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872969,
+   "homeTeam": "CIN",
+   "awayTeam": "JAX",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872970,
+   "homeTeam": "PHI",
+   "awayTeam": "LAR",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872971,
+   "homeTeam": "BUF",
+   "awayTeam": "NE",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872972,
+   "homeTeam": "CHI",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872973,
+   "homeTeam": "BAL",
+   "awayTeam": "TEN",
+   "kickoff": "2026-10-04T17:00:00Z"
+  },
+  {
+   "id": 401872974,
+   "homeTeam": "MIN",
+   "awayTeam": "MIA",
+   "kickoff": "2026-10-04T20:05:00Z"
+  },
+  {
+   "id": 401872975,
+   "homeTeam": "SF",
+   "awayTeam": "DEN",
+   "kickoff": "2026-10-04T20:25:00Z"
+  },
+  {
+   "id": 401872976,
+   "homeTeam": "LV",
+   "awayTeam": "KC",
+   "kickoff": "2026-10-04T20:25:00Z"
+  },
+  {
+   "id": 401872977,
+   "homeTeam": "SEA",
+   "awayTeam": "LAC",
+   "kickoff": "2026-10-04T20:25:00Z"
+  },
+  {
+   "id": 401872978,
+   "homeTeam": "CAR",
+   "awayTeam": "DET",
+   "kickoff": "2026-10-05T00:20:00Z"
+  },
+  {
+   "id": 401872979,
+   "homeTeam": "NO",
+   "awayTeam": "ATL",
+   "kickoff": "2026-10-06T00:15:00Z"
+  }
+ ],
+ "10/06/2026": [
+  {
+   "id": 401872980,
+   "homeTeam": "DAL",
+   "awayTeam": "TB",
+   "kickoff": "2026-10-09T00:15:00Z"
+  },
+  {
+   "id": 401872981,
+   "homeTeam": "JAX",
+   "awayTeam": "PHI",
+   "kickoff": "2026-10-11T13:30:00Z"
+  },
+  {
+   "id": 401872982,
+   "homeTeam": "MIA",
+   "awayTeam": "CIN",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872983,
+   "homeTeam": "NYJ",
+   "awayTeam": "CLE",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872984,
+   "homeTeam": "TEN",
+   "awayTeam": "HOU",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872985,
+   "homeTeam": "PIT",
+   "awayTeam": "IND",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872986,
+   "homeTeam": "NE",
+   "awayTeam": "LV",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872987,
+   "homeTeam": "NO",
+   "awayTeam": "MIN",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872988,
+   "homeTeam": "WSH",
+   "awayTeam": "NYG",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872990,
+   "homeTeam": "GB",
+   "awayTeam": "CHI",
+   "kickoff": "2026-10-11T17:00:00Z"
+  },
+  {
+   "id": 401872989,
+   "homeTeam": "LAC",
+   "awayTeam": "DEN",
+   "kickoff": "2026-10-11T20:05:00Z"
+  },
+  {
+   "id": 401872991,
+   "homeTeam": "ARI",
+   "awayTeam": "DET",
+   "kickoff": "2026-10-11T20:25:00Z"
+  },
+  {
+   "id": 401872992,
+   "homeTeam": "SEA",
+   "awayTeam": "SF",
+   "kickoff": "2026-10-11T20:25:00Z"
+  },
+  {
+   "id": 401872993,
+   "homeTeam": "ATL",
+   "awayTeam": "BAL",
+   "kickoff": "2026-10-12T00:20:00Z"
+  },
+  {
+   "id": 401872994,
+   "homeTeam": "LAR",
+   "awayTeam": "BUF",
+   "kickoff": "2026-10-13T00:15:00Z"
+  }
+ ],
+ "10/13/2026": [
+  {
+   "id": 401872995,
+   "homeTeam": "DEN",
+   "awayTeam": "SEA",
+   "kickoff": "2026-10-16T00:15:00Z"
+  },
+  {
+   "id": 401872996,
+   "homeTeam": "JAX",
+   "awayTeam": "HOU",
+   "kickoff": "2026-10-18T13:30:00Z"
+  },
+  {
+   "id": 401872997,
+   "homeTeam": "CLE",
+   "awayTeam": "BAL",
+   "kickoff": "2026-10-18T17:00:00Z"
+  },
+  {
+   "id": 401872998,
+   "homeTeam": "PHI",
+   "awayTeam": "CAR",
+   "kickoff": "2026-10-18T17:00:00Z"
+  },
+  {
+   "id": 401872999,
+   "homeTeam": "ATL",
+   "awayTeam": "CHI",
+   "kickoff": "2026-10-18T17:00:00Z"
+  },
+  {
+   "id": 401873000,
+   "homeTeam": "NYG",
+   "awayTeam": "NO",
+   "kickoff": "2026-10-18T17:00:00Z"
+  },
+  {
+   "id": 401873001,
+   "homeTeam": "NE",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-10-18T17:00:00Z"
+  },
+  {
+   "id": 401873002,
+   "homeTeam": "TB",
+   "awayTeam": "PIT",
+   "kickoff": "2026-10-18T17:00:00Z"
+  },
+  {
+   "id": 401873003,
+   "homeTeam": "IND",
+   "awayTeam": "TEN",
+   "kickoff": "2026-10-18T17:00:00Z"
+  },
+  {
+   "id": 401873004,
+   "homeTeam": "LAR",
+   "awayTeam": "ARI",
+   "kickoff": "2026-10-18T20:05:00Z"
+  },
+  {
+   "id": 401873005,
+   "homeTeam": "LV",
+   "awayTeam": "BUF",
+   "kickoff": "2026-10-18T20:25:00Z"
+  },
+  {
+   "id": 401873006,
+   "homeTeam": "KC",
+   "awayTeam": "LAC",
+   "kickoff": "2026-10-18T20:25:00Z"
+  },
+  {
+   "id": 401873007,
+   "homeTeam": "GB",
+   "awayTeam": "DAL",
+   "kickoff": "2026-10-19T00:20:00Z"
+  },
+  {
+   "id": 401873008,
+   "homeTeam": "SF",
+   "awayTeam": "WSH",
+   "kickoff": "2026-10-20T00:15:00Z"
+  }
+ ],
+ "10/20/2026": [
+  {
+   "id": 401873010,
+   "homeTeam": "CHI",
+   "awayTeam": "NE",
+   "kickoff": "2026-10-23T00:15:00Z"
+  },
+  {
+   "id": 401873011,
+   "homeTeam": "NO",
+   "awayTeam": "PIT",
+   "kickoff": "2026-10-25T13:30:00Z"
+  },
+  {
+   "id": 401873012,
+   "homeTeam": "BAL",
+   "awayTeam": "CIN",
+   "kickoff": "2026-10-25T17:00:00Z"
+  },
+  {
+   "id": 401873013,
+   "homeTeam": "TEN",
+   "awayTeam": "CLE",
+   "kickoff": "2026-10-25T17:00:00Z"
+  },
+  {
+   "id": 401873014,
+   "homeTeam": "MIN",
+   "awayTeam": "IND",
+   "kickoff": "2026-10-25T17:00:00Z"
+  },
+  {
+   "id": 401873015,
+   "homeTeam": "NYJ",
+   "awayTeam": "MIA",
+   "kickoff": "2026-10-25T17:00:00Z"
+  },
+  {
+   "id": 401873016,
+   "homeTeam": "HOU",
+   "awayTeam": "NYG",
+   "kickoff": "2026-10-25T17:00:00Z"
+  },
+  {
+   "id": 401873017,
+   "homeTeam": "ATL",
+   "awayTeam": "SF",
+   "kickoff": "2026-10-25T17:00:00Z"
+  },
+  {
+   "id": 401873018,
+   "homeTeam": "CAR",
+   "awayTeam": "TB",
+   "kickoff": "2026-10-25T17:00:00Z"
+  },
+  {
+   "id": 401873019,
+   "homeTeam": "ARI",
+   "awayTeam": "DEN",
+   "kickoff": "2026-10-25T20:05:00Z"
+  },
+  {
+   "id": 401873020,
+   "homeTeam": "DET",
+   "awayTeam": "GB",
+   "kickoff": "2026-10-25T20:25:00Z"
+  },
+  {
+   "id": 401873021,
+   "homeTeam": "LV",
+   "awayTeam": "LAR",
+   "kickoff": "2026-10-25T20:25:00Z"
+  },
+  {
+   "id": 401873022,
+   "homeTeam": "SEA",
+   "awayTeam": "KC",
+   "kickoff": "2026-10-26T00:20:00Z"
+  },
+  {
+   "id": 401873009,
+   "homeTeam": "PHI",
+   "awayTeam": "DAL",
+   "kickoff": "2026-10-27T00:15:00Z"
+  }
+ ],
+ "10/27/2026": [
+  {
+   "id": 401873023,
+   "homeTeam": "GB",
+   "awayTeam": "CAR",
+   "kickoff": "2026-10-30T00:15:00Z"
+  },
+  {
+   "id": 401873024,
+   "homeTeam": "DAL",
+   "awayTeam": "ARI",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873025,
+   "homeTeam": "TB",
+   "awayTeam": "ATL",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873026,
+   "homeTeam": "BUF",
+   "awayTeam": "BAL",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873027,
+   "homeTeam": "PIT",
+   "awayTeam": "CLE",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873028,
+   "homeTeam": "JAX",
+   "awayTeam": "IND",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873029,
+   "homeTeam": "NYJ",
+   "awayTeam": "LV",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873030,
+   "homeTeam": "DET",
+   "awayTeam": "MIN",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873031,
+   "homeTeam": "CIN",
+   "awayTeam": "TEN",
+   "kickoff": "2026-11-01T18:00:00Z"
+  },
+  {
+   "id": 401873032,
+   "homeTeam": "LAR",
+   "awayTeam": "LAC",
+   "kickoff": "2026-11-01T21:05:00Z"
+  },
+  {
+   "id": 401873033,
+   "homeTeam": "DEN",
+   "awayTeam": "KC",
+   "kickoff": "2026-11-01T21:25:00Z"
+  },
+  {
+   "id": 401873034,
+   "homeTeam": "MIA",
+   "awayTeam": "NE",
+   "kickoff": "2026-11-01T21:25:00Z"
+  },
+  {
+   "id": 401873035,
+   "homeTeam": "WSH",
+   "awayTeam": "PHI",
+   "kickoff": "2026-11-02T01:20:00Z"
+  },
+  {
+   "id": 401873036,
+   "homeTeam": "SEA",
+   "awayTeam": "CHI",
+   "kickoff": "2026-11-03T01:15:00Z"
+  }
+ ],
+ "11/03/2026": [
+  {
+   "id": 401873037,
+   "homeTeam": "BAL",
+   "awayTeam": "JAX",
+   "kickoff": "2026-11-06T01:15:00Z"
+  },
+  {
+   "id": 401873038,
+   "homeTeam": "ATL",
+   "awayTeam": "CIN",
+   "kickoff": "2026-11-08T14:30:00Z"
+  },
+  {
+   "id": 401873039,
+   "homeTeam": "NO",
+   "awayTeam": "CLE",
+   "kickoff": "2026-11-08T18:00:00Z"
+  },
+  {
+   "id": 401873040,
+   "homeTeam": "IND",
+   "awayTeam": "DAL",
+   "kickoff": "2026-11-08T18:00:00Z"
+  },
+  {
+   "id": 401873041,
+   "homeTeam": "CAR",
+   "awayTeam": "DEN",
+   "kickoff": "2026-11-08T18:00:00Z"
+  },
+  {
+   "id": 401873042,
+   "homeTeam": "MIA",
+   "awayTeam": "DET",
+   "kickoff": "2026-11-08T18:00:00Z"
+  },
+  {
+   "id": 401873043,
+   "homeTeam": "WSH",
+   "awayTeam": "LAR",
+   "kickoff": "2026-11-08T18:00:00Z"
+  },
+  {
+   "id": 401873044,
+   "homeTeam": "PHI",
+   "awayTeam": "NYG",
+   "kickoff": "2026-11-08T18:00:00Z"
+  },
+  {
+   "id": 401873045,
+   "homeTeam": "KC",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-11-08T18:00:00Z"
+  },
+  {
+   "id": 401873046,
+   "homeTeam": "LAC",
+   "awayTeam": "HOU",
+   "kickoff": "2026-11-08T21:05:00Z"
+  },
+  {
+   "id": 401873047,
+   "homeTeam": "SF",
+   "awayTeam": "LV",
+   "kickoff": "2026-11-08T21:25:00Z"
+  },
+  {
+   "id": 401873048,
+   "homeTeam": "SEA",
+   "awayTeam": "ARI",
+   "kickoff": "2026-11-08T21:25:00Z"
+  },
+  {
+   "id": 401873049,
+   "homeTeam": "NE",
+   "awayTeam": "GB",
+   "kickoff": "2026-11-08T21:25:00Z"
+  },
+  {
+   "id": 401873050,
+   "homeTeam": "CHI",
+   "awayTeam": "TB",
+   "kickoff": "2026-11-09T01:20:00Z"
+  },
+  {
+   "id": 401873051,
+   "homeTeam": "MIN",
+   "awayTeam": "BUF",
+   "kickoff": "2026-11-10T01:15:00Z"
+  }
+ ],
+ "11/10/2026": [
+  {
+   "id": 401873052,
+   "homeTeam": "NYG",
+   "awayTeam": "WSH",
+   "kickoff": "2026-11-13T01:15:00Z"
+  },
+  {
+   "id": 401873053,
+   "homeTeam": "DET",
+   "awayTeam": "NE",
+   "kickoff": "2026-11-15T14:30:00Z"
+  },
+  {
+   "id": 401873054,
+   "homeTeam": "NYJ",
+   "awayTeam": "BUF",
+   "kickoff": "2026-11-15T18:00:00Z"
+  },
+  {
+   "id": 401873055,
+   "homeTeam": "NO",
+   "awayTeam": "CAR",
+   "kickoff": "2026-11-15T18:00:00Z"
+  },
+  {
+   "id": 401873056,
+   "homeTeam": "CLE",
+   "awayTeam": "HOU",
+   "kickoff": "2026-11-15T18:00:00Z"
+  },
+  {
+   "id": 401873057,
+   "homeTeam": "TEN",
+   "awayTeam": "JAX",
+   "kickoff": "2026-11-15T18:00:00Z"
+  },
+  {
+   "id": 401873058,
+   "homeTeam": "ATL",
+   "awayTeam": "KC",
+   "kickoff": "2026-11-15T18:00:00Z"
+  },
+  {
+   "id": 401873059,
+   "homeTeam": "IND",
+   "awayTeam": "MIA",
+   "kickoff": "2026-11-15T18:00:00Z"
+  },
+  {
+   "id": 401873060,
+   "homeTeam": "GB",
+   "awayTeam": "MIN",
+   "kickoff": "2026-11-15T18:00:00Z"
+  },
+  {
+   "id": 401873061,
+   "homeTeam": "ARI",
+   "awayTeam": "LAR",
+   "kickoff": "2026-11-15T21:05:00Z"
+  },
+  {
+   "id": 401873062,
+   "homeTeam": "LV",
+   "awayTeam": "SEA",
+   "kickoff": "2026-11-15T21:05:00Z"
+  },
+  {
+   "id": 401873063,
+   "homeTeam": "DAL",
+   "awayTeam": "SF",
+   "kickoff": "2026-11-15T21:25:00Z"
+  },
+  {
+   "id": 401873064,
+   "homeTeam": "CIN",
+   "awayTeam": "PIT",
+   "kickoff": "2026-11-16T01:20:00Z"
+  },
+  {
+   "id": 401873065,
+   "homeTeam": "BAL",
+   "awayTeam": "LAC",
+   "kickoff": "2026-11-17T01:15:00Z"
+  }
+ ],
+ "11/17/2026": [
+  {
+   "id": 401873066,
+   "homeTeam": "HOU",
+   "awayTeam": "IND",
+   "kickoff": "2026-11-20T01:15:00Z"
+  },
+  {
+   "id": 401873067,
+   "homeTeam": "KC",
+   "awayTeam": "ARI",
+   "kickoff": "2026-11-22T18:00:00Z"
+  },
+  {
+   "id": 401873068,
+   "homeTeam": "CAR",
+   "awayTeam": "BAL",
+   "kickoff": "2026-11-22T18:00:00Z"
+  },
+  {
+   "id": 401873070,
+   "homeTeam": "BUF",
+   "awayTeam": "MIA",
+   "kickoff": "2026-11-22T18:00:00Z"
+  },
+  {
+   "id": 401873071,
+   "homeTeam": "CHI",
+   "awayTeam": "NO",
+   "kickoff": "2026-11-22T18:00:00Z"
+  },
+  {
+   "id": 401873072,
+   "homeTeam": "DET",
+   "awayTeam": "TB",
+   "kickoff": "2026-11-22T18:00:00Z"
+  },
+  {
+   "id": 401873073,
+   "homeTeam": "DAL",
+   "awayTeam": "TEN",
+   "kickoff": "2026-11-22T18:00:00Z"
+  },
+  {
+   "id": 401873076,
+   "homeTeam": "PHI",
+   "awayTeam": "PIT",
+   "kickoff": "2026-11-22T18:00:00Z"
+  },
+  {
+   "id": 401873074,
+   "homeTeam": "LAC",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-11-22T21:05:00Z"
+  },
+  {
+   "id": 401873069,
+   "homeTeam": "NYG",
+   "awayTeam": "JAX",
+   "kickoff": "2026-11-22T21:25:00Z"
+  },
+  {
+   "id": 401873075,
+   "homeTeam": "DEN",
+   "awayTeam": "LV",
+   "kickoff": "2026-11-22T21:25:00Z"
+  },
+  {
+   "id": 401873077,
+   "homeTeam": "SF",
+   "awayTeam": "MIN",
+   "kickoff": "2026-11-23T01:20:00Z"
+  },
+  {
+   "id": 401873078,
+   "homeTeam": "WSH",
+   "awayTeam": "CIN",
+   "kickoff": "2026-11-24T01:15:00Z"
+  }
+ ],
+ "11/24/2026": [
+  {
+   "id": 401873079,
+   "homeTeam": "LAR",
+   "awayTeam": "GB",
+   "kickoff": "2026-11-26T01:00:00Z"
+  },
+  {
+   "id": 401873081,
+   "homeTeam": "DET",
+   "awayTeam": "CHI",
+   "kickoff": "2026-11-26T18:00:00Z"
+  },
+  {
+   "id": 401873080,
+   "homeTeam": "DAL",
+   "awayTeam": "PHI",
+   "kickoff": "2026-11-26T21:30:00Z"
+  },
+  {
+   "id": 401873082,
+   "homeTeam": "BUF",
+   "awayTeam": "KC",
+   "kickoff": "2026-11-27T01:20:00Z"
+  },
+  {
+   "id": 401873083,
+   "homeTeam": "PIT",
+   "awayTeam": "DEN",
+   "kickoff": "2026-11-27T20:00:00Z"
+  },
+  {
+   "id": 401873084,
+   "homeTeam": "MIN",
+   "awayTeam": "ATL",
+   "kickoff": "2026-11-29T18:00:00Z"
+  },
+  {
+   "id": 401873085,
+   "homeTeam": "HOU",
+   "awayTeam": "BAL",
+   "kickoff": "2026-11-29T18:00:00Z"
+  },
+  {
+   "id": 401873087,
+   "homeTeam": "CIN",
+   "awayTeam": "NO",
+   "kickoff": "2026-11-29T18:00:00Z"
+  },
+  {
+   "id": 401873088,
+   "homeTeam": "IND",
+   "awayTeam": "NYG",
+   "kickoff": "2026-11-29T18:00:00Z"
+  },
+  {
+   "id": 401873089,
+   "homeTeam": "MIA",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-11-29T18:00:00Z"
+  },
+  {
+   "id": 401873090,
+   "homeTeam": "JAX",
+   "awayTeam": "TEN",
+   "kickoff": "2026-11-29T18:00:00Z"
+  },
+  {
+   "id": 401873093,
+   "homeTeam": "LAC",
+   "awayTeam": "NE",
+   "kickoff": "2026-11-29T21:05:00Z"
+  },
+  {
+   "id": 401873091,
+   "homeTeam": "SF",
+   "awayTeam": "SEA",
+   "kickoff": "2026-11-29T21:25:00Z"
+  },
+  {
+   "id": 401873092,
+   "homeTeam": "ARI",
+   "awayTeam": "WSH",
+   "kickoff": "2026-11-29T21:25:00Z"
+  },
+  {
+   "id": 401873086,
+   "homeTeam": "CLE",
+   "awayTeam": "LV",
+   "kickoff": "2026-11-30T01:20:00Z"
+  },
+  {
+   "id": 401873094,
+   "homeTeam": "TB",
+   "awayTeam": "CAR",
+   "kickoff": "2026-12-01T01:15:00Z"
+  }
+ ],
+ "12/01/2026": [
+  {
+   "id": 401873096,
+   "homeTeam": "LAR",
+   "awayTeam": "KC",
+   "kickoff": "2026-12-04T01:15:00Z"
+  },
+  {
+   "id": 401873095,
+   "homeTeam": "NYG",
+   "awayTeam": "SF",
+   "kickoff": "2026-12-06T18:00:00Z"
+  },
+  {
+   "id": 401873097,
+   "homeTeam": "CLE",
+   "awayTeam": "CIN",
+   "kickoff": "2026-12-06T18:00:00Z"
+  },
+  {
+   "id": 401873098,
+   "homeTeam": "ATL",
+   "awayTeam": "DET",
+   "kickoff": "2026-12-06T18:00:00Z"
+  },
+  {
+   "id": 401873099,
+   "homeTeam": "NO",
+   "awayTeam": "GB",
+   "kickoff": "2026-12-06T18:00:00Z"
+  },
+  {
+   "id": 401873100,
+   "homeTeam": "CHI",
+   "awayTeam": "JAX",
+   "kickoff": "2026-12-06T18:00:00Z"
+  },
+  {
+   "id": 401873101,
+   "homeTeam": "TB",
+   "awayTeam": "LAC",
+   "kickoff": "2026-12-06T18:00:00Z"
+  },
+  {
+   "id": 401873102,
+   "homeTeam": "TEN",
+   "awayTeam": "WSH",
+   "kickoff": "2026-12-06T18:00:00Z"
+  },
+  {
+   "id": 401873103,
+   "homeTeam": "DEN",
+   "awayTeam": "MIA",
+   "kickoff": "2026-12-06T21:05:00Z"
+  },
+  {
+   "id": 401873104,
+   "homeTeam": "ARI",
+   "awayTeam": "PHI",
+   "kickoff": "2026-12-06T21:05:00Z"
+  },
+  {
+   "id": 401873105,
+   "homeTeam": "NE",
+   "awayTeam": "BUF",
+   "kickoff": "2026-12-06T21:25:00Z"
+  },
+  {
+   "id": 401873106,
+   "homeTeam": "MIN",
+   "awayTeam": "CAR",
+   "kickoff": "2026-12-06T21:25:00Z"
+  },
+  {
+   "id": 401873107,
+   "homeTeam": "PIT",
+   "awayTeam": "HOU",
+   "kickoff": "2026-12-07T01:20:00Z"
+  },
+  {
+   "id": 401873108,
+   "homeTeam": "SEA",
+   "awayTeam": "DAL",
+   "kickoff": "2026-12-08T01:15:00Z"
+  }
+ ],
+ "12/08/2026": [
+  {
+   "id": 401873109,
+   "homeTeam": "NE",
+   "awayTeam": "MIN",
+   "kickoff": "2026-12-11T01:15:00Z"
+  },
+  {
+   "id": 401873110,
+   "homeTeam": "CLE",
+   "awayTeam": "ATL",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873111,
+   "homeTeam": "MIA",
+   "awayTeam": "CHI",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873112,
+   "homeTeam": "NYJ",
+   "awayTeam": "DEN",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873113,
+   "homeTeam": "WSH",
+   "awayTeam": "HOU",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873114,
+   "homeTeam": "PHI",
+   "awayTeam": "IND",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873115,
+   "homeTeam": "CAR",
+   "awayTeam": "NO",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873116,
+   "homeTeam": "BAL",
+   "awayTeam": "TB",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873117,
+   "homeTeam": "DET",
+   "awayTeam": "TEN",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873119,
+   "homeTeam": "CIN",
+   "awayTeam": "KC",
+   "kickoff": "2026-12-13T18:00:00Z"
+  },
+  {
+   "id": 401873118,
+   "homeTeam": "LV",
+   "awayTeam": "LAC",
+   "kickoff": "2026-12-13T21:05:00Z"
+  },
+  {
+   "id": 401873120,
+   "homeTeam": "SF",
+   "awayTeam": "LAR",
+   "kickoff": "2026-12-13T21:25:00Z"
+  },
+  {
+   "id": 401873121,
+   "homeTeam": "SEA",
+   "awayTeam": "NYG",
+   "kickoff": "2026-12-13T21:25:00Z"
+  },
+  {
+   "id": 401873122,
+   "homeTeam": "GB",
+   "awayTeam": "BUF",
+   "kickoff": "2026-12-14T01:20:00Z"
+  },
+  {
+   "id": 401873123,
+   "homeTeam": "JAX",
+   "awayTeam": "PIT",
+   "kickoff": "2026-12-15T01:15:00Z"
+  }
+ ],
+ "12/15/2026": [
+  {
+   "id": 401873124,
+   "homeTeam": "LAC",
+   "awayTeam": "SF",
+   "kickoff": "2026-12-18T01:15:00Z"
+  },
+  {
+   "id": 401873125,
+   "homeTeam": "PHI",
+   "awayTeam": "SEA",
+   "kickoff": "2026-12-19T22:00:00Z"
+  },
+  {
+   "id": 401873126,
+   "homeTeam": "BUF",
+   "awayTeam": "CHI",
+   "kickoff": "2026-12-20T01:20:00Z"
+  },
+  {
+   "id": 401873127,
+   "homeTeam": "WSH",
+   "awayTeam": "ATL",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873128,
+   "homeTeam": "PIT",
+   "awayTeam": "BAL",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873129,
+   "homeTeam": "CAR",
+   "awayTeam": "CIN",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873130,
+   "homeTeam": "NYG",
+   "awayTeam": "CLE",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873131,
+   "homeTeam": "TEN",
+   "awayTeam": "IND",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873132,
+   "homeTeam": "HOU",
+   "awayTeam": "JAX",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873133,
+   "homeTeam": "GB",
+   "awayTeam": "MIA",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873134,
+   "homeTeam": "TB",
+   "awayTeam": "NO",
+   "kickoff": "2026-12-20T18:00:00Z"
+  },
+  {
+   "id": 401873135,
+   "homeTeam": "ARI",
+   "awayTeam": "NYJ",
+   "kickoff": "2026-12-20T21:05:00Z"
+  },
+  {
+   "id": 401873136,
+   "homeTeam": "LAR",
+   "awayTeam": "DAL",
+   "kickoff": "2026-12-20T21:25:00Z"
+  },
+  {
+   "id": 401873137,
+   "homeTeam": "LV",
+   "awayTeam": "DEN",
+   "kickoff": "2026-12-20T21:25:00Z"
+  },
+  {
+   "id": 401873138,
+   "homeTeam": "MIN",
+   "awayTeam": "DET",
+   "kickoff": "2026-12-21T01:20:00Z"
+  },
+  {
+   "id": 401873139,
+   "homeTeam": "KC",
+   "awayTeam": "NE",
+   "kickoff": "2026-12-22T01:15:00Z"
+  }
+ ],
+ "12/22/2026": [
+  {
+   "id": 401873140,
+   "homeTeam": "PHI",
+   "awayTeam": "HOU",
+   "kickoff": "2026-12-25T01:15:00Z"
+  },
+  {
+   "id": 401873141,
+   "homeTeam": "CHI",
+   "awayTeam": "GB",
+   "kickoff": "2026-12-25T18:00:00Z"
+  },
+  {
+   "id": 401873142,
+   "homeTeam": "DEN",
+   "awayTeam": "BUF",
+   "kickoff": "2026-12-25T21:30:00Z"
+  },
+  {
+   "id": 401873143,
+   "homeTeam": "SEA",
+   "awayTeam": "LAR",
+   "kickoff": "2026-12-26T01:15:00Z"
+  },
+  {
+   "id": 401873145,
+   "homeTeam": "IND",
+   "awayTeam": "CIN",
+   "kickoff": "2026-12-26T21:30:00Z"
+  },
+  {
+   "id": 401873147,
+   "homeTeam": "MIN",
+   "awayTeam": "WSH",
+   "kickoff": "2026-12-27T01:00:00Z"
+  },
+  {
+   "id": 401873144,
+   "homeTeam": "PIT",
+   "awayTeam": "CAR",
+   "kickoff": "2026-12-27T18:00:00Z"
+  },
+  {
+   "id": 401873146,
+   "homeTeam": "ATL",
+   "awayTeam": "TB",
+   "kickoff": "2026-12-27T18:00:00Z"
+  },
+  {
+   "id": 401873148,
+   "homeTeam": "NO",
+   "awayTeam": "ARI",
+   "kickoff": "2026-12-27T18:00:00Z"
+  },
+  {
+   "id": 401873149,
+   "homeTeam": "BAL",
+   "awayTeam": "CLE",
+   "kickoff": "2026-12-27T18:00:00Z"
+  },
+  {
+   "id": 401873150,
+   "homeTeam": "MIA",
+   "awayTeam": "LAC",
+   "kickoff": "2026-12-27T18:00:00Z"
+  },
+  {
+   "id": 401873151,
+   "homeTeam": "NYJ",
+   "awayTeam": "NE",
+   "kickoff": "2026-12-27T18:00:00Z"
+  },
+  {
+   "id": 401873152,
+   "homeTeam": "LV",
+   "awayTeam": "TEN",
+   "kickoff": "2026-12-27T21:05:00Z"
+  },
+  {
+   "id": 401873153,
+   "homeTeam": "KC",
+   "awayTeam": "SF",
+   "kickoff": "2026-12-27T21:25:00Z"
+  },
+  {
+   "id": 401873154,
+   "homeTeam": "DAL",
+   "awayTeam": "JAX",
+   "kickoff": "2026-12-28T01:20:00Z"
+  },
+  {
+   "id": 401873155,
+   "homeTeam": "DET",
+   "awayTeam": "NYG",
+   "kickoff": "2026-12-29T01:15:00Z"
+  }
+ ],
+ "12/29/2026": [
+  {
+   "id": 401873156,
+   "homeTeam": "CIN",
+   "awayTeam": "BAL",
+   "kickoff": "2027-01-01T01:15:00Z"
+  },
+  {
+   "id": 401873160,
+   "homeTeam": "JAX",
+   "awayTeam": "WSH",
+   "kickoff": "2027-01-02T21:30:00Z"
+  },
+  {
+   "id": 401873158,
+   "homeTeam": "LAC",
+   "awayTeam": "KC",
+   "kickoff": "2027-01-03T01:00:00Z"
+  },
+  {
+   "id": 401873159,
+   "homeTeam": "TB",
+   "awayTeam": "LAR",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873161,
+   "homeTeam": "MIA",
+   "awayTeam": "BUF",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873162,
+   "homeTeam": "CLE",
+   "awayTeam": "IND",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873163,
+   "homeTeam": "NYJ",
+   "awayTeam": "MIN",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873164,
+   "homeTeam": "ATL",
+   "awayTeam": "NO",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873165,
+   "homeTeam": "DAL",
+   "awayTeam": "NYG",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873166,
+   "homeTeam": "TEN",
+   "awayTeam": "PIT",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873167,
+   "homeTeam": "CAR",
+   "awayTeam": "SEA",
+   "kickoff": "2027-01-03T18:00:00Z"
+  },
+  {
+   "id": 401873168,
+   "homeTeam": "ARI",
+   "awayTeam": "LV",
+   "kickoff": "2027-01-03T21:05:00Z"
+  },
+  {
+   "id": 401873169,
+   "homeTeam": "CHI",
+   "awayTeam": "DET",
+   "kickoff": "2027-01-03T21:25:00Z"
+  },
+  {
+   "id": 401873170,
+   "homeTeam": "SF",
+   "awayTeam": "PHI",
+   "kickoff": "2027-01-03T21:25:00Z"
+  },
+  {
+   "id": 401873157,
+   "homeTeam": "NE",
+   "awayTeam": "DEN",
+   "kickoff": "2027-01-04T01:20:00Z"
+  },
+  {
+   "id": 401873171,
+   "homeTeam": "GB",
+   "awayTeam": "HOU",
+   "kickoff": "2027-01-05T01:15:00Z"
+  }
+ ],
+ "01/05/2027": [
+  {
+   "id": 401873172,
+   "homeTeam": "CAR",
+   "awayTeam": "ATL",
+   "kickoff": null
+  },
+  {
+   "id": 401873173,
+   "homeTeam": "MIN",
+   "awayTeam": "CHI",
+   "kickoff": null
+  },
+  {
+   "id": 401873174,
+   "homeTeam": "CIN",
+   "awayTeam": "CLE",
+   "kickoff": null
+  },
+  {
+   "id": 401873175,
+   "homeTeam": "WSH",
+   "awayTeam": "DAL",
+   "kickoff": null
+  },
+  {
+   "id": 401873176,
+   "homeTeam": "GB",
+   "awayTeam": "DET",
+   "kickoff": null
+  },
+  {
+   "id": 401873177,
+   "homeTeam": "IND",
+   "awayTeam": "JAX",
+   "kickoff": null
+  },
+  {
+   "id": 401873178,
+   "homeTeam": "KC",
+   "awayTeam": "LV",
+   "kickoff": null
+  },
+  {
+   "id": 401873179,
+   "homeTeam": "DEN",
+   "awayTeam": "LAC",
+   "kickoff": null
+  },
+  {
+   "id": 401873180,
+   "homeTeam": "NE",
+   "awayTeam": "MIA",
+   "kickoff": null
+  },
+  {
+   "id": 401873181,
+   "homeTeam": "BUF",
+   "awayTeam": "NYJ",
+   "kickoff": null
+  },
+  {
+   "id": 401873182,
+   "homeTeam": "NYG",
+   "awayTeam": "PHI",
+   "kickoff": null
+  },
+  {
+   "id": 401873183,
+   "homeTeam": "BAL",
+   "awayTeam": "PIT",
+   "kickoff": null
+  },
+  {
+   "id": 401873184,
+   "homeTeam": "ARI",
+   "awayTeam": "SF",
+   "kickoff": null
+  },
+  {
+   "id": 401873185,
+   "homeTeam": "LAR",
+   "awayTeam": "SEA",
+   "kickoff": null
+  },
+  {
+   "id": 401873186,
+   "homeTeam": "NO",
+   "awayTeam": "TB",
+   "kickoff": null
+  },
+  {
+   "id": 401873187,
+   "homeTeam": "HOU",
+   "awayTeam": "TEN",
+   "kickoff": null
+  }
+ ]
+}
