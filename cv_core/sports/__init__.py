@@ -4,7 +4,7 @@
     sport = sport_of(league)            # a usr.leagues row, or anything else with a `sport`
     sport.slot_names, sport.calendar(), sport.today()
 
-Adding one is a module beside `nba.py` and `nfl.py` and its line in `SPORTS`. Code that serves every
+Adding one is a module beside `nba.py`, `nfl.py` and `mlb.py` and its line in `SPORTS`. Code that serves every
 sport takes a `Sport` (or a league, and asks `sport_of`); code about one sport alone may read that
 sport's own modules. What has no sport is basketball's: every row was before there was a second one.
 """
@@ -14,12 +14,13 @@ from __future__ import annotations
 from typing import Any
 
 from cv_core.sports.base import BENCH, IR, LineupPeriod, Slot, SlotKind, Sport, SportKey
+from cv_core.sports.mlb import MLB
 from cv_core.sports.nba import NBA
 from cv_core.sports.nfl import NFL
 
-SPORTS: dict[str, Sport] = {s.key: s for s in (NBA, NFL)}
+SPORTS: dict[str, Sport] = {s.key: s for s in (NBA, NFL, MLB)}
 
-__all__ = ["BENCH", "IR", "NBA", "NFL", "SPORTS", "LineupPeriod", "Slot", "SlotKind", "Sport", "SportKey",
+__all__ = ["BENCH", "IR", "MLB", "NBA", "NFL", "SPORTS", "LineupPeriod", "Slot", "SlotKind", "Sport", "SportKey",
            "by_espn_game", "get_sport", "sport_of"]
 
 

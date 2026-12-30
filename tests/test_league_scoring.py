@@ -2,7 +2,8 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 
 from cv_core.league_scoring import CategorySpec, default_categories, resolve_league_scoring
-from cv_core.scoring_vocab import DEFAULT_POINT_WEIGHTS
+from cv_core.scoring_vocab import DEFAULT_POINT_WEIGHTS, Ratio
+from cv_core.sports import MLB, NFL
 
 SYNCED = datetime(2026, 10, 1, tzinfo=timezone.utc)
 CATS = [
@@ -68,6 +69,24 @@ def test_a_rate_category_knows_its_makes_and_attempts():
     fg = CategorySpec.for_key("fg_pct")
     assert (fg.numerator, fg.denominator, fg.is_rate) == ("fgm", "fga", True)
     assert CategorySpec.for_key("pts").numerator is None
+
+
+def test_a_category_is_one_of_its_leagues_sport():
+    stored = [{"key": "h", "label": "H"}, {"key": "era", "higher_is_better": False, "is_rate": True}]
+    s = resolve_league_scoring(league(sport="mlb", scoring_type="categories", categories=stored))
+    hits, era = s.categories
+    assert (hits.label, hits.sport, hits.ratios) == ("H", "mlb", ())
+    assert (era.label, era.ratios) == ("ERA", (Ratio("er", "outs", 27.0),))
+    assert s.point_weights == MLB.default_weights                                # the proxy is its sport's too
+    assert era.to_json() == {"key": "era", "label": "ERA", "higher_is_better": False, "is_rate": True}
+
+
+def test_a_preview_of_categories_is_the_sports_standard_ones():
+    s = resolve_league_scoring(league(sport="mlb", point_weights={"hr": 4.0}), "categories")
+    assert [c.key for c in s.categories] == list(MLB.default_categories)
+    # football isn't played on them
+    s = resolve_league_scoring(league(sport="nfl"), "categories")
+    assert (s.format, s.categories, s.point_weights) == ("points", None, NFL.default_weights)
 
 
 def test_a_pydantic_like_category_is_read_through_model_dump():
