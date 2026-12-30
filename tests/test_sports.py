@@ -13,7 +13,7 @@ from cv_core.scoring_vocab import rate_of
 from cv_core.season_calendar import parse_date
 from cv_core.sports import MLB, NBA, NFL, SPORTS, by_espn_game, get_sport, sport_of
 from cv_core.sports.nfl import defense_id
-from cv_core.sports.scoring import read_points
+from cv_core.sports.scoring import category_totals, rate_parts, read_points
 from cv_core.sports.table import table
 
 pytestmark = pytest.mark.unit
@@ -131,6 +131,20 @@ class TestBaseball:
         # ESPN's own word for it isn't a number of a line's
         assert MLB.espn_line({"45": 2, "34": 0, "47": "Infinity"}) == {"er": 2.0}
 
+    def test_a_teams_week_in_a_category_matchup(self):
+        week = {i: {"score": v, "result": None} for i, v in self.WEEK.items()}
+        totals = category_totals(MLB, week)
+        assert (totals["era"], totals["hr"]) == (self.WEEK["47"], 4)
+        assert (totals["tb"], totals["p_wh"], totals["outs"]) == (68 + 19 + 2 * 3 + 3 * 4, 79 + 27, 233)
+        # who was hit by a pitch it didn't say, so nothing that counts them is made up
+        assert not {"on_base", "obp", "ops"} & set(totals)
+
+    def test_a_rate_espn_leaves_out_is_made_and_an_infinite_one_is_not(self):
+        totals = category_totals(MLB, {"0": 20, "1": 5, "34": 0, "45": 0, "47": {"score": "Infinity"}, "junk": 1})
+        assert totals["avg"] == 0.25 and "era" not in totals
+        assert category_totals(MLB, {"0": 0, "1": 0})["avg"] == 0.0
+        assert category_totals(MLB, None) == {}
+
     def test_a_hitter_and_a_pitcher_who_strike_out_are_two_things(self):
         read = read_points(MLB, [{"statId": 27, "points": -1.0}, {"statId": 48, "points": 1.0}])
         assert read.weights == {"so": -1.0, "k": 1.0}
@@ -179,6 +193,12 @@ class TestWhatALeaguePays:
     def test_what_nothing_prices_is_named_only_when_it_pays(self):
         read = read_points(NFL, [{"statId": 161, "points": 10.0}, {"statId": 162, "points": 0.0}])
         assert read.unsupported == [161] and not read.weights
+
+    def test_basketballs_side_of_a_category_matchup(self):
+        side = {"13": {"score": 40}, "14": {"score": 90}, "3": {"score": 24.0}, "11": {"score": 10}, "0": {"score": None}}
+        assert category_totals(NBA, side) == {
+            "pts": 0.0, "ast": 24.0, "tov": 10.0, "fgm": 40.0, "fga": 90.0, "fg_pct": 0.4444, "ato": 2.4}
+        assert rate_parts(NBA) == ("fgm", "fga", "ftm", "fta", "fg3m", "fg3a", "ast", "tov")
 
     def test_basketball_pays_everybody_alike(self):
         read = read_points(NBA, [{"statId": 0, "points": 1.0, "pointsOverrides": {"5": 2.0}}, {"statId": 19, "points": 3.0}])

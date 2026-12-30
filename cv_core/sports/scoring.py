@@ -1,11 +1,13 @@
-"""What a league pays, read off ESPN's scoring items into a sport's own stats."""
+"""What a league pays, and where a category matchup stands, read off ESPN into a sport's own stats."""
 
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from math import isfinite
 from typing import Any
 
+from cv_core.scoring_vocab import rate_of
 from cv_core.sports.base import Sport
 
 
@@ -69,3 +71,41 @@ def _by_position(sport: Sport, overrides: Mapping[str, Any] | None) -> dict[str,
 def _tidy(x: float) -> float:
     """Without the dust of adding shares up: 6 x 0.45 + 6 x 0.55 is 6."""
     return round(x, 6)
+
+
+def rate_parts(sport: Sport) -> tuple[str, ...]:
+    """The counts that a sport's rates are worked out from, once each: basketball's makes and attempts."""
+    ratios = (r for stat in sport.stats.values() for r in stat.ratios(sport.stats))
+    return tuple(dict.fromkeys(part for r in ratios for part in (r.numerator, r.denominator)))
+
+
+def category_totals(sport: Sport, score_by_stat: Mapping[Any, Any] | None) -> dict[str, float]:
+    """A side's totals in a category matchup by our stat keys, from ESPN's `cumulativeScore.scoreByStat`.
+
+    Every stat ESPN sent, those it counts in parts when it sent each part, and the rates it left out that
+    these make. ESPN's "Infinity", a rate with nothing to divide by, is no number. Such a rate is 0 where
+    more is better, and where less is better it has no total: a staff without an inning hasn't the best ERA.
+    """
+    sent: dict[int, float] = {}
+    for stat_id, entry in (score_by_stat or {}).items():
+        try:
+            score = float((entry.get("score") if isinstance(entry, Mapping) else entry) or 0)
+            if isfinite(score):
+                sent[int(stat_id)] = score
+        except (TypeError, ValueError):
+            continue
+    totals: dict[str, float] = {}
+    for key, stat in sport.stats.items():
+        ids = sport.espn_line_parts.get(key) or (() if stat.espn_id is None else (stat.espn_id,))
+        if ids and all(i in sent for i in ids):
+            totals[key] = sum(sent[i] for i in ids)
+    for key, stat in sport.stats.items():
+        ratios = stat.ratios(sport.stats)
+        if not ratios or key in totals or any(p not in totals for r in ratios for p in (r.numerator, r.denominator)):
+            continue
+        rate = rate_of(totals, ratios)
+        if rate is not None:
+            totals[key] = round(rate, 4)
+        elif stat.higher_is_better:
+            totals[key] = 0.0
+    return totals
