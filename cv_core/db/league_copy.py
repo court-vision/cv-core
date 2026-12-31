@@ -4,7 +4,7 @@ Reading our copy of a fantasy league (cv_core.db.models.league_copies), put back
     copy = league_copy.read(league_id)              the period the league is in
     copy = league_copy.read(league_id, period)      another one: over, or ahead
     league_copy.ahead(league_id, periods, team)     who is on a team in several periods ahead, and in which slot
-    league_copy.last_check(league_id)               when ESPN last said it stands, and who asked
+    league_copy.last_check(league_id)               when ESPN last said it stands, and who may see it
 
 `copy.answer` is what ESPN's league endpoint returns for that period with the views the copy is read with,
 so the code that reads ESPN's payload reads this one unchanged. Three things are not ESPN's:
@@ -21,24 +21,27 @@ so the code that reads ESPN's payload reads this one unchanged. Three things are
 `copy.free_agents` is ESPN's list of the players no team has, the FREE_AGENTS most owned first, as its player pool
 answers it, with each player's facts and no more. It is a read of its own, so it is None until the copy has made it.
 
-Whether the user may see the league is the caller's to check: `copy.user_id` says with whose sign-in this very copy was
-last held against ESPN. Blocking database access.
+Whether the user may see the league is the caller's to check: `copy.readers` says whose sign-in reads it at ESPN, which is
+the one this very copy was last held against ESPN with, and any other that ESPN took in the last hour. Blocking
+database access.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any, Iterable, Optional
 
 from peewee import JOIN, SQL, Value, fn
 
-from cv_core.db.models.league_copies import LeagueCopy, LeagueCopyDay
+from cv_core.db.models.league_copies import LeagueCopy, LeagueCopyDay, LeagueReader
 from cv_core.db.models.teams import Team
 
 
 # How many free agents the copy keeps: as many as the Week desk's market weighs
 FREE_AGENTS = 150
+# How long an account may see the copy after ESPN took its sign-in, when it isn't the one the copy is read with
+READS_FOR = timedelta(hours=1)
 
 
 @dataclass(frozen=True)
@@ -47,7 +50,7 @@ class Copy:
     checked_at: datetime        # when ESPN last said it stands
     answer: dict[str, Any]
     free_agents: Optional[list[dict[str, Any]]] = None
-    user_id: Optional[int] = None       # whose sign-in it was last checked with; None once their team is gone
+    readers: frozenset[int] = frozenset()       # the users who may see it
 
 
 @dataclass(frozen=True)
@@ -55,14 +58,23 @@ class Check:
     """The last time ESPN was asked about a league."""
 
     at: datetime
-    user_id: Optional[int]      # whose sign-in it was asked with; None once their team is gone
+    readers: frozenset[int]     # the users who may see the copy
+
+
+def _readers() -> Any:
+    """The users whose sign-in reads the league: the one the copy was read with, and whoever else ESPN took lately."""
+    lately = LeagueReader.reads & (LeagueReader.asked_at > datetime.now(timezone.utc) - READS_FOR)
+    return fn.ARRAY(Team.select(Team.user_id)
+                    .join(LeagueReader, JOIN.LEFT_OUTER, on=(
+                        (LeagueReader.team == Team.team_id) & (LeagueReader.league == LeagueCopy.league)))
+                    .where((Team.league == LeagueCopy.league) & ((Team.team_id == LeagueCopy.read_as) | lately)))
 
 
 def last_check(league_id: int) -> Optional[Check]:
     """When the copy was last held against ESPN, without reading it. None when there is no copy."""
-    found = (LeagueCopy.select(LeagueCopy.checked_at, Team.user_id).join(Team, JOIN.LEFT_OUTER, on=LeagueCopy.read_as)
+    found = (LeagueCopy.select(LeagueCopy.checked_at, _readers().alias("readers"))
              .where(LeagueCopy.league == league_id).tuples().first())
-    return Check(*found) if found is not None else None
+    return Check(found[0], frozenset(found[1])) if found is not None else None
 
 
 def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Copy]:
@@ -72,8 +84,8 @@ def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Co
         (LeagueCopyDay.league == LeagueCopy.league)
         & LeagueCopyDay.scoring_period_id.in_([LeagueCopy.scoring_period_id, scoring_period_id or 0]))
     kept = (LeagueCopy.select(LeagueCopy.version, LeagueCopy.checked_at, LeagueCopy.scoring_period_id,
-                              LeagueCopy.answer, LeagueCopy.free_agents, Team.user_id, days.alias("rosters"))
-            .join(Team, JOIN.LEFT_OUTER, on=LeagueCopy.read_as).where(LeagueCopy.league == league_id).namedtuples().first())
+                              LeagueCopy.answer, LeagueCopy.free_agents, _readers().alias("readers"), days.alias("rosters"))
+            .where(LeagueCopy.league == league_id).namedtuples().first())
     if kept is None:
         return None
     now = kept.scoring_period_id
@@ -83,7 +95,7 @@ def read(league_id: int, scoring_period_id: Optional[int] = None) -> Optional[Co
         return None
     return Copy(kept.version, kept.checked_at,
                 as_answered(kept.answer, wanted, rosters[wanted], as_now=rosters[now] if wanted > now else None),
-                kept.free_agents, kept.user_id)
+                kept.free_agents, frozenset(kept.readers))
 
 
 def ahead(league_id: int, periods: Iterable[int], team_id: Optional[int] = None) -> dict[int, list[dict]]:

@@ -1,10 +1,11 @@
 """
-league.league_copies / league.league_copy_days — our one live copy of each fantasy league (Backboard row
+league.league_copies / league_copy_days / league_readers — our one live copy of each fantasy league (Backboard row
 `next-infra-project`): ESPN's own answer about it, as last read, with a version that goes up whenever
 something in it has changed.
 
     league_copies       a row per league: everything but the rosters, and the free agents most owned at ESPN
     league_copy_days    a row per scoring period: every team's roster in it, membership and slots
+    league_readers      a row per account in it whose sign-in isn't the one it is read with: whether that reads it too
 
 Written by the data platform alone (its services/league_copy.py), which asks ESPN whether the league has
 changed on the beat gofer's flows keep. Read through `cv_core.db.league_copy`, which puts a period back
@@ -14,12 +15,12 @@ A period that is over keeps the rosters it ended with, for good. The one the lea
 ahead are the copy's to change.
 
 A copy may be shown only to a user with a team in the league whose sign-in at the provider works: it is
-read with any one of theirs.
+read with any one of theirs, and the others are asked about beside it (`cv_core.db.league_copy.Check.readers`).
 """
 
 from datetime import datetime, timezone
 
-from peewee import BigIntegerField, CharField, CompositeKey, DateField, ForeignKeyField, IntegerField
+from peewee import BigIntegerField, BooleanField, CharField, CompositeKey, DateField, ForeignKeyField, IntegerField
 from playhouse.postgres_ext import BinaryJSONField, DateTimeTZField
 
 from cv_core.db import BaseModel
@@ -72,3 +73,19 @@ class LeagueCopyDay(BaseModel):
 
     def __repr__(self):
         return f"<LeagueCopyDay(league={self.league_id}, period={self.scoring_period_id}, version={self.version})>"
+
+
+class LeagueReader(BaseModel):
+    """What the provider last answered another account of the league, beside the one whose sign-in reads the copy."""
+
+    team = ForeignKeyField(Team, column_name="team_id", primary_key=True, on_delete="CASCADE")     # the account's
+    league = ForeignKeyField(League, column_name="league_id", on_delete="CASCADE")
+    reads = BooleanField()                          # whether its sign-in reads the league
+    asked_at = DateTimeTZField()
+
+    class Meta:
+        table_name = "league_readers"
+        schema = "league"
+
+    def __repr__(self):
+        return f"<LeagueReader(league={self.league_id}, team={self.team_id}, reads={self.reads})>"
