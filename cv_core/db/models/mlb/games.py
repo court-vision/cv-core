@@ -8,7 +8,8 @@ from playhouse.postgres_ext import DateTimeTZField
 from cv_core.db import BaseModel
 
 #: A game's status, as in the other sports, and one that isn't played on its day: rain puts some twenty off a year. Such a
-#: game keeps its row, and the one played in its place has another. A game stays ON until we have somebody's line of its day
+#: game keeps its row, and the one played in its place has another. A game stays ON until we have somebody's line
+#: of it, or ESPN says that both teams sat it out
 OFF, TO_COME, ON, FINAL = 0, 1, 2, 3
 
 

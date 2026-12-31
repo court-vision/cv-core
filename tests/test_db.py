@@ -105,6 +105,7 @@ class TestBaseball:
         plugged.execute_sql("ATTACH DATABASE ':memory:' AS mlb")
         plugged.execute_sql(
             "CREATE TABLE mlb.player_games (player_id, game_id, day, team, line, updated_at, PRIMARY KEY (player_id, game_id))")
+        assert mlb.PlayerGame._meta.primary_key.field_names == ("player_id", "game_id")
         for game_id in (2, 1):
             mlb.PlayerGame.insert(player_id=7, game_id=game_id, day=date(2026, 9, 23), team="TOR").execute()
         assert mlb.PlayerGame.select(mlb.PlayerGame.game_id).order_by(mlb.PlayerGame.game_id).tuples()[:] == [(1,), (2,)]
