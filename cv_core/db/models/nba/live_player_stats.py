@@ -14,6 +14,7 @@ from uuid import UUID
 
 from peewee import (
     AutoField,
+    BooleanField,
     CharField,
     DateField,
     DateTimeField,
@@ -47,6 +48,7 @@ class LivePlayerStats(BaseModel):
         pts, reb, ast, stl, blk, tov: Basic counting stats
         min: Minutes played (integer, truncated)
         fgm, fga, fg3m, fg3a, ftm, fta: Shooting stats
+        on_court: On the court when his game was last read; never of a game that isn't in play
         last_updated: Timestamp of last poll that updated this record
         pipeline_run_id: Reference to the pipeline run that last updated this
     """
@@ -84,6 +86,8 @@ class LivePlayerStats(BaseModel):
     ftm = SmallIntegerField(default=0)
     fta = SmallIntegerField(default=0)
 
+    on_court = BooleanField(default=False)
+
     # Audit columns
     last_updated = DateTimeField(default=datetime.utcnow)
     pipeline_run_id = UUIDField(null=True, index=True)
@@ -112,6 +116,7 @@ class LivePlayerStats(BaseModel):
         "game_date", "period", "game_clock", "game_status", "fpts",
         "pts", "reb", "ast", "stl", "blk", "tov", "min",
         "fgm", "fga", "fg3m", "fg3a", "ftm", "fta",
+        "on_court",
     )
 
     @classmethod
@@ -135,14 +140,14 @@ class LivePlayerStats(BaseModel):
             game_id: NBA game ID
             lines: One mapping per player with `player_id` and the LINE_FIELDS
                 (a missing stat is 0; `game_status` 1; `period` and
-                `game_clock` null). The last line wins for a player listed twice.
+                `game_clock` null; `on_court` false). The last line wins for a player listed twice.
             pipeline_run_id: The run writing them
 
         Returns:
             The number of lines written
         """
         now = datetime.utcnow()
-        absent = {"period": None, "game_clock": None, "game_status": 1}
+        absent = {"period": None, "game_clock": None, "game_status": 1, "on_court": False}
         rows: dict[int, dict] = {}
         for line in lines:
             row = {name: line.get(name, absent.get(name, 0)) for name in cls.LINE_FIELDS}
@@ -169,7 +174,7 @@ class LivePlayerStats(BaseModel):
     @classmethod
     def finalize_stale_games(cls, game_date) -> int:
         """
-        Set game_status=3 and game_clock=NULL for any records still marked
+        Set game_status=3 and game_clock=NULL, with nobody on the court, for any records still marked
         as in-progress on the given date.
 
         Called when the NBA Scoreboard confirms all games are final, to
@@ -183,6 +188,7 @@ class LivePlayerStats(BaseModel):
             cls.update(
                 game_status=3,
                 game_clock=None,
+                on_court=False,
                 last_updated=datetime.utcnow(),
             )
             .where(
@@ -215,6 +221,7 @@ class LivePlayerStats(BaseModel):
             cls.update(
                 game_status=3,
                 game_clock=None,
+                on_court=False,
                 last_updated=datetime.utcnow(),
             )
             .where(
