@@ -67,6 +67,10 @@ class Sport:
     #: Its kinds of player, where one kind's stats count for nothing in the other's slots: baseball's hitters
     #: and pitchers. One who is both scores as the slot he is in. None where every starting slot counts alike.
     player_kinds: tuple[str, ...] = ()
+    #: Each of those kinds -> the stats that are its own.
+    stats_of_kind: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    #: ESPN's stats that a league can count and nothing here reads, by statId, as they are told to its owner.
+    unread_stats: Mapping[int, str] = field(default_factory=dict)
     #: The categories of a league that hasn't said its own, in display order; none where leagues of
     #: this sport can't be won on categories.
     default_categories: tuple[str, ...] = ()
@@ -119,6 +123,15 @@ class Sport:
             if total and isfinite(total):
                 line[key] = total
         return line
+
+    def counted(self, line: Mapping[str, float], slot_id: int | None) -> Mapping[str, float]:
+        """What of a player's line counts in a slot: only the stats of the kind of player it is for. All of it
+        where every slot counts alike, and on the bench, on IR and where his slot isn't known."""
+        kind = next((s.player for s in self.slots if s.id == slot_id), None)
+        if kind is None:
+            return line
+        own = self.stats_of_kind[kind]
+        return {key: value for key, value in line.items() if key in own}
 
     # ---- time ----------------------------------------------------------------
 

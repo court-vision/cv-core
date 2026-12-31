@@ -164,6 +164,26 @@ class TestBaseball:
         read = read_points(MLB, [{"statId": 27, "points": -1.0}, {"statId": 48, "points": 1.0}])
         assert read.weights == {"so": -1.0, "k": 1.0}
 
+    def test_only_the_stats_of_a_slots_kind_count_in_it(self):
+        """One who hits and pitches on a day scores with the half that his slot is for."""
+        line = MLB.espn_line({"0": 4, "1": 2, "5": 1, "10": 1, "32": 1, "33": 1, "34": 18, "39": 2, "48": 7})
+        slots = MLB.slot_ids
+        bat, arm = MLB.counted(line, slots["UTIL"]), MLB.counted(line, slots["P"])
+        assert {**bat, **arm} == line and not bat.keys() & arm.keys()
+        assert (bat["bb"], bat["on_base"], arm["p_bb"], arm["p_wh"]) == (1.0, 3.0, 2.0, 2.0)
+        assert MLB.counted(line, slots["SP"]) == arm and MLB.counted(line, slots["C"]) == bat
+        for slot in (slots["BE"], slots["IR"], None):           # nothing counts there, or his slot isn't known
+            assert MLB.counted(line, slot) == line
+        assert NBA.counted({"pts": 30.0}, 0) == {"pts": 30.0}   # every slot counts alike
+
+    def test_every_stat_is_a_hitters_or_a_pitchers(self):
+        hitters, pitchers = (MLB.stats_of_kind[kind] for kind in MLB.player_kinds)
+        assert hitters | pitchers == MLB.stats.keys() and not hitters & pitchers
+
+    def test_the_stats_nothing_reads_have_a_name(self):
+        assert not MLB.unread_stats.keys() & MLB.espn_stats.keys()
+        assert MLB.unread_stats[72] == "errors"
+
     def test_its_matchups_are_espns(self):
         # the days of each matchup of a league of 2026, from what its teams scored on each
         calendar = MLB.calendar("2026")
