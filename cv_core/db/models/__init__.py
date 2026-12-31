@@ -8,8 +8,9 @@ Every table both services read or write (cv_core.db says how they are bound).
     stats/daily_matchup_score                                     a matchup's score by day (`league`)
     pipeline_run, nba/                                            the NBA's facts and what is made of them (`nba`)
     nfl/                                                          football's facts (`nfl`)
+    mlb/                                                          baseball's facts (`mlb`)
 
-A schema's name says who writes it: the data platform writes `nba`, `nfl` and `league`, the backend writes `usr`.
+A schema's name says who writes it: the data platform writes `nba`, `nfl`, `mlb` and `league`, the backend writes `usr`.
 Postgres refuses the rest, because each service works as a role of its own (the backend's migration 0102, which also
 lists the few writes that still cross).
 

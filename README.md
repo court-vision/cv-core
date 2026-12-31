@@ -68,8 +68,8 @@ Import a table from where it is: `from cv_core.db.models.nba.players import Play
 **A new table that both services use**
 
 1. Backend: a migration in `backend/migrations`.
-2. Here: the model in `cv_core/db/models/` (one of the `nba` or `nfl` schema in `nba/` or `nfl/`, exported
-   from its `__init__.py`), its name in the list in `cv_core/db/models/__init__.py`, and a version bump.
+2. Here: the model in `cv_core/db/models/` (one of a sport's schema in its folder, `nba/`, `nfl/` or
+   `mlb/`, exported from its `__init__.py`), its name in the list in `cv_core/db/models/__init__.py`, and a version bump.
 3. Backend: pin the cv-core commit in the migration's pull request.
 4. Data-platform: pin the same commit in its own pull request.
 
@@ -85,9 +85,9 @@ and live; then the migration that drops it.
 
 The backend's integration tests check every model here against the database its migrations make.
 
-**Which schema.** Its name says who writes it: `nba` for the NBA's facts, `nfl` for football's and `league` for facts about
-fantasy leagues (the data platform), `usr` for people, their teams and what was done for them (the backend), `ops` for what
-we measure (moxie).
+**Which schema.** Its name says who writes it: `nba` for the NBA's facts, `nfl` for football's, `mlb` for baseball's and
+`league` for facts about fantasy leagues (the data platform), `usr` for people, their teams and what was done for them (the
+backend), `ops` for what we measure (moxie).
 A new table has its rights by itself. A write from the other side is refused by Postgres, so ask the service it belongs to.
 The few that still cross, such as a renewed Yahoo sign-in, are in the backend's migration 0102, each with its reason.
 

@@ -109,9 +109,11 @@ class Sport:
 
     def espn_line(self, stats: Mapping[str, float]) -> dict[str, float]:
         """A player's line by our stat keys, from the `stats` ESPN sends of a game or a week (by its statId).
-        Only what he has some of: a rate with nothing to divide by, which ESPN sends as "Infinity", isn't."""
+        Only what he has some of, and no rate: that is worked out from its counts."""
         line: dict[str, float] = {}
         for key, stat in self.stats.items():
+            if stat.is_rate:
+                continue
             ids = self.espn_line_parts.get(key) or (() if stat.espn_id is None else (stat.espn_id,))
             total = sum(float(stats.get(str(i)) or 0) for i in ids)
             if total and isfinite(total):
