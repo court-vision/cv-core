@@ -20,7 +20,9 @@ def table_of(sport: Sport) -> dict[str, Any]:
         "league": sport.league,
         "lineup_period": sport.lineup_period,
         "flex_slot": sport.flex_slot,
-        "slots": [{"id": s.id, "name": s.name, "kind": s.kind} for s in sport.slots],
+        "player_kinds": list(sport.player_kinds),
+        "slots": [{"id": s.id, "name": s.name, "kind": s.kind} | ({"player": s.player} if s.player else {})
+                  for s in sport.slots],
         "positions": list(dict.fromkeys(sport.positions.values())),
         "stats": [
             {"key": d.key, "label": d.label, "higher_is_better": d.higher_is_better, "is_rate": d.is_rate}

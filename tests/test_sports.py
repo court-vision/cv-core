@@ -29,6 +29,12 @@ class TestEverySport:
         assert sport.slot_ids[sport.flex_slot] in sport.active_slot_ids
         assert sport.bench_slot_id not in sport.active_slot_ids
 
+    def test_a_starting_slot_says_whose_it_is_where_there_is_more_than_one_kind(self, sport):
+        whose = {s.player for s in sport.slots if s.kind == "start"}
+        assert whose == (set(sport.player_kinds) or {None})
+        assert len(sport.player_kinds) != 1
+        assert all(s.player is None for s in sport.slots if s.kind != "start")
+
     def test_espns_stats_pay_for_stats_it_has(self, sport):
         assert {stat for parts in sport.espn_stats.values() for stat, _ in parts} <= set(sport.stats)
         assert set(sport.default_weights) <= set(sport.stats)
@@ -234,3 +240,11 @@ def test_the_table_is_plain_data():
     assert football["lineup_period"] == "week"
     assert {"id": 16, "name": "D/ST", "kind": "start"} in football["slots"]
     assert {"key": "rush_yds", "label": "RUSH YDS", "higher_is_better": True, "is_rate": False} in football["stats"]
+
+
+def test_the_table_says_whose_a_slot_is_where_a_sport_has_two_kinds_of_player():
+    baseball = table()["mlb"]
+    assert baseball["player_kinds"] == ["hitter", "pitcher"]
+    whose = {s["name"]: s.get("player") for s in baseball["slots"]}
+    assert (whose["UTIL"], whose["P"], whose["BE"]) == ("hitter", "pitcher", None)
+    assert table()["nba"]["player_kinds"] == [] and not any("player" in s for s in table()["nba"]["slots"])
