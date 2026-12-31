@@ -140,6 +140,12 @@ class TestBaseball:
         assert MLB.espn_line({"32": 1, "34": 18, "45": 2, "47": 3.0}) == {"p_g": 1.0, "outs": 18.0, "er": 2.0}
         assert MLB.espn_line({"81": 1}) == {"g": 1.0}               # he ran for somebody
 
+    def test_a_grand_slam_is_no_cycle(self):
+        # a game of each in 2022, as ESPN sent it: 4 hits of every kind, and a homer that drove in 4 of 5
+        assert MLB.espn_line({"5": 1, "30": 1, "31": 0})["cyc"] == 1.0
+        slam = MLB.espn_line({"5": 1, "21": 5, "30": 0, "31": 1})
+        assert slam["gshr"] == 1.0 and not slam.get("cyc")
+
     def test_a_teams_week_in_a_category_matchup(self):
         week = {i: {"score": v, "result": None} for i, v in self.WEEK.items()}
         totals = category_totals(MLB, week)
