@@ -43,6 +43,7 @@ _PRO_TEAMS = {
 
 _STATS = (
     # a hitter's
+    StatDef("g", "G", espn_id=81),
     StatDef("ab", "AB", espn_id=0),
     StatDef("pa", "PA", espn_id=16),
     StatDef("h", "H", espn_id=1),

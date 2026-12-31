@@ -136,6 +136,9 @@ class TestBaseball:
         assert rate_of({"pts": 20.0}, NBA.stats["pts"].ratios(NBA.stats)) is None
         # ESPN's own word for it isn't a number of a line's
         assert MLB.espn_line({"45": 2, "34": 0, "47": "Infinity"}) == {"er": 2.0}
+        # nor is one with something to divide by: his line has the counts
+        assert MLB.espn_line({"32": 1, "34": 18, "45": 2, "47": 3.0}) == {"p_g": 1.0, "outs": 18.0, "er": 2.0}
+        assert MLB.espn_line({"81": 1}) == {"g": 1.0}               # he ran for somebody
 
     def test_a_teams_week_in_a_category_matchup(self):
         week = {i: {"score": v, "result": None} for i, v in self.WEEK.items()}

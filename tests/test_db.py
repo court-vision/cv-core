@@ -8,12 +8,12 @@ from types import SimpleNamespace
 
 import pytest
 from cryptography.fernet import Fernet
-from peewee import DatabaseProxy, SqliteDatabase
+from peewee import DatabaseProxy, PostgresqlDatabase, SqliteDatabase
 
 from cv_core import crypto
 from cv_core import db as shared
 from cv_core.db import credentials, models
-from cv_core.db.models import nfl
+from cv_core.db.models import mlb, nfl
 from cv_core.db.models.guests import Guest
 from cv_core.db.models.nba.live_game_score_snapshots import LatestSnapshot
 from cv_core.db.models.nba.live_player_stats import LivePlayerStats
@@ -77,7 +77,7 @@ class TestThePlug:
     def test_each_table_is_declared_once(self):
         names = [(t._meta.schema, t._meta.table_name) for t in every_table()]
         assert len(names) == len(set(names))
-        assert {schema for schema, _ in names} == {"nba", "nfl", "usr", "league"}
+        assert {schema for schema, _ in names} == {"nba", "nfl", "mlb", "usr", "league"}
 
 
 @pytest.mark.unit
@@ -95,7 +95,27 @@ class TestFootball:
         assert nfl.WeekReport.select(nfl.WeekReport.espn_line, nfl.WeekReport.starter).tuples().get() == (None, None)
 
     def test_the_status_a_game_starts_with(self):
-        assert nfl.Game().status == TO_COME
+        assert nfl.Game().status == TO_COME == mlb.Game().status
+
+
+@pytest.mark.unit
+class TestBaseball:
+    def test_what_happened_is_kept_by_game(self, plugged):
+        # two games in a day are two lines, whichever of them is written first
+        plugged.execute_sql("ATTACH DATABASE ':memory:' AS mlb")
+        plugged.execute_sql(
+            "CREATE TABLE mlb.player_games (player_id, game_id, day, team, line, updated_at, PRIMARY KEY (player_id, game_id))")
+        assert mlb.PlayerGame._meta.primary_key.field_names == ("player_id", "game_id")
+        for game_id in (2, 1):
+            mlb.PlayerGame.insert(player_id=7, game_id=game_id, day=date(2026, 9, 23), team="TOR").execute()
+        assert mlb.PlayerGame.select(mlb.PlayerGame.game_id).order_by(mlb.PlayerGame.game_id).tuples()[:] == [(1,), (2,)]
+
+    def test_the_newest_word_on_a_starter_is_what_stands(self):
+        database = PostgresqlDatabase(None)
+        with mlb.Starter.bind_ctx(database):
+            sql, _ = mlb.Starter.latest().sql()
+        assert 'SELECT DISTINCT ON ("t1"."game_id", "t1"."player_id")' in sql
+        assert sql.endswith('ORDER BY "t1"."game_id", "t1"."player_id", "t1"."said_at" DESC')
 
 
 @pytest.mark.unit
