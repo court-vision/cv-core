@@ -6,7 +6,8 @@ hitter's line and a pitcher's hold different stats, so both kinds strike out and
 of their own here (`so` and `bb` are the hitter's, `k` and `p_bb` the pitcher's), as ESPN has them.
 
 A season is named by its year, which is ESPN's seasonId too. A player's id is ESPN's, and one who hits and
-pitches is one player.
+pitches is one player: what he does at bat counts in a hitter's slot, and what he does on the mound in a
+pitcher's.
 
 **Innings are counted in outs**, as ESPN counts them: a rate per nine innings is per 27 outs.
 """
@@ -19,24 +20,14 @@ from cv_core.scoring_vocab import StatDef
 from cv_core.season_calendar import Calendar
 from cv_core.sports.base import Slot, Sport
 
+HITTER, PITCHER = "hitter", "pitcher"
+
+_HITTING = ((0, "C"), (1, "1B"), (2, "2B"), (3, "3B"), (4, "SS"), (6, "2B/SS"), (7, "1B/3B"), (19, "IF"), (5, "OF"),
+            (8, "LF"), (9, "CF"), (10, "RF"), (11, "DH"), (12, "UTIL"))
+_PITCHING = ((14, "SP"), (15, "RP"), (13, "P"))
 _SLOTS = (
-    Slot(0, "C"),
-    Slot(1, "1B"),
-    Slot(2, "2B"),
-    Slot(3, "3B"),
-    Slot(4, "SS"),
-    Slot(6, "2B/SS"),
-    Slot(7, "1B/3B"),
-    Slot(19, "IF"),
-    Slot(5, "OF"),
-    Slot(8, "LF"),
-    Slot(9, "CF"),
-    Slot(10, "RF"),
-    Slot(11, "DH"),
-    Slot(12, "UTIL"),
-    Slot(14, "SP"),
-    Slot(15, "RP"),
-    Slot(13, "P"),
+    *(Slot(i, name, player=HITTER) for i, name in _HITTING),
+    *(Slot(i, name, player=PITCHER) for i, name in _PITCHING),
     Slot(16, "BE", "bench"),
     Slot(17, "IR", "ir"),
 )
@@ -164,5 +155,6 @@ MLB = Sport(
     season_on=lambda day: str(day.year),
     season_of_year=str,
     calendar_for=calendar_for,
+    player_kinds=(HITTER, PITCHER),
     default_categories=DEFAULT_CATEGORIES,
 )

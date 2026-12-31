@@ -35,6 +35,8 @@ class Slot:
     name: str
     #: `other`: ESPN's own, which nobody is moved in or out of.
     kind: SlotKind = "start"
+    #: The kind of player who scores in it, one of the sport's `player_kinds`; None where it has only one.
+    player: str | None = None
 
 
 @dataclass(frozen=True)
@@ -62,6 +64,9 @@ class Sport:
     espn_line_parts: Mapping[str, tuple[int, ...]] = field(default_factory=dict)
     #: A league may pay one position more or less than the others for a stat.
     pays_by_position: bool = False
+    #: Its kinds of player, where one kind's stats count for nothing in the other's slots: baseball's hitters
+    #: and pitchers. One who is both scores as the slot he is in. None where every starting slot counts alike.
+    player_kinds: tuple[str, ...] = ()
     #: The categories of a league that hasn't said its own, in display order; none where leagues of
     #: this sport can't be won on categories.
     default_categories: tuple[str, ...] = ()
