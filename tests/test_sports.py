@@ -12,6 +12,7 @@ from cv_core.nba_calendar import EASTERN
 from cv_core.scoring_vocab import rate_of
 from cv_core.season_calendar import parse_date
 from cv_core.sports import MLB, NBA, NFL, SPORTS, by_espn_game, get_sport, sport_of
+from cv_core.sports.base import BENCH, IR
 from cv_core.sports.nfl import defense_id
 from cv_core.sports.scoring import category_totals, rate_parts, read_points
 from cv_core.sports.table import table
@@ -52,6 +53,9 @@ class TestEverySport:
     def test_a_count_made_of_others_is_made_of_ones_espn_has(self, sport):
         for stat, ids in sport.espn_line_parts.items():
             assert stat in sport.stats and set(ids) <= set(sport.espn_stats)
+
+    def test_its_usual_lineup_is_of_its_own_slots(self, sport):
+        assert {BENCH, IR} < set(sport.usual_lineup) <= set(sport.slot_ids)
 
     def test_a_scoring_period_and_its_lineup_day_name_each_other(self, sport):
         calendar = sport.calendar("2026-27" if sport is NBA else "2026")

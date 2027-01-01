@@ -47,5 +47,6 @@ NBA = Sport(
     season_on=_season_on,
     season_of_year=lambda year: _season.season_from_year(year - 1),
     calendar_for=nba_calendar,
+    usual_lineup={"PG": 1, "SG": 1, "SF": 1, "PF": 1, "C": 1, "G": 1, "F": 1, "UT": 3, "BE": 3, "IR": 1},
     default_categories=tuple(DEFAULT_CATEGORIES),
 )

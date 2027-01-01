@@ -166,6 +166,7 @@ MLB = Sport(
     season_on=lambda day: str(day.year),
     season_of_year=str,
     calendar_for=calendar_for,
+    usual_lineup={"C": 1, "1B": 1, "2B": 1, "3B": 1, "SS": 1, "OF": 3, "UTIL": 1, "P": 7, "BE": 3, "IR": 3},
     player_kinds=(HITTER, PITCHER),
     stats_of_kind={HITTER: frozenset(d.key for d in _HITTERS), PITCHER: frozenset(d.key for d in _PITCHERS)},
     unread_stats=_UNREAD,
