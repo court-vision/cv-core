@@ -41,8 +41,7 @@ _PRO_TEAMS = {
     21: "NYM", 22: "PHI", 23: "PIT", 24: "STL", 25: "SD", 26: "SF", 27: "COL", 28: "MIA", 29: "ARI", 30: "TB",
 }
 
-_STATS = (
-    # a hitter's
+_HITTERS = (
     StatDef("g", "G", espn_id=81),
     StatDef("ab", "AB", espn_id=0),
     StatDef("pa", "PA", espn_id=16),
@@ -74,7 +73,8 @@ _STATS = (
     StatDef("obp", "OBP", is_rate=True, numerator="on_base", denominator="on_base_pa", espn_id=17),
     StatDef("slg", "SLG", is_rate=True, numerator="tb", denominator="ab", espn_id=9),
     StatDef("ops", "OPS", is_rate=True, sum_of=("obp", "slg"), espn_id=18),
-    # a pitcher's
+)
+_PITCHERS = (
     StatDef("p_g", "APP", espn_id=32),
     StatDef("gs", "GS", espn_id=33),
     StatDef("outs", "OUTS", espn_id=34),
@@ -114,7 +114,16 @@ _STATS = (
     StatDef("wpct", "WPCT", is_rate=True, numerator="w", denominator="decisions", espn_id=55),
     StatDef("svpct", "SV%", is_rate=True, numerator="sv", denominator="svo", espn_id=59),
 )
+_STATS = _HITTERS + _PITCHERS
 STATS: dict[str, StatDef] = {d.key: d for d in _STATS}
+
+# What a league can count that we have no number for: some of a hitter's, fielding, and his team's games won
+_UNREAD = {
+    19: "runs created", 28: "pitches seen", 29: "pitches per plate appearance", 38: "opponents' batting average",
+    67: "total chances", 68: "putouts", 69: "assists", 70: "outfield assists", 71: "fielding percentage", 72: "errors",
+    73: "double plays turned", 74: "games won as a hitter", 75: "games lost as a hitter", 76: "games won as a pitcher",
+    77: "games lost as a pitcher",
+}
 
 # The counts a rate is worked out from that ESPN has no stat for, and those it leaves out of a team's score
 # and sends only the parts of. An id said twice counts twice: a double is two bases.
@@ -158,5 +167,7 @@ MLB = Sport(
     season_of_year=str,
     calendar_for=calendar_for,
     player_kinds=(HITTER, PITCHER),
+    stats_of_kind={HITTER: frozenset(d.key for d in _HITTERS), PITCHER: frozenset(d.key for d in _PITCHERS)},
+    unread_stats=_UNREAD,
     default_categories=DEFAULT_CATEGORIES,
 )
