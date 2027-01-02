@@ -159,6 +159,29 @@ def test_a_pickup_whose_drop_was_protected_says_so():
     assert "The pickup was not made: Anthony Edwards is protected and there was no open seat." in body
 
 
+@pytest.mark.parametrize("outcome, reason, detail, subject, said", [
+    ("executed", "claim_won", None, "Court Vision picked up Kawhi Leonard for Hoop Dreams",
+     ["Added Kawhi Leonard, dropped Anthony Edwards on a waiver claim.", "He is in your UT slot"]),
+    ("skipped", "claim_lost", None, "Pickup skipped: Kawhi Leonard for Hoop Dreams",
+     ["The pickup was not made: your waiver claim was in, and another team's came before it.", "Nothing was changed on ESPN."]),
+    ("skipped", "claim_canceled", None, "Pickup skipped: Kawhi Leonard for Hoop Dreams",
+     ["The pickup was not made: its waiver claim was taken back on ESPN."]),
+    ("failed", "claim_failed", "ESPN ran the claim and said NEWRULE", "Pickup failed: Kawhi Leonard for Hoop Dreams",
+     ["The pickup failed: ESPN didn't grant the waiver claim.", "ESPN ran the claim and said NEWRULE.", "Nothing was changed on ESPN."]),
+])
+def test_a_pickup_that_put_in_a_waiver_claim_says_how_it_ended(outcome, reason, detail, subject, said):
+    got, body = pickup_email({**_pickup(outcome, reason), "detail": detail})
+    assert got == subject and all(line in body for line in said)
+
+
+@pytest.mark.parametrize("reason, detail", [("max_attempts", "claim_in"), ("max_attempts", "claim_unseen: no answer"),
+                                            ("claim_unseen", None)])
+def test_a_pickup_whose_claim_nobody_saw_end_never_says_that_nothing_changed(reason, detail):
+    _, body = pickup_email({**_pickup("failed", reason), "detail": detail})
+    assert "its waiver claim went in, and ESPN hasn't shown what became of it." in body
+    assert "Look on ESPN whether Kawhi Leonard is on your team." in body and "Nothing was changed" not in body
+
+
 def test_a_lane_switch_skipped_for_a_protected_player_says_the_lane_ended():
     subject, body = pickup_email(_pickup("skipped", "drop_protected", lane={"lane_id": 7, "notify": "email"}))
     assert subject == "Stream lane skipped Kawhi Leonard for Hoop Dreams"

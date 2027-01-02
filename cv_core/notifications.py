@@ -260,7 +260,7 @@ def _pickup_email(team_name: str, result: dict) -> tuple[str, str]:
         subject = f"Court Vision picked up {add} for {team_name}"
         made = f"Added {add}" + (f", dropped {drop}" if drop and reason not in ("drop_missing", "drop_locked",
                                                                              "drop_protected") else "")
-        made += " on ESPN."
+        made += " on a waiver claim." if reason == "claim_won" else " on ESPN."
         if result.get("verified") is False:
             made += UNVERIFIED_SUFFIX
         lines.append(made)
@@ -288,6 +288,8 @@ def _pickup_email(team_name: str, result: dict) -> tuple[str, str]:
                                else f"{drop} is protected and there was no open seat."),
             "roster_full": "your roster is full.",
             "acquisition_limit": "you had used every add your league allows for it.",
+            "claim_lost": "your waiver claim was in, and another team's came before it.",
+            "claim_canceled": "its waiver claim was taken back on ESPN.",
         }.get(reason, (reason or "nothing to do") + ".")
         lines.append(f"The pickup was not made: {why}")
         lines.append("Nothing was changed on ESPN.")
@@ -307,11 +309,19 @@ def _pickup_email(team_name: str, result: dict) -> tuple[str, str]:
             "auth_expired": "your ESPN connection has expired — reconnect it on Court Vision.",
             "max_attempts": "it was retried too many times without going through.",
             "team_not_found": "the team is no longer on Court Vision.",
+            "claim_failed": "ESPN didn't grant the waiver claim.",
         }.get(reason, (reason or "an unexpected error") + ".")
+        # Its waiver claim was in, and ESPN has neither it nor how it ended, or the pickup was given up on while it was in:
+        # then what it was last put off for is in `detail`
+        claimed = reason == "claim_unseen" or reason == "max_attempts" and str(detail or "").startswith("claim_")
+        if claimed:
+            why = "its waiver claim went in, and ESPN hasn't shown what became of it."
         lines.append(f"The pickup failed: {why}")
         if detail and reason == "espn_rejected":
             lines.append(f"ESPN said: {detail}")
-        lines.append("Nothing was changed on ESPN.")
+        elif detail and reason == "claim_failed":
+            lines.append(f"{detail}.")
+        lines.append(f"Look on ESPN whether {add} is on your team." if claimed else "Nothing was changed on ESPN.")
 
     if _is_lane_pickup(result):
         # Without its details (lane bookkeeping failed) it is still the lane's, told without them
