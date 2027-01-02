@@ -311,8 +311,9 @@ def _pickup_email(team_name: str, result: dict) -> tuple[str, str]:
             "team_not_found": "the team is no longer on Court Vision.",
             "claim_failed": "ESPN didn't grant the waiver claim.",
         }.get(reason, (reason or "an unexpected error") + ".")
-        # Given up on with its waiver claim in: what it was last put off for is in `detail`
-        claimed = reason == "max_attempts" and str(detail or "").startswith("claim_")
+        # Its waiver claim was in, and ESPN has neither it nor how it ended, or the pickup was given up on while it was in:
+        # then what it was last put off for is in `detail`
+        claimed = reason == "claim_unseen" or reason == "max_attempts" and str(detail or "").startswith("claim_")
         if claimed:
             why = "its waiver claim went in, and ESPN hasn't shown what became of it."
         lines.append(f"The pickup failed: {why}")

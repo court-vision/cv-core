@@ -174,9 +174,10 @@ def test_a_pickup_that_put_in_a_waiver_claim_says_how_it_ended(outcome, reason, 
     assert got == subject and all(line in body for line in said)
 
 
-@pytest.mark.parametrize("detail", ["claim_in", "claim_unseen", "claim_unseen: no answer"])
-def test_a_pickup_given_up_on_with_its_claim_in_never_says_that_nothing_changed(detail):
-    _, body = pickup_email({**_pickup("failed", "max_attempts"), "detail": detail})
+@pytest.mark.parametrize("reason, detail", [("max_attempts", "claim_in"), ("max_attempts", "claim_unseen: no answer"),
+                                            ("claim_unseen", None)])
+def test_a_pickup_whose_claim_nobody_saw_end_never_says_that_nothing_changed(reason, detail):
+    _, body = pickup_email({**_pickup("failed", reason), "detail": detail})
     assert "its waiver claim went in, and ESPN hasn't shown what became of it." in body
     assert "Look on ESPN whether Kawhi Leonard is on your team." in body and "Nothing was changed" not in body
 
