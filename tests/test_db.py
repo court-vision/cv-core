@@ -117,6 +117,13 @@ class TestBaseball:
         assert 'SELECT DISTINCT ON ("t1"."game_id", "t1"."player_id")' in sql
         assert sql.endswith('ORDER BY "t1"."game_id", "t1"."player_id", "t1"."said_at" DESC')
 
+    def test_the_draft_list_of_a_day_is_its_seasons_newest_up_to_it(self):
+        with mlb.DraftMarket.bind_ctx(PostgresqlDatabase(None)):
+            sql, params = mlb.DraftMarket.on(date(2027, 3, 1)).sql()
+        assert 'SELECT DISTINCT ON ("t1"."player_id")' in sql
+        assert params == [date(2027, 1, 1), date(2027, 3, 1)]
+        assert sql.endswith('ORDER BY "t1"."player_id", "t1"."day" DESC')
+
 
 @pytest.mark.unit
 class TestLatestSnapshot:

@@ -58,6 +58,8 @@ class Sport:
     season_on: Callable[[date], str]                    # the season a date is in
     season_of_year: Callable[[int], str]                # ESPN's seasonId -> the season
     calendar_for: Callable[[str], Calendar]             # a season's calendar
+    #: The lineup of ESPN's default league, its bench and IR included: what a room without a league drafts for.
+    usual_lineup: Mapping[str, int]
     default_position_weights: Mapping[str, Mapping[str, float]] = field(default_factory=dict)
     #: Stats of a player's line that ESPN counts in parts: the stat -> its statIds, added up. One said twice
     #: counts twice.

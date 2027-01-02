@@ -247,5 +247,6 @@ NFL = Sport(
     season_on=season_on,
     season_of_year=str,
     calendar_for=calendar_for,
+    usual_lineup={"QB": 1, "RB": 2, "WR": 2, "TE": 1, "FLEX": 1, "D/ST": 1, "K": 1, "BE": 7, "IR": 1},
     pays_by_position=True,
 )
